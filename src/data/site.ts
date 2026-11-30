@@ -34,8 +34,8 @@ export const company = {
   addressRegion: 'İstanbul',
   addressCountry: 'TR',
   email: 'info@ctseg.com.tr',
-  phone: '+90 545 678 26 55',
-  whatsapp: '905456782655'
+  phone: '+90 555 142 05 55',
+  whatsapp: '905551420555'
 } as const;
 
 export const companyCopy: Record<Locale, {
