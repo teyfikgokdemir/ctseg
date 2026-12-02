@@ -227,7 +227,7 @@ const heroSrcset = generatedImageSrcset(HOME_HERO_IMAGE,HOME_HERO_WIDTHS);
     <script type="application/ld+json" set:html={JSON.stringify(schemas)}></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">{lang === 'uk' ? 'Перейти до основного вмісту' : lang === 'ru' ? 'Перейти к содержанию' : lang === 'tr' ? 'Ana içeriğe geç' : lang === 'de' ? 'Zum Hauptinhalt' : lang === 'it' ? 'Vai al contenuto principale' : lang === 'ro' ? 'Sari la conținutul principal' : lang === 'bg' ? 'Към основното съдържание' : lang === 'sr' ? 'Pređi na glavni sadržaj' : lang === 'he' ? 'דלג לתוכן הראשי' : lang === 'ar' ? 'تجاوز إلى المحتوى الرئيسي' : 'Skip to content'}</a>
+    <a class="skip-link" href="#main">{lang === 'uk' ? 'Перейти до основного вмісту' : lang === 'ru' ? 'Перейти к содержанию' : lang === 'tr' ? 'Ana içeriğe geç' : lang === 'de' ? 'Zum Hauptinhalt' : lang === 'it' ? 'Vai al contenuto principale' : lang === 'fa' ? 'رفتن به محتوای اصلی' : lang === 'zh' ? '跳转到主要内容' : lang === 'vi' ? 'Chuyển đến nội dung chính' : lang === 'ro' ? 'Sari la conținutul principal' : lang === 'bg' ? 'Към основното съдържание' : lang === 'sr' ? 'Pređi na glavni sadržaj' : lang === 'he' ? 'דלג לתוכן הראשי' : lang === 'ar' ? 'تجاوز إلى المحتوى الرئيسي' : 'Skip to content'}</a>
     <SiteHeader lang={lang} pageKey={pageKey} pageId={pageId} alternates={Object.fromEntries(alternateCodes.filter(code=>alternates[code]).map(code=>[code,alternates[code]]))} />
     <main id="main" data-global-sourcing={pageKey === 'home' ? '' : undefined} data-global-mode={pageKey === 'home' ? 'home' : undefined}>
       <slot />

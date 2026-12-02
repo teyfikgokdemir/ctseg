@@ -7,6 +7,7 @@ export const analyticsDisclosure: Record<string, string> = {
   "fa": "کوکی‌های ضروری برای عملکرد پایه و امنیت وب‌سایت استفاده می‌شوند. کوکی‌های تحلیلی و عملکردی اختیاری تنها با رضایت صریح شما برای بهبود تجربه کاربری فعال می‌شوند.",
   "zh": "必要 Cookie 用于保障网站的基本功能与安全。可选的分析与性能 Cookie 仅在您明确同意后启用，用于优化浏览体验并分析网站流量。",
   "vi": "Cookie thiết yếu được sử dụng cho các chức năng cơ bản và bảo mật của trang web. Cookie phân tích và hiệu suất tùy chọn chỉ được bật khi có sự đồng ý rõ ràng của bạn.",
+  "uk": "Необхідні файли cookie використовуються для базової роботи та безпеки сайту. Додаткові аналітичні файли cookie та cookie продуктивності активуються лише за вашої явної згоди для покращення роботи сайту й аналізу трафіку.",
   "sq": "Cookies thelbësore përdoren për funksionalitetin bazë dhe sigurinë e faqes. Cookies opsionale të analitikës dhe performancës aktivizohen vetëm me pëlqimin tuaj të shprehur.",
   "mk": "Неопходните колачиња се користат за основната функционалност и безбедност на страницата. Изборните аналитички и перформансни колачиња се активираат само со ваша изречна согласност.",
   "sr": "Neophodni kolačići se koriste za osnovnu funkcionalnost i bezbednost sajta. Opcioni analitički kolačići i kolačići performansi aktiviraju se samo uz vašu izričitu saglasnost.",

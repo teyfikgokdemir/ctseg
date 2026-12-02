@@ -1,4 +1,4 @@
-export type TradeDeskLocale = 'tr'|'en'|'de'|'it'|'ru'|'fa'|'zh'|'vi'|'ro'|'bg'|'sr'|'ar';
+export type TradeDeskLocale = 'tr'|'en'|'de'|'it'|'ru'|'fa'|'zh'|'vi'|'uk'|'ro'|'bg'|'sr'|'ar';
 
 export type TradeDeskCopy = {
   eyebrow:string;
@@ -82,6 +82,15 @@ export const tradeDeskCopy: Record<TradeDeskLocale,TradeDeskCopy> = {
     cardText:'Chúng tôi phụ trách sourcing, phát triển xuất khẩu, nghiên cứu buyer/nhà phân phối và theo dõi RFQ như một bộ phận bên ngoài.',
     points:['Retainer hàng tháng cho hỗ trợ liên tục','Sourcing, phát triển xuất khẩu và theo dõi buyer/nhà phân phối','Email doanh nghiệp, pipeline CRM và báo cáo định kỳ'],
     cta:'Trao đổi về Bộ phận Ngoại thương thuê ngoài'
+  },
+  uk:{
+    eyebrow:'CTSEG · ЗОВНІШНІЙ ТОРГОВЕЛЬНИЙ ВІДДІЛ',
+    title:'Зовнішня функція міжнародної торгівлі для вашої компанії',
+    text:'CTSEG може виконувати функції зовнішнього торговельного відділу для постійного пошуку постачальників, розвитку експорту, пошуку покупців і дистриб’юторів, супроводу RFQ та комерційної координації. За потреби робота може вестися через корпоративну пошту клієнта з прозорим зазначенням ролі CTSEG.',
+    cardTitle:'Зовнішній торговельний відділ',
+    cardText:'Беремо на себе постачання, розвиток експорту, пошук покупців/дистриб’юторів і супровід RFQ як зовнішню функцію.',
+    points:['Щомісячний ретейнер для постійної торговельної підтримки','Пошук постачальників, розвиток експорту та супровід покупців','Корпоративна пошта, CRM-воронка та регулярна звітність'],
+    cta:'Обговорити зовнішній торговельний відділ'
   },
   ar:{
     eyebrow:'CTSEG · مكتب التجارة الخارجية',

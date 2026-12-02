@@ -154,14 +154,73 @@ const footerSolutionsLabel = ({
 const footerOilsHref = `/${lang}/natural-oils/`;
 const footerOilsLabel = ({tr:'Doğal Yağlar & Kozmetik Ham Maddeleri',en:'Natural Oils & Cosmetic Raw Materials',de:'Natürliche Öle & Kosmetikrohstoffe',it:'Oli Naturali & Materie Prime Cosmetiche',fa:'روغن‌های طبیعی و مواد اولیه آرایشی',ru:'Натуральные масла и косметическое сырье',zh:'天然油脂与化妆品原料',vi:'Tinh dầu & Nguyên liệu Mỹ phẩm',uk:'Натуральні олії та косметична сировина',ro:'Uleiuri Naturale & Materii Prime Cosmetice',bg:'Натурални масла и козметични суровини',he:'שמנים טבעיים וחומרי גלם לקוסמטיקה',ar:'الزيوت الطبيعية ومواد التجميل الخام'} as Record<string,string>)[lang] || 'Natural Oils & Cosmetic Raw Materials';
 const footerCalcHref = `/${lang === 'he' ? 'en' : lang}/tools/fob-cif-calculator/`;
-const footerCalcLabel = lang === 'tr' ? 'FOB / CIF Maliyet Hesaplayıcı' : 'FOB / CIF Landed Cost Calculator';
+const footerCalcLabel = ({
+  tr: 'FOB / CIF Maliyet Hesaplayıcı',
+  en: 'FOB / CIF Landed Cost Calculator',
+  de: 'FOB / CIF Landed-Cost-Rechner',
+  it: 'Calcolatore Costi FOB / CIF',
+  fa: 'محاسبه‌گر هزینه تمام‌شده FOB / CIF',
+  ru: 'Калькулятор стоимости FOB / CIF',
+  zh: 'FOB / CIF 到岸成本计算器',
+  vi: 'Công cụ tính chi phí FOB / CIF',
+  uk: 'Калькулятор вартості FOB / CIF',
+  ro: 'Calculator cost FOB / CIF',
+  bg: 'Калкулатор на разходите FOB / CIF',
+  he: 'מחשבון עלויות FOB / CIF',
+  ar: 'حاسبة تكلفة الشحن FOB / CIF'
+} as Record<string,string>)[lang] || 'FOB / CIF Landed Cost Calculator';
+const footerTradeHouseLabel = ({
+  tr: 'CTSEG · KÜRESEL TİCARET EVİ',
+  en: 'CTSEG · GLOBAL TRADE HOUSE',
+  de: 'CTSEG · GLOBALES HANDELSHAUS',
+  it: 'CTSEG · CASA DI COMMERCIO GLOBALE',
+  fa: 'CTSEG · خانه تجارت جهانی',
+  ru: 'CTSEG · МЕЖДУНАРОДНЫЙ ТОРГОВЫЙ ДОМ',
+  zh: 'CTSEG · 全球贸易机构',
+  vi: 'CTSEG · ĐỐI TÁC THƯƠNG MẠI TOÀN CẦU',
+  uk: 'CTSEG · МІЖНАРОДНИЙ ТОРГОВИЙ ДІМ',
+  ro: 'CTSEG · CASĂ DE COMERȚ GLOBAL',
+  bg: 'CTSEG · МЕЖДУНАРОДНА ТЪРГОВСКА КЪЩА',
+  he: 'CTSEG · בית סחר בינלאומי',
+  ar: 'CTSEG · بيت تجارة عالمي'
+} as Record<string,string>)[lang] || 'CTSEG · GLOBAL TRADE HOUSE';
+const footerCorridorLabel = ({
+  tr: 'Türkiye ↔ Avrupa ↔ Orta Doğu ↔ Asya',
+  en: 'Türkiye ↔ Europe ↔ Middle East ↔ Asia',
+  de: 'Türkiye ↔ Europa ↔ Naher Osten ↔ Asien',
+  it: 'Türkiye ↔ Europa ↔ Medio Oriente ↔ Asia',
+  fa: 'ترکیه ↔ اروپا ↔ خاورمیانه ↔ آسیا',
+  ru: 'Турция ↔ Европа ↔ Ближний Восток ↔ Азия',
+  zh: '土耳其 ↔ 欧洲 ↔ 中东 ↔ 亚洲',
+  vi: 'Thổ Nhĩ Kỳ ↔ Châu Âu ↔ Trung Đông ↔ Châu Á',
+  uk: 'Türkiye ↔ Європа ↔ Близький Схід ↔ Азія',
+  ro: 'Türkiye ↔ Europa ↔ Orientul Mijlociu ↔ Asia',
+  bg: 'Türkiye ↔ Европа ↔ Близък изток ↔ Азия',
+  he: 'טורקיה ↔ אירופה ↔ המזרח התיכון ↔ אסיה',
+  ar: 'Türkiye ↔ أوروبا ↔ الشرق الأوسط ↔ آسيا'
+} as Record<string,string>)[lang] || 'Türkiye ↔ Europe ↔ Middle East ↔ Asia';
+const footerCreditLabel = ({
+  tr: 'Web sitesi tasarım ve geliştirme:',
+  en: 'Website design & development:',
+  de: 'Webdesign & Entwicklung:',
+  it: 'Design e sviluppo web:',
+  fa: 'طراحی و توسعه وب‌سایت:',
+  ru: 'Дизайн и разработка сайта:',
+  zh: '网站设计与开发：',
+  vi: 'Thiết kế & phát triển web:',
+  uk: 'Дизайн та розробка сайту:',
+  ro: 'Design și dezvoltare web:',
+  bg: 'Уеб дизайн и разработка:',
+  he: 'עיצוב ופיתוח אתר:',
+  ar: 'تصميم وتطوير الموقع:'
+} as Record<string,string>)[lang] || 'Website design & development:';
 ---
 <footer class="site-footer">
   <div class="footer-markets-wrap"><div class="container footer-markets"><div class="footer-markets-label"><span class="footer-markets-kicker">CTSEG</span><strong>{marketLabel}</strong></div><nav class="footer-market-links" aria-label={marketLabel}>{marketLocales.map((item) => (<a href={item.href} class:list={['footer-market-link', item.code === lang && 'is-active']} aria-current={item.code === lang ? 'page' : undefined} data-footer-locale={item.code}><img aria-hidden="true" class="footer-market-flag" src={item.flagSrc} width="24" height="16" alt="" loading="lazy" decoding="async" /><span>{item.label}</span></a>))}</nav></div></div>
   <div class="container footer-statement" aria-hidden="true">
-    <span>{lang === 'uk' ? 'CTSEG · МІЖНАРОДНИЙ ТОРГОВИЙ ДІМ' : lang === 'he' ? 'CTSEG · בית סחר בינלאומי' : lang === 'ar' ? 'CTSEG · بيت تجارة عالمي' : 'CTSEG · GLOBAL TRADE HOUSE'}</span>
+    <span>{footerTradeHouseLabel}</span>
     <strong>{footerStatement}</strong>
-    <i>{lang === 'uk' ? 'Türkiye ↔ Європа ↔ Близький Схід ↔ Азія' : lang === 'he' ? 'טורקיה ↔ אירופה ↔ המזרח התיכון ↔ אסיה' : lang === 'ar' ? 'Türkiye ↔ أوروبا ↔ الشرق الأوسط ↔ آسيا' : 'Türkiye ↔ Europe ↔ Middle East ↔ Asia'}</i>
+    <i>{footerCorridorLabel}</i>
   </div>
   <div class="container footer-main">
     <div class="footer-brand"><a class="brand footer-logo-lockup" href={footerPath('home')}><img src="/images/ctseg-premium-lockup.svg" width="335" height="100" alt="CTSEG Global Trade House" loading="lazy" decoding="async" /></a><p>{description}</p><div class="footer-company"><strong>{lang === 'he' ? 'CTSEG Sanayi ve Ticaret Limited Şirketi' : (company.name[lang] || company.name.en)}</strong><span>{company.foundingYear} · {corporate.footerLocation}</span></div></div>
@@ -172,7 +231,7 @@ const footerCalcLabel = lang === 'tr' ? 'FOB / CIF Maliyet Hesaplayıcı' : 'FOB
   <div class="container footer-bottom">
     <p>{copyright}</p>
     <nav aria-label={lang === 'he' ? 'מידע משפטי' : lang === 'uk' ? 'Правова інформація' : lang === 'ar' ? 'معلومات قانونية' : 'Legal'}>{legalIds.map((id) => <a href={lang === 'he' ? ({privacy:'/he/מדיניות-פרטיות/',cookies:'/he/מדיניות-עוגיות/',terms:'/he/תנאי-שימוש/','data-protection':'/he/הודעת-הגנת-מידע/'} as Record<string,string>)[id] : localizedPath(lang, 'legal', id)}>{lang === 'he' ? ({privacy:'מדיניות פרטיות',cookies:'מדיניות עוגיות',terms:'תנאי שימוש','data-protection':'הודעת פרטיות'} as Record<string,string>)[id] : (legal[id].titles[lang] || legal[id].titles.en)}</a>)}</nav>
-    <p class="footer-credit">{lang === 'he' ? 'עיצוב ופיתוח אתר:' : lang === 'tr' ? 'Web sitesi tasarım ve geliştirme:' : lang === 'ar' ? 'تصميم وتطوير الموقع:' : 'Website design & development:'} <a href="https://qctcommerce.com/" target="_blank" rel="noopener noreferrer">QCT Commerce</a></p>
+    <p class="footer-credit">{footerCreditLabel} <a href="https://qctcommerce.com/" target="_blank" rel="noopener noreferrer">QCT Commerce</a></p>
   </div>
 </footer>
 <style is:global>

@@ -2,6 +2,7 @@
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import FobCifCalculator from '../../../../components/FobCifCalculator.astro';
 import { activeLocales } from '../../../../data/locales';
+import { fobCifLocales } from '../../../../data/fob-cif-locales';
 
 export function getStaticPaths() {
   return activeLocales
@@ -12,14 +13,9 @@ export function getStaticPaths() {
 const toolLocales = activeLocales.filter((l) => l !== 'he');
 
 const { lang } = Astro.props;
-const isTr = lang === 'tr';
-
-const title = isTr
-  ? 'FOB / CIF Konteyner ve Birim Maliyet Hesaplayıcı | CTSEG'
-  : 'FOB / CIF Container & Landed Cost Calculator | CTSEG';
-const description = isTr
-  ? '20ft ve 40ft konteyner yüklemelerinde FOB birim fiyat, liman masrafı, deniz navlunu, sigorta ve gümrük vergisiyle kg ve ton başına teslim maliyeti hesaplayın.'
-  : 'Calculate landed cost per kg and metric ton for 20ft and 40ft container shipments including FOB price, port handling, ocean freight, marine insurance, and duty.';
+const localeCopy = fobCifLocales[lang] || fobCifLocales.en;
+const title = localeCopy.metaTitle;
+const description = localeCopy.metaDescription;
 
 const origin = 'https://ctseg.com.tr';
 const canonical = `${origin}/${lang}/tools/fob-cif-calculator/`;

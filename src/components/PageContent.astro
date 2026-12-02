@@ -779,7 +779,19 @@ const insightCategories: Record<string, Record<Locale, string>> = {
 const arabicInsightCategories:Record<string,string>={
   'strategic-vs-procurement':'التوريد الاستراتيجي','supplier-selection':'اختيار الموردين','supplier-risk':'المخاطر والتحقق','total-cost':'التكلفة وTCO','rfq':'هيكلة RFQ','supply-chain-risk':'مخاطر سلسلة التوريد','origin-compliance':'المنشأ والامتثال','nearshoring-europe-turkey':'القرب الجغرافي والخدمات اللوجستية','turkey-manufacturer-sourcing':'المصانع والتحقق','china-vs-turkey-sourcing':'مقارنة أسواق التوريد','vietnam-turkey-trade-routes':'ممرات التجارة','iran-turkey-commodity-corridors':'السلع والمواد الخام','private-label-contract-manufacturing':'العلامة الخاصة وOEM','supplier-due-diligence':'العناية الواجبة بالمورد','turkey-export-market-entry':'دخول الأسواق وتطوير الصادرات','landed-cost-moq-optimization':'التكلفة الواصلة وتحسين MOQ','trade-house-vs-broker':'نموذج بيت التجارة','dried-apricots-fob-mersin-specs':'مواصفات التصدير','pistachio-saffron-wholesale-hs-incoterms':'رموز HS والجودة'
 };
+const extraInsightCategories: Record<string, Record<string, string>> = {
+  uk: {
+    'strategic-vs-procurement':'Стратегічне постачання','supplier-selection':'Вибір постачальників','supplier-risk':'Ризики та перевірка','total-cost':'Вартість і TCO','rfq':'Архітектура RFQ','supply-chain-risk':'Ризики ланцюга постачання','origin-compliance':'Походження та відповідність','nearshoring-europe-turkey':'Nearshoring і логістика','turkey-manufacturer-sourcing':'Фабрики та аудит','china-vs-turkey-sourcing':'Порівняння ринків','vietnam-turkey-trade-routes':'Торговельні коридори','iran-turkey-commodity-corridors':'Сировина та товари','private-label-contract-manufacturing':'Private Label і OEM','supplier-due-diligence':'Перевірка контрагентів','turkey-export-market-entry':'Експортна стратегія','landed-cost-moq-optimization':'Landed Cost і MOQ','trade-house-vs-broker':'Управління торгівлею','dried-apricots-fob-mersin-specs':'Експортні специфікації','pistachio-saffron-wholesale-hs-incoterms':'Коди HS і якість'
+  },
+  ro: {
+    'strategic-vs-procurement':'Sourcing strategic','supplier-selection':'Selecția furnizorilor','supplier-risk':'Risc și verificare','total-cost':'Cost și TCO','rfq':'Arhitectură RFQ','supply-chain-risk':'Riscul lanțului de aprovizionare','origin-compliance':'Origine și conformitate','nearshoring-europe-turkey':'Nearshoring și logistică','turkey-manufacturer-sourcing':'Audit de fabrică','china-vs-turkey-sourcing':'Comparație de piețe','vietnam-turkey-trade-routes':'Coridoare comerciale','iran-turkey-commodity-corridors':'Materii prime','private-label-contract-manufacturing':'Private Label și OEM','supplier-due-diligence':'Due diligence și antifraudă','turkey-export-market-entry':'Strategie de export','landed-cost-moq-optimization':'Landed Cost și MOQ','trade-house-vs-broker':'Guvernanță comercială','dried-apricots-fob-mersin-specs':'Specificații de export','pistachio-saffron-wholesale-hs-incoterms':'Coduri HS și calitate'
+  },
+  bg: {
+    'strategic-vs-procurement':'Стратегическо снабдяване','supplier-selection':'Избор на доставчици','supplier-risk':'Риск и проверка','total-cost':'Разходи и TCO','rfq':'RFQ архитектура','supply-chain-risk':'Риск по веригата','origin-compliance':'Произход и съответствие','nearshoring-europe-turkey':'Ниършоринг и логистика','turkey-manufacturer-sourcing':'Фабричен одит','china-vs-turkey-sourcing':'Сравнение на пазари','vietnam-turkey-trade-routes':'Търговски коридори','iran-turkey-commodity-corridors':'Суровини и стоки','private-label-contract-manufacturing':'Private Label и OEM','supplier-due-diligence':'Дю дилиджънс','turkey-export-market-entry':'Експортна стратегия','landed-cost-moq-optimization':'Landed Cost и MOQ','trade-house-vs-broker':'Търговско управление','dried-apricots-fob-mersin-specs':'Експортни спецификации','pistachio-saffron-wholesale-hs-incoterms':'HS кодове и качество'
+  }
+};
 for(const [id,label] of Object.entries(arabicInsightCategories)) if(insightCategories[id]) (insightCategories[id] as any).ar=label;
+for(const [loc,map] of Object.entries(extraInsightCategories)) for(const [id,label] of Object.entries(map)) if(insightCategories[id]) (insightCategories[id] as any)[loc]=label;
 
 const advisoryDeskCopy: Record<Locale, { kicker: string; title: string; lead: string; cta: string }> = {
   tr: {
@@ -1353,7 +1365,7 @@ const verifiedLater = {
         <ul class="check-list">{tradeDesk.points.map((item)=><li>{item}</li>)}</ul>
       </div>
       <aside class="side-panel">
-        <p class="eyebrow">CTSEG · {lang === 'ro' ? 'Birou comercial extern' : lang === 'bg' ? 'Външен търговски отдел' : lang === 'sr' ? 'Eksterni trgovinski desk' : lang === 'ar' ? 'مكتب التجارة الخارجية' : 'Trade Desk'}</p>
+        <p class="eyebrow">CTSEG · {({tr:'Dış Ticaret Masası',en:'External Trade Desk',de:'Externer Handelsdesk',it:'Ufficio Commercio Estero',ru:'Внешний торговый отдел',fa:'میز تجارت خارجی',zh:'外包国际贸易部',vi:'Bộ phận Ngoại thương',uk:'Зовнішній торговельний відділ',ro:'Birou comercial extern',bg:'Външен търговски отдел',sr:'Eksterni trgovinski desk',ar:'مكتب التجارة الخارجية'} as Record<string,string>)[lang] || 'Trade Desk'}</p>
         <h3>{tradeDesk.title}</h3>
         <a class="button" href={`${sectionHref('contact')}?intent=external_trade_desk&direction=other&category=other#commercial-form`} data-contact-intent="external_trade_desk">{tradeDesk.cta}</a>
       </aside>
@@ -1412,9 +1424,9 @@ const verifiedLater = {
             <div class="content-block"><h2>{detailedService.outcomesTitle}</h2><ul class="check-list">{detailedService.outcomes.map((item) => <li>{item}</li>)}</ul></div>
             <div class="content-block faq"><h2>{t.faq}</h2>{detailedService.faq.map((item,index) => <details open={index === 0}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
             <div class="content-block">
-              <h2>{lang === 'tr' ? 'İlgili kaynaklar' : lang === 'ro' ? 'Resurse conexe' : lang === 'bg' ? 'Свързани ресурси' : lang === 'sr' ? 'Povezani resursi' : lang === 'ar' ? 'موارد ذات صلة' : 'Related resources'}</h2>
+              <h2>{({tr:'İlgili kaynaklar',en:'Related resources',de:'Weiterführende Ressourcen',it:'Risorse correlate',ru:'Полезные материалы',fa:'منابع مرتبط',zh:'相关资源',vi:'Tài nguyên liên quan',uk:'Пов’язані ресурси',ro:'Resurse conexe',bg:'Свързани ресурси',sr:'Povezani resursi',ar:'موارد ذات صلة'} as Record<string,string>)[lang] || 'Related resources'}</h2>
               <p><a class="text-link" href={sectionHref('services')}>{t.allServices} →</a></p>
-              <p><a class="text-link" href={sectionHref('insights')}>{lang === 'tr' ? 'Satın alma içgörülerini inceleyin' : lang === 'ro' ? 'Explorează analizele de sourcing' : lang === 'bg' ? 'Разгледайте анализите за снабдяване' : lang === 'sr' ? 'Pogledajte sourcing uvide' : lang === 'ar' ? 'استكشف رؤى التوريد' : 'Explore sourcing insights'} →</a></p>
+              <p><a class="text-link" href={sectionHref('insights')}>{({tr:'Satın alma içgörülerini inceleyin',en:'Explore sourcing insights',de:'Beschaffungseinblicke ansehen',it:'Esplora gli approfondimenti sul sourcing',ru:'Изучить аналитику по закупкам',fa:'مشاهده تحلیل‌های تأمین',zh:'浏览采购洞察',vi:'Khám phá phân tích tìm nguồn hàng',uk:'Переглянути аналітику постачання',ro:'Explorează analizele de sourcing',bg:'Разгледайте анализите за снабдяване',sr:'Pogledajte sourcing uvide',ar:'استكشف رؤى التوريد'} as Record<string,string>)[lang] || 'Explore sourcing insights'} →</a></p>
               <p><a class="text-link" href={sectionHref('contact')}>{t.contact} →</a></p>
             </div>
           </>
@@ -1555,7 +1567,21 @@ const verifiedLater = {
               evidence.intendedUse[lang],
               evidence.quoteRequirements[lang]
             ] : [
-              lang === 'uk' && product.origin === 'Iran' ? 'Іран' : lang === 'ar' ? (product.origin === 'Iran' ? 'إيران' : 'Türkiye / إيران / مصدر موثّق') : product.origin,product.names[lang],verifiedLater[0],verifiedLater[1],verifiedLater[2],
+              ({
+                tr: product.origin === 'Iran' ? 'İran' : 'Türkiye / İran / doğrulanmış kaynak',
+                en: product.origin,
+                de: product.origin === 'Iran' ? 'Iran' : 'Türkiye / Iran / geprüfte Herkunft',
+                it: product.origin === 'Iran' ? 'Iran' : 'Türkiye / Iran / origine verificata',
+                ru: product.origin === 'Iran' ? 'Иран' : 'Турция / Иран / проверенный источник',
+                fa: product.origin === 'Iran' ? 'ایران' : 'ترکیه / ایران / منبع تأییدشده',
+                zh: product.origin === 'Iran' ? '伊朗' : '土耳其 / 伊朗 / 认证供应源',
+                vi: product.origin === 'Iran' ? 'Iran' : 'Thổ Nhĩ Kỳ / Iran / nguồn xác minh',
+                uk: product.origin === 'Iran' ? 'Іран' : 'Türkiye / Іран / перевірене джерело',
+                ro: product.origin === 'Iran' ? 'Iran' : 'Türkiye / Iran / sursă verificată',
+                bg: product.origin === 'Iran' ? 'Иран' : 'Türkiye / Иран / проверен източник',
+                sr: product.origin === 'Iran' ? 'Iran' : 'Türkiye / Iran / provereni izvor',
+                ar: product.origin === 'Iran' ? 'إيران' : 'Türkiye / إيران / مصدر موثّق'
+              } as Record<string,string>)[lang] || product.origin,product.names[lang],verifiedLater[0],verifiedLater[1],verifiedLater[2],
               verifiedLater[3],verifiedLater[4],verifiedLater[1],verifiedLater[1],verifiedLater[0],
               copy.productUses.join(' · '),
               lang === 'tr' ? 'Spesifikasyon, miktar, ambalaj, teslim yeri, hedef tarih ve belge beklentisi' :
@@ -2051,7 +2077,7 @@ const verifiedLater = {
               {advisoryDeskCopy[lang].cta} →
             </a>
             <a class="button button-secondary" href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer">
-              {lang === 'ar' ? 'تواصل مباشر عبر WhatsApp ↖' : 'WhatsApp Direct Desk ↗'}
+              {({tr:'WhatsApp Doğrudan İletişim ↗',en:'WhatsApp Direct Desk ↗',de:'WhatsApp-Direktkontakt ↗',it:'Contatto diretto WhatsApp ↗',ru:'Прямая связь в WhatsApp ↗',fa:'ارتباط مستقیم واتساپ ↗',zh:'WhatsApp 直接联系 ↗',vi:'Liên hệ trực tiếp WhatsApp ↗',uk:'Прямий контакт у WhatsApp ↗',ro:'Contact direct WhatsApp ↗',bg:'Директен контакт в WhatsApp ↗',sr:'Direktan WhatsApp kontakt ↗',ar:'تواصل مباشر عبر WhatsApp ↖'} as Record<string,string>)[lang] || 'WhatsApp Direct Desk ↗'}
             </a>
           </div>
         </div>
@@ -2171,7 +2197,7 @@ const verifiedLater = {
               {articleRfqDesk.cta} →
             </a>
             <a class="button button-secondary" href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer">
-              {lang === 'ar' ? 'تواصل مباشر عبر WhatsApp ↖' : 'WhatsApp Direct Desk ↗'}
+              {({tr:'WhatsApp Doğrudan İletişim ↗',en:'WhatsApp Direct Desk ↗',de:'WhatsApp-Direktkontakt ↗',it:'Contatto diretto WhatsApp ↗',ru:'Прямая связь в WhatsApp ↗',fa:'ارتباط مستقیم واتساپ ↗',zh:'WhatsApp 直接联系 ↗',vi:'Liên hệ trực tiếp WhatsApp ↗',uk:'Прямий контакт у WhatsApp ↗',ro:'Contact direct WhatsApp ↗',bg:'Директен контакт в WhatsApp ↗',sr:'Direktan WhatsApp kontakt ↗',ar:'تواصل مباشر عبر WhatsApp ↖'} as Record<string,string>)[lang] || 'WhatsApp Direct Desk ↗'}
             </a>
           </div>
         </div>
