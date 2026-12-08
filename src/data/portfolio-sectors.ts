@@ -59,7 +59,7 @@ export const portfolioLocaleCopy: Record<ActiveLocale, PortfolioLocaleCopy> = {
   tr: {
     kicker: 'SEKTÖREL B2B TEDARİK PORTFÖYÜ',
     title: 'Yedi sektörde stratejik B2B tedarik',
-    lead: 'Doğal yağlar ve kozmetik ham maddeleri, gıda ve tarım, kuruyemiş ve kuru meyve, yem, endüstriyel ekipman, ambalaj ve tekstil alanlarında tedarikçi araştırması, numune ve teklif süreçlerini koordine ediyoruz.',
+    lead: 'Küresel tedarikte üretici araştırması, numune ve teklif süreçlerini koordine ediyoruz.',
     exploreLabel: 'Kategoriyi İncele',
     rfqLabel: 'Teklif Talebi (RFQ)',
     nutsSectionKicker: 'KURUYEMİŞ, TOHUM VE KURU MEYVELER PORTFÖYÜ',
