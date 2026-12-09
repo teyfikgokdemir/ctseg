@@ -181,6 +181,28 @@ for (const pathname of requiredCanonicalPaths) {
   if (!indexablePages.has(`${origin}${pathname}`)) errors.push(`${pathname}: required GSC canonical target is missing`);
 }
 
+// Every poultry programme and market needs an ordinary HTML link from its local hub.
+const poultryHubs = {
+  tr: '/tr/turkiyeden-kanatli-yemi-tedariki/',
+  en: '/en/turkiye-poultry-feed-sourcing/',
+  ar: '/ar/توريد-اعلاف-الدواجن-من-تركيا/'
+};
+for (const [locale, pathname] of Object.entries(poultryHubs)) {
+  const url = normalizeUrl(pathname);
+  const hub = indexablePages.get(url);
+  const pages = [...indexablePages].filter(([target, entry]) =>
+    target !== url && target.startsWith(`${origin}/${locale}/`) && entry.html.includes('#poultry-feed-sourcing')
+  );
+  if (!hub || pages.length !== 7) {
+    errors.push(`${locale}: expected an indexable poultry hub and seven supporting pages`);
+    continue;
+  }
+  const links = new Set([...hub.html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((match) => normalizeUrl(match[1])));
+  for (const [target] of pages) {
+    if (!links.has(target)) errors.push(`${locale}: poultry hub does not link to ${target}`);
+  }
+}
+
 const serviceSchemaPages = [...indexablePages.values()].filter((page) => page.html.includes('"@type":"Service"'));
 const blogSchemaPages = [...indexablePages.values()].filter((page) => page.html.includes('"@type":"Blog"'));
 const blogPostingPages = [...indexablePages.values()].filter((page) => page.html.includes('"@type":"BlogPosting"'));
