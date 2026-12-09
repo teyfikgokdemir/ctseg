@@ -139,6 +139,8 @@ const redirects = redirectsText.split(/\r?\n/)
     return {source,target,status};
   });
 const redirectsBySource = new Map(redirects.map((item) => [item.source,item]));
+const staticRedirectCount = redirects.filter(({source}) => !/[*:]/.test(source)).length;
+if (staticRedirectCount > 2000) errors.push(`Cloudflare Pages static redirect limit exceeded: ${staticRedirectCount}`);
 for (const redirect of redirects) {
   if (redirect.status !== '301') errors.push(`${redirect.source}: redirect status must be 301`);
   if (redirect.source === redirect.target) errors.push(`${redirect.source}: redirect loop`);
@@ -156,7 +158,13 @@ const requiredRedirects = {
   '/en/blog/supply-chain-risk-management/':'/en/insights/supply-chain-risk-management/',
   '/en/blog/total-cost-of-ownership-procurement/':'/en/insights/total-cost-of-ownership/',
   '/tr/blog/toplam-sahip-olma-maliyeti-tco/':'/tr/icgoruler/toplam-sahip-olma-maliyeti/',
-  '/tr/kvkk/':'/tr/kvkk-aydinlatma-metni/'
+  '/tr/kvkk/':'/tr/kvkk-aydinlatma-metni/',
+  '/tr/hizmetler/maliyet-optimizasyonu-tco/':'/tr/hizmetler/toplam-maliyet-optimizasyonu/',
+  '/uk/trade-products/raisins/':'/uk/torhovi-produkty/raisins/',
+  '/uk/trade-products/raisins':'/uk/torhovi-produkty/raisins/',
+  '/uk/insights/how-to-write-an-effective-rfq/':'/uk/analityka/how-to-write-an-effective-rfq/',
+  '/ro/services/market-entry/':'/ro/servicii/intrare-pe-piata/',
+  '/bg/about/':'/bg/za-nas/'
   ,'/fa/tamin-beynolmelali-iran/':'/fa/'
   ,'/zh/zhongguo-qiye-jinru-tuerqi-he-ouzhou-shichang/':'/zh/'
   ,'/vi/xuat-khau-tu-viet-nam-sang-tho-nhi-ky-va-chau-au/':'/vi/'
