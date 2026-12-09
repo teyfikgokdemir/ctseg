@@ -3,6 +3,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { onRequest } from '../functions/_middleware.js';
 
+import { gscLegacyRedirects } from '../src/data/gsc-legacy-redirects.mjs';
+
 const retired = JSON.parse(readFileSync('docs/migrations/2026-11-08-retired-glass-routes.json', 'utf8'));
 const baseline = JSON.parse(readFileSync('docs/migrations/2026-11-08-baseline-url-decisions.json', 'utf8'));
 const walk = dir => readdirSync(dir, { withFileTypes:true }).flatMap(entry => entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)]);
@@ -26,6 +28,28 @@ for (const record of baseline.filter(record => record.status === 301)) {
     }
   }
 }
+for (const [path,target] of gscLegacyRedirects) {
+  assert(!existsSync(join('dist',path,'index.html')), `Legacy source still emitted: ${path}`);
+  assert(existsSync(join('dist',target,'index.html')), `Missing legacy destination: ${target}`);
+  assert.equal(path.split('/')[1], target.split('/')[1], `Redirect changes language: ${path}`);
+  for (const source of [path,path.slice(0,-1)]) {
+    assert.deepEqual(redirects.get(source),{target,status:'301'});
+    for (const method of ['GET','HEAD']) {
+      const resp = await onRequest({
+        request:new Request(`https://preview.ctseg.pages.dev${source}?intent=buyer_request`,{method}),
+        next:()=>{throw Error(`Legacy redirect reached asset fallback: ${source}`);}
+      });
+      assert.equal(resp.status,301);
+      assert.equal(resp.headers.get('location'),`${target}?intent=buyer_request`);
+      assert.equal(await resp.text(),'');
+    }
+  }
+}
+const oldContactPost = await onRequest({
+  request:new Request('https://ctseg.com.tr/uk/contact/', {method:'POST'}),
+  next:()=> 'unchanged'
+});
+assert.equal(oldContactPost,'unchanged');
 for (const route of retired) {
   assert(!existsSync(join('dist', route, 'index.html')), `Retired page still emitted: ${route}`);
   for (const path of [route, route.replace(/\/$/, '')]) {

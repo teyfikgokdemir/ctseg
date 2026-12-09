@@ -1,6 +1,8 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
+import { gscLegacyRedirects } from '../src/data/gsc-legacy-redirects.mjs';
+
 const dist = resolve('dist');
 const redirectsFile = join(dist, '_redirects');
 if (!existsSync(dist) || !existsSync(redirectsFile)) {
@@ -19,7 +21,8 @@ for (const route of retiredPortfolioRoutes) {
   if (existsSync(join(dist, route, 'index.html'))) throw new Error(`Retired portfolio route emitted: ${route}`);
 }
 
-const original = readFileSync(redirectsFile, 'utf8').trimEnd();
+const legacyRules = [...gscLegacyRedirects].map(([source,target]) => `${source} ${target} 301`);
+const original = `${readFileSync(redirectsFile, 'utf8').trimEnd()}\n\n# Verified exact same-language Search Console migrations\n${legacyRules.join('\n')}`;
 const configuredSources = new Set(
   original.split(/\r?\n/)
     .map((line) => line.trim())
