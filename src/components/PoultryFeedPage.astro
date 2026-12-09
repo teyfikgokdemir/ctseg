@@ -1,13 +1,23 @@
 ---
-import type { PoultryFeedPage as Page, PoultryFeedLocale } from '../data/poultry-feed';
-import { poultryFeedCommon, poultryFeedFaqs } from '../data/poultry-feed';
+import type { PoultryFeedPage as Page, PoultryFeedId, PoultryFeedLocale } from '../data/poultry-feed';
+import { poultryFeedCommon, poultryFeedContent, poultryFeedFaqs, poultryFeedIds, poultryFeedPath } from '../data/poultry-feed';
 
-const { lang, page } = Astro.props as { lang:PoultryFeedLocale; page:Page };
+const { lang, page, id } = Astro.props as { lang:PoultryFeedLocale; page:Page; id:PoultryFeedId };
 const common=poultryFeedCommon[lang];
 const labels={tr:{faq:'Sık sorulan sorular',note:'CTSEG · BAĞIMSIZ B2B KOORDİNASYON'},en:{faq:'Frequently asked questions',note:'CTSEG · INDEPENDENT B2B COORDINATION'},ar:{faq:'الأسئلة الشائعة',note:'CTSEG · تنسيق B2B مستقل'}}[lang];
 const faqs=poultryFeedFaqs(lang,page);
 const programmePages=new Set(['chick-starter-0-14-days','chick-starter-0-30-days','broiler-grower-finisher-feed','commercial-layer-feed','breeder-feed']);
-const image=programmePages.has((Astro.props as { id?:string }).id || '') ? '/images/poultry-feed-document-review.png' : '/images/poultry-feed-sourcing-warehouse.png';
+const hubId:PoultryFeedId = 'turkiye-poultry-feed-sourcing';
+const relatedLabels = {
+  tr: { title:'Kanatlı yemi programları ve pazarlar', programmes:'Yem programları', markets:'Hedef pazarlar' },
+  en: { title:'Poultry-feed programmes and markets', programmes:'Feed programmes', markets:'Destination markets' },
+  ar: { title:'برامج أعلاف الدواجن والأسواق', programmes:'برامج الأعلاف', markets:'الأسواق المستهدفة' }
+}[lang];
+const relatedGroups = [
+  { label:relatedLabels.programmes, pages:poultryFeedIds.filter(item => programmePages.has(item)) },
+  { label:relatedLabels.markets, pages:poultryFeedIds.filter(item => item !== hubId && !programmePages.has(item)) }
+];
+const image=programmePages.has(id) ? '/images/poultry-feed-document-review.png' : '/images/poultry-feed-sourcing-warehouse.png';
 const imageAlt={tr:'Kanatlı yemi tedarik ve belge değerlendirme süreci',en:'Poultry-feed sourcing and document-review process',ar:'عملية توريد أعلاف الدواجن ومراجعة الوثائق'}[lang];
 const dispatchImageAlt={tr:'Kanatlı yemi sevkiyat hazırlığı ve talep belgeleri',en:'Poultry-feed dispatch preparation and request documents',ar:'تجهيز شحن أعلاف الدواجن ووثائق الطلب'}[lang];
 const sampleReviewImageAlt={tr:'Kanatlı yemi numune ve belge incelemesi',en:'Poultry-feed sample and document review',ar:'مراجعة عينات أعلاف الدواجن والوثائق'}[lang];
@@ -19,6 +29,13 @@ const flockImageAlt={tr:'Kanatlı ve civcivlerin bulunduğu kümes ortamı',en:'
   <div class="content-block poultry-card"><h2>{page.scopeTitle}</h2><ul class="check-list">{page.scope.map((item)=><li>{item}</li>)}</ul></div>
   <div class="content-block poultry-card"><h2>{page.assessmentTitle}</h2><p>{page.assessment}</p><ul class="check-list">{common.checks.map((item)=><li>{item}</li>)}</ul></div>
   <div class="content-block origin-note poultry-market-note"><h2>{page.marketTitle}</h2><p>{page.market}</p></div>
+  {id === hubId && <nav class="content-block poultry-card" aria-labelledby="poultry-related-title">
+    <h2 id="poultry-related-title">{relatedLabels.title}</h2>
+    {relatedGroups.map(group => <div>
+      <h3>{group.label}</h3>
+      <ul>{group.pages.map(item => <li><a href={poultryFeedPath(lang,item)}>{poultryFeedContent[lang][item].title}</a></li>)}</ul>
+    </div>)}
+  </nav>}
   <div class="content-block faq poultry-faq"><h2>{labels.faq}</h2>{faqs.map((item,index)=><details open={index===0}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
 </div><aside class="side-panel poultry-side-panel"><figure class="poultry-side-panel__image"><img src="/images/poultry-feed-rfq-desk.png" width="1122" height="1536" loading="eager" decoding="async" alt={imageAlt}/></figure><p class="eyebrow">{labels.note}</p><h2>{page.scopeTitle}</h2><p>{common.footer}</p><a class="button" href={common.contact} data-contact-intent="buyer_request">{page.cta}</a><figure class="poultry-side-panel__image poultry-side-panel__image--dispatch"><img src="/images/poultry-feed-export-dispatch.png" width="1122" height="1536" loading="lazy" decoding="async" alt={dispatchImageAlt}/></figure><figure class="poultry-side-panel__image poultry-side-panel__image--sample"><img src="/images/poultry-feed-sample-review.png" width="1122" height="1536" loading="lazy" decoding="async" alt={sampleReviewImageAlt}/></figure><figure class="poultry-side-panel__image poultry-side-panel__image--flock"><img src="/images/poultry-feed-flock-and-chicks.png" width="1122" height="1536" loading="lazy" decoding="async" alt={flockImageAlt}/></figure></aside></div></section>
 <style is:global>
