@@ -1,3 +1,5 @@
+import { gscLegacyRedirects } from '../src/data/gsc-legacy-redirects.mjs';
+
 // Exact approved overview decisions; check:migration verifies every entry against docs/migrations.
 const overviewTargets = new Map([
   ["/tr/hizmetler/", "/tr/solutions/"],
@@ -46,6 +48,14 @@ export async function onRequest(context) {
   const overviewTarget = overviewTargets.get(decodedPath.endsWith('/') ? decodedPath : `${decodedPath}/`);
   if (overviewTarget) {
     return new Response(null, {status:301,headers:{Location:`${overviewTarget}${url.search}`}});
+  }
+  // Match exact moved HTML routes only; leave API and non-navigation methods alone.
+  if (context.request.method === 'GET' || context.request.method === 'HEAD') {
+    const canonicalPath = decodedPath.endsWith('/') ? decodedPath : `${decodedPath}/`;
+    const legacyTarget = gscLegacyRedirects.get(canonicalPath);
+    if (legacyTarget) {
+      return new Response(null, { status:301, headers:{ Location:`${legacyTarget}${url.search}` } });
+    }
   }
   return context.next();
 }
