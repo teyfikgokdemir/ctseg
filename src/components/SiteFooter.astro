@@ -265,5 +265,47 @@ const footerCreditLabel = ({
     .site-footer .footer-brand .footer-logo-lockup>img{width:205px!important}
   }
 
+
+  /* Mobile footer: keep every link, remove decorative height, and group real actions. */
+  @media(max-width:720px){
+    .site-footer{padding:0 0 20px!important}
+    .site-footer .footer-statement{display:none}
+    .site-footer .footer-markets-wrap{border-top:1px solid rgba(225,191,125,.32);background:#171916}
+    .site-footer .footer-markets{gap:12px;padding-block:18px}
+    .site-footer .footer-markets-label{justify-content:flex-start;gap:10px}
+    .site-footer .footer-markets-label strong{font-size:11px;white-space:normal}
+    .site-footer .footer-market-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .site-footer .footer-market-link{
+      min-height:44px;padding:6px;gap:5px;justify-content:center;
+      border-radius:8px;font-size:11px;line-height:1.2;text-align:center;white-space:normal;
+    }
+    .site-footer .footer-market-link span{min-width:0;overflow-wrap:anywhere}
+    .site-footer .footer-market-flag{flex:none;width:16px;height:11px}
+    .site-footer .footer-main{
+      grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)!important;
+      align-items:start;gap:20px 14px!important;padding-block:22px 14px!important;
+    }
+    .site-footer .footer-brand{grid-column:1/-1;padding-bottom:16px;border-bottom:1px solid #3a3c34}
+    .site-footer .footer-brand .footer-logo-lockup{height:auto;min-width:0}
+    .site-footer .footer-brand p{margin:10px 0 7px!important;font-size:13px;line-height:1.5}
+    .site-footer .footer-company{font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+    .site-footer .footer-company strong{display:block;font-size:12px}
+    .site-footer .footer-main nav{min-width:0;gap:0}
+    .site-footer .footer-main nav>strong{
+      margin:0 0 3px!important;font-family:inherit;font-size:12px;font-weight:750;
+      line-height:1.35;letter-spacing:.04em;color:#e1bf7d!important;overflow-wrap:anywhere;
+    }
+    .site-footer .footer-main nav>a,.site-footer .footer-bottom nav>a{
+      min-height:44px;display:flex;align-items:center;padding-block:5px;
+      font-size:13px;line-height:1.28;overflow-wrap:anywhere;
+    }
+    .site-footer .footer-main nav>a[href^="mailto:"]{font-size:12px}
+    .site-footer .footer-bottom{display:grid;gap:3px!important;margin-top:0!important;padding-top:14px!important;text-align:start}
+    .site-footer .footer-bottom nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+    .site-footer .footer-bottom nav>a,.site-footer .footer-bottom p{font-size:12px;line-height:1.45}
+    .site-footer .footer-bottom .footer-credit{margin-top:6px!important}
+    .site-footer a:focus-visible{outline:2px solid #e1bf7d;outline-offset:2px}
+  }
+
 </style>
 <script src="/premium-motion.js" defer></script>
