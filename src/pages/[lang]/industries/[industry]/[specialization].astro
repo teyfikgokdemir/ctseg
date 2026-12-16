@@ -538,6 +538,14 @@ const relatedSpecs = industrySpecializations
   .spec-col-box .section-head h2{font-size:clamp(24px,2.4vw,36px);max-width:19ch}
   .spec-list{gap:18px}
   .spec-list li{font-size:clamp(15px,1.2vw,17px);line-height:1.68}
+  /* These sections use dark surfaces; the generic light-section text rule must not win. */
+  .spec-page :is(.spec-details-section,.spec-operations-section) .spec-list li,
+  .spec-page .spec-faq-section .answer-grid p {
+    color:#e2e8dc!important;
+  }
+  .spec-page :is(.spec-details-section,.spec-operations-section,.spec-faq-section) .section-head .eyebrow {
+    color:#c4f000!important;
+  }
   .spec-process-section{background:#e3e8dc;color:#1c2a20}
   .spec-process-section .section-head h2{color:#1c2a20}
   .spec-process-section .detailed-process{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,72px)}
