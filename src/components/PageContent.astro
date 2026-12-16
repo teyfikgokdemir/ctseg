@@ -14,6 +14,7 @@ import ProductCard from './ProductCard.astro';
 import ProductMedia from './ProductMedia.astro';
 import ResponsiveImage from './ResponsiveImage.astro';
 import CommercialRequestForm from './CommercialRequestForm.astro';
+import { whatsappSourceHref } from '../data/contact-experience';
 import HomepagePromoVideo from './HomepagePromoVideo.astro';
 import TradeMarquee from './TradeMarquee.astro';
 import { FEATURE_IMAGE_WIDTHS, HOME_HERO_IMAGE, HOME_HERO_WIDTHS, generatedImageSrcset } from '../lib/responsive-images';
@@ -1534,7 +1535,7 @@ const verifiedLater = {
         </div>
         <div class="sourcing-desk-actions">
           <a class="button button-accent" href={`${sectionHref('contact')}?intent=buyer_request#commercial-form`} data-contact-intent="buyer_request">{sourcingDeskCopy[lang].cta} →</a>
-          <a class="button button-secondary" href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer">{lang === 'ar' ? 'مكتب WhatsApp السريع ↖' : 'WhatsApp Quick Desk ↗'}</a>
+          <a class="button button-secondary" href={whatsappSourceHref(lang)} target="_blank" rel="noopener noreferrer">{lang === 'ar' ? 'مكتب WhatsApp السريع ↖' : 'WhatsApp Quick Desk ↗'}</a>
         </div>
       </div>
         </div>
@@ -2076,7 +2077,7 @@ const verifiedLater = {
             <a class="button button-accent" href={`${sectionHref('contact')}?intent=buyer_request#commercial-form`} data-contact-intent="buyer_request">
               {advisoryDeskCopy[lang].cta} →
             </a>
-            <a class="button button-secondary" href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer">
+            <a class="button button-secondary" href={whatsappSourceHref(lang)} target="_blank" rel="noopener noreferrer">
               {({tr:'WhatsApp Doğrudan İletişim ↗',en:'WhatsApp Direct Desk ↗',de:'WhatsApp-Direktkontakt ↗',it:'Contatto diretto WhatsApp ↗',ru:'Прямая связь в WhatsApp ↗',fa:'ارتباط مستقیم واتساپ ↗',zh:'WhatsApp 直接联系 ↗',vi:'Liên hệ trực tiếp WhatsApp ↗',uk:'Прямий контакт у WhatsApp ↗',ro:'Contact direct WhatsApp ↗',bg:'Директен контакт в WhatsApp ↗',sr:'Direktan WhatsApp kontakt ↗',ar:'تواصل مباشر عبر WhatsApp ↖'} as Record<string,string>)[lang] || 'WhatsApp Direct Desk ↗'}
             </a>
           </div>
@@ -2196,7 +2197,7 @@ const verifiedLater = {
             <a class="button button-accent" href={`${sectionHref('contact')}?intent=buyer_request#commercial-form`} data-contact-intent="buyer_request">
               {articleRfqDesk.cta} →
             </a>
-            <a class="button button-secondary" href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer">
+            <a class="button button-secondary" href={whatsappSourceHref(lang)} target="_blank" rel="noopener noreferrer">
               {({tr:'WhatsApp Doğrudan İletişim ↗',en:'WhatsApp Direct Desk ↗',de:'WhatsApp-Direktkontakt ↗',it:'Contatto diretto WhatsApp ↗',ru:'Прямая связь в WhatsApp ↗',fa:'ارتباط مستقیم واتساپ ↗',zh:'WhatsApp 直接联系 ↗',vi:'Liên hệ trực tiếp WhatsApp ↗',uk:'Прямий контакт у WhatsApp ↗',ro:'Contact direct WhatsApp ↗',bg:'Директен контакт в WhatsApp ↗',sr:'Direktan WhatsApp kontakt ↗',ar:'تواصل مباشر عبر WhatsApp ↖'} as Record<string,string>)[lang] || 'WhatsApp Direct Desk ↗'}
             </a>
           </div>
