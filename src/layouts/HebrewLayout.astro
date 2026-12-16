@@ -33,6 +33,8 @@ const schema = article ? {
 {!article && alternates.map(([code,,href]) => <link rel="alternate" hreflang={code} href={href} />)}
 {!article && <link rel="alternate" hreflang="x-default" href="https://ctseg.com.tr/en/" />}
 <link rel="icon" href="/favicon.svg?v=20261025" type="image/svg+xml" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <link rel="preload" href="/fonts/dm-sans-latin-ext-variable.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/source-serif-4-latin-ext-variable.woff2" as="font" type="font/woff2" crossorigin />
 <meta property="og:type" content={article?'article':'website'} /><meta property="og:title" content={title} />
