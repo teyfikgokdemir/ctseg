@@ -354,12 +354,21 @@ try {
       overflow:document.documentElement.scrollWidth - window.innerWidth,
       headers:document.querySelectorAll('header').length,
       footers:document.querySelectorAll('footer').length,
-      logo:[...document.querySelectorAll('.brand img,.fa-brand img')].every((image) => {
-        const naturalRatio = image.naturalWidth / image.naturalHeight;
-        const box = image.getBoundingClientRect();
-        const renderedRatio = box.width / box.height;
-        return image.naturalWidth > 0 && box.height > 0 && Math.abs(naturalRatio - renderedRatio) < .06;
-      }),
+      logo:(() => {
+        const renderedLogos = [...document.querySelectorAll('.brand img,.fa-brand img,.footer-mobile-masthead__logo img')]
+          .filter((image) => {
+            const box = image.getBoundingClientRect();
+            return box.width > 0 && box.height > 0 && getComputedStyle(image).visibility === 'visible';
+          });
+        return renderedLogos.some((image) => image.closest('header'))
+          && renderedLogos.some((image) => image.closest('footer'))
+          && renderedLogos.every((image) => {
+            const naturalRatio = image.naturalWidth / image.naturalHeight;
+            const box = image.getBoundingClientRect();
+            const renderedRatio = box.width / box.height;
+            return image.naturalWidth > 0 && Math.abs(naturalRatio - renderedRatio) < .06;
+          });
+      })(),
       lang:document.documentElement.lang
       ,images:[...document.images].every((image) => image.complete && image.naturalWidth > 0 && image.hasAttribute('width') && image.hasAttribute('height'))
       ,brokenImages:[...document.images].filter((image) => !image.complete || image.naturalWidth === 0 || !image.hasAttribute('width') || !image.hasAttribute('height')).map((image) => image.getAttribute('src'))
