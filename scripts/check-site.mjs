@@ -45,7 +45,6 @@ for (const file of trackedFiles.filter((file)=>isTextFile(file)&&existsSync(reso
 for (const file of files.filter(isTextFile)) scanUtf8AndMojibake(file, `build ${relative(root, file).replaceAll('\\','/')}`);
 let checkedLinks = 0;
 const pageRecords = [];
-let productSchemaPages = 0;
 let productAssessmentServicePages = 0;
 let contactEmailPanels = 0;
 let searchLandingPages = 0;
@@ -345,17 +344,19 @@ for (const file of htmlFiles) {
   const portfolioImageCount = (html.match(/src="\/images\/generated\/2-\d+\.webp\?v=[a-f0-9]+"/g) || []).length;
   if (portfolioImageCount !== 0) errors.push(`${label}: product-catalogue portfolio visual must not appear in the trade-platform architecture`);
   if (contactPages.has(label) && html.includes('data-contact-email')) contactEmailPanels++;
-  if (html.includes('"@type":"Product"')) {
-    productSchemaPages++;
-    const schemaImage = html.match(/"@type":"Product"[\s\S]*?"image":"([^"]+)"/)?.[1];
-    if (!schemaImage || schemaImage.endsWith('/images/2.webp')) errors.push(`${label}: invalid Product schema image`);
+  if (html.includes('#product-sourcing-service')) {
+    productAssessmentServicePages++;
+    const schemas = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+      .flatMap(([, json]) => JSON.parse(json));
+    const assessment = schemas.find((schema) => schema['@id']?.endsWith('#product-sourcing-service'));
+    if (assessment?.['@type'] !== 'Service' || assessment.serviceType !== 'Specification-led B2B sourcing assessment') {
+      errors.push(`${label}: product route must use sourcing Service schema`);
+    }
+    if (!assessment?.image || assessment.image.endsWith('/images/2.webp')) errors.push(`${label}: invalid sourcing Service schema image`);
+    if (schemas.some((schema) => schema['@type'] === 'Product')) errors.push(`${label}: quote-only catalogue page emits Product snippet markup`);
     const detailMedia = [...html.matchAll(/data-product-media="(?:primary|secondary)"[^>]*>[\s\S]*?<img[^>]+src="([^"]+)"/g)].map((match) => match[1]);
     if (new Set(detailMedia).size !== detailMedia.length) errors.push(`${label}: duplicate primary/secondary product media`);
     if (!/data-product-media="primary" data-media-type="(?:poster|photo)"/.test(html)) errors.push(`${label}: primary product media type missing`);
-  }
-  if (html.includes('#product-sourcing-service')) {
-    productAssessmentServicePages++;
-    if (!html.includes('"@type":"Service"') || !html.includes('"serviceType":"Specification-led B2B sourcing assessment"')) errors.push(`${label}: product route must use sourcing Service schema`);
   }
   if (!isGlobalSourcing && /https:\/\/ctseg\.com\.tr\/(?:tr\/cozumler|en\/solutions|de\/loesungen|it\/soluzioni|ru\/resheniya|uk\/rishennia|fa\/solutions|zh\/solutions|vi\/solutions|ro\/solutii|bg\/resheniya|sr\/resenja|ar\/solutions)\//.test(canonical || '')) {
     searchLandingPages++;
@@ -410,7 +411,6 @@ for (const [sourceLabel, sourceRecord] of builtTradeRecords) {
     }
   }
 }
-if (productSchemaPages !== 216) errors.push(`expected 216 Product schemas with verifiable specification semantics, found ${productSchemaPages}`);
 if (productAssessmentServicePages !== 216) errors.push(`expected 216 specification-led product sourcing Service schemas across twelve full catalogue locales, found ${productAssessmentServicePages}`);
 if (searchLandingPages !== 48) errors.push(`expected 48 localized high-intent search landings, found ${searchLandingPages}`);
 if (contactEmailPanels !== 14) errors.push(`expected 14 localized contact email panels across two generic homepages and twelve full contact pages, found ${contactEmailPanels}`);
@@ -477,7 +477,7 @@ if (errors.length) {
   for (const error of [...new Set(errors)]) console.error(`- ${error}`);
   process.exit(1);
 }
-console.log(`Site check passed: ${htmlFiles.length} HTML pages, ${checkedLinks} internal links, 216 Product and 216 product-sourcing Service schemas, twelve textile route counterparts, UTF-8, metadata, image, locale navigation and reciprocal hreflang checks.`);
+console.log(`Site check passed: ${htmlFiles.length} HTML pages, ${checkedLinks} internal links, 216 product-sourcing Service schemas, twelve textile route counterparts, UTF-8, metadata, image, locale navigation and reciprocal hreflang checks.`);
 
 
 
