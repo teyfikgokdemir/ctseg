@@ -58,8 +58,8 @@ const sectorImages: Record<PortfolioSectorId, { src: string; width: number; heig
 export const portfolioLocaleCopy: Record<ActiveLocale, PortfolioLocaleCopy> = {
   tr: {
     kicker: 'SEKTÖREL B2B TEDARİK PORTFÖYÜ',
-    title: 'Sekiz sektörde stratejik B2B tedarik',
-    lead: 'Camdan doğal yağlara, gıdadan endüstriyel ürünlere sekiz sektörde B2B tedarik ve teklif koordinasyonu.',
+    title: 'Yedi sektörde stratejik B2B tedarik',
+    lead: 'Küresel tedarikte üretici araştırması, numune ve teklif süreçlerini koordine ediyoruz.',
     exploreLabel: 'Kategoriyi İncele',
     rfqLabel: 'Teklif Talebi (RFQ)',
     nutsSectionKicker: 'KURUYEMİŞ, TOHUM VE KURU MEYVELER PORTFÖYÜ',
@@ -110,8 +110,8 @@ export const portfolioLocaleCopy: Record<ActiveLocale, PortfolioLocaleCopy> = {
   },
   en: {
     kicker: 'SECTORAL B2B SUPPLY PORTFOLIO',
-    title: 'Specification-led B2B sourcing and export coordination across eight core trade sectors.',
-    lead: 'Rather than acting as a fixed-stock catalogue, CTSEG coordinates verified producer discovery, sampling, batch documentation review and structured RFQs across glass, natural oils, food, nuts, feed, industrial equipment, packaging and textiles.',
+    title: 'Specification-led B2B sourcing and export coordination across seven sectors.',
+    lead: 'We coordinate supplier research, samples, batch documentation and RFQs for natural oils and cosmetic ingredients, food and agriculture, nuts and dried fruit, feed, industrial equipment, packaging, and textiles.',
     exploreLabel: 'Explore Category',
     rfqLabel: 'Request Quotation (RFQ)',
     nutsSectionKicker: 'NUTS, SEEDS & DRIED FRUITS PORTFOLIO',

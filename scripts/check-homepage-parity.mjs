@@ -227,7 +227,22 @@ for (const locale of ACTIVE_LOCALES) {
     }
   }
 
-  // 3. Eight Commercial Sector Cards Deep Verification
+  // 3. Check the sector intro against the seven cards and the general sourcing card.
+  if (locale === 'tr' || locale === 'en') {
+    const sectorSection = html.match(/<section\b[^>]*\bid="sectors"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+    const cardIds = Array.from(sectorSection.matchAll(/data-b2b-sector="([^"]+)"/g), (match) => match[1]);
+    const intro = sectorSection.slice(0, sectorSection.indexOf('data-b2b-sector='));
+    const sevenSectorPhrase = locale === 'tr' ? /yedi sektörde/iu : /seven sectors/iu;
+    const staleIntro = locale === 'tr' ? /\bsekiz\b|\bcam/iu : /\beight\b|\bglass\b/iu;
+    if (cardIds.join(',') !== SECTOR_IDS.join(',')) {
+      failures.push(`[${locale}] Homepage must show the general sourcing card and all seven mapped sector cards in order`);
+    }
+    if (!sevenSectorPhrase.test(intro) || staleIntro.test(intro)) {
+      failures.push(`[${locale}] Homepage intro must describe the seven mapped sectors without listing glass as a featured sector`);
+    }
+  }
+
+  // Verify the general sourcing card and all seven sector cards across locales.
   const expectedTitles = SECTOR_TITLES[locale];
   for (const sectorId of SECTOR_IDS) {
     const cardMarker = `data-b2b-sector="${sectorId}"`;
