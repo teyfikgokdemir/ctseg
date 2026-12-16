@@ -215,7 +215,16 @@ const footerCreditLabel = ({
   ar: 'تصميم وتطوير الموقع:'
 } as Record<string,string>)[lang] || 'Website design & development:';
 ---
-<footer class="site-footer">
+<footer class="site-footer" id="site-footer">
+  <div class="footer-mobile-masthead container">
+    <div class="footer-mobile-masthead__inner">
+      <a class="footer-mobile-masthead__logo" href={footerPath('home')}>
+        <img src="/images/ctseg-premium-lockup.svg" width="335" height="100" alt="CTSEG Global Trade House" loading="lazy" decoding="async" />
+      </a>
+      <p>{description}</p>
+      <a class="footer-mobile-masthead__action" href={footerPath('contact')}>{t.contact}<span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
   <div class="footer-markets-wrap"><div class="container footer-markets"><div class="footer-markets-label"><span class="footer-markets-kicker">CTSEG</span><strong>{marketLabel}</strong></div><nav class="footer-market-links" aria-label={marketLabel}>{marketLocales.map((item) => (<a href={item.href} class:list={['footer-market-link', item.code === lang && 'is-active']} aria-current={item.code === lang ? 'page' : undefined} data-footer-locale={item.code}><img aria-hidden="true" class="footer-market-flag" src={item.flagSrc} width="24" height="16" alt="" loading="lazy" decoding="async" /><span>{item.label}</span></a>))}</nav></div></div>
   <div class="container footer-statement" aria-hidden="true">
     <span>{footerTradeHouseLabel}</span>
@@ -263,6 +272,87 @@ const footerCreditLabel = ({
   }
   @media(max-width:700px){
     .site-footer .footer-brand .footer-logo-lockup>img{width:205px!important}
+  }
+
+
+  .footer-mobile-masthead{display:none}
+  @media(max-width:620px){
+    html body .site-footer{padding:0 0 26px!important;background:#121411!important;border-top:1px solid #5a4830!important}
+    .site-footer .footer-statement{display:none}
+    .site-footer .footer-mobile-masthead{display:block;padding-block:22px 14px}
+    .footer-mobile-masthead__inner{
+      position:relative;display:grid;justify-items:start;gap:14px;padding:23px 20px 20px;
+      border:1px solid #5c4b32;border-radius:17px;isolation:isolate;overflow:hidden;
+      background:linear-gradient(130deg,#29251b 0%,#1b1e18 54%,#141714 100%);
+      box-shadow:0 14px 34px rgba(0,0,0,.24);
+    }
+    .footer-mobile-masthead__inner::before{
+      content:"";position:absolute;inset-block-start:0;inset-inline:20px;height:1px;
+      background:linear-gradient(90deg,transparent,#d9bc83,transparent);pointer-events:none;
+    }
+    .footer-mobile-masthead__logo{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+    .footer-mobile-masthead__logo img{display:block;width:min(222px,100%);height:auto;aspect-ratio:335/100}
+    html body .site-footer .footer-mobile-masthead__inner p{
+      margin:0!important;max-width:38ch;font-size:14px;line-height:1.55;color:#e5e1d4!important;
+    }
+    html body .site-footer .footer-mobile-masthead__action{
+      display:inline-flex;align-items:center;justify-content:space-between;gap:22px;
+      min-height:44px;padding:8px 13px;border:1px solid #e0c58f;border-radius:7px;
+      background:#e0c58f;color:#171612!important;-webkit-text-fill-color:#171612!important;
+      font-size:13px;font-weight:780;text-decoration:none;
+    }
+    html body .site-footer .footer-mobile-masthead__action span{
+      color:inherit!important;-webkit-text-fill-color:inherit!important;line-height:1;
+    }
+    html body .site-footer .footer-mobile-masthead__action:is(:hover,:focus-visible){background:#f4dcac}
+    .site-footer .footer-markets-wrap{border:0;background:transparent}
+    .site-footer .footer-markets{gap:9px;padding-block:9px 16px}
+    .site-footer .footer-markets-label{justify-content:flex-start;gap:9px}
+    html body .site-footer .footer-markets-kicker{display:none}
+    html body .site-footer .footer-markets-label strong{
+      color:#d9bc83!important;font-size:11px;white-space:normal;letter-spacing:.1em;
+    }
+    .site-footer .footer-market-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .site-footer .footer-market-link{
+      min-height:44px;padding:6px;gap:5px;justify-content:center;
+      border:1px solid #353931;border-radius:7px;background:#1b1e19;
+      font-size:11px;line-height:1.2;text-align:center;white-space:normal;
+    }
+    .site-footer .footer-market-link span{min-width:0;overflow-wrap:anywhere}
+    .site-footer .footer-market-flag{flex:none;width:16px;height:11px}
+    html body .site-footer .footer-market-link.is-active{
+      background:#e0c58f!important;border-color:#e0c58f!important;color:#171612!important;
+    }
+    html body .site-footer .footer-market-link.is-active span{
+      color:#171612!important;-webkit-text-fill-color:#171612!important;
+    }
+    .site-footer .footer-main{
+      grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)!important;
+      align-items:stretch;gap:9px!important;padding-block:0 16px!important;border-bottom-color:#393c33!important;
+    }
+    .site-footer .footer-brand{grid-column:1/-1;padding:0 2px 3px;grid-row:2}
+    .site-footer .footer-brand .footer-logo-lockup,.site-footer .footer-brand>p{display:none!important}
+    .site-footer .footer-company{font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+    html body .site-footer .footer-company strong{display:block;font-size:12px;color:#e6e4d8!important}
+    .site-footer .footer-main nav{
+      min-width:0;gap:0;padding:12px 11px 8px;border:1px solid #36392f;
+      border-block-start:2px solid #927444;border-radius:12px;background:#1a1d17;
+    }
+    html body .site-footer .footer-main nav>strong{
+      margin:0 0 3px!important;font-family:inherit;font-size:12px;font-weight:780;
+      line-height:1.35;letter-spacing:.04em;color:#e1bf7d!important;overflow-wrap:anywhere;
+    }
+    .site-footer .footer-main nav>a,.site-footer .footer-bottom nav>a{
+      min-height:44px;display:flex;align-items:center;padding-block:5px;
+      font-size:13px;line-height:1.28;overflow-wrap:anywhere;
+    }
+    .site-footer .footer-main nav>a+a{border-top:1px solid #303329}
+    .site-footer .footer-main nav>a[href^="mailto:"]{font-size:12px}
+    .site-footer .footer-bottom{display:grid;gap:5px!important;margin-top:0!important;padding-top:15px!important;text-align:start}
+    .site-footer .footer-bottom nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+    .site-footer .footer-bottom nav>a,.site-footer .footer-bottom p{font-size:12px;line-height:1.45}
+    .site-footer .footer-bottom .footer-credit{margin-top:6px!important}
+    .site-footer a:focus-visible{outline:2px solid #e1bf7d;outline-offset:2px}
   }
 
 </style>
