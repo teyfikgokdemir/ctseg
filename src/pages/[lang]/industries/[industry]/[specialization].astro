@@ -539,9 +539,12 @@ const relatedSpecs = industrySpecializations
   .spec-list{gap:18px}
   .spec-list li{font-size:clamp(15px,1.2vw,17px);line-height:1.68}
   /* These sections use dark surfaces; the generic light-section text rule must not win. */
-  .spec-page :is(.spec-details-section,.spec-operations-section) .spec-list li,
-  .spec-page .spec-faq-section .answer-grid p {
+  .spec-page :is(.spec-details-section,.spec-operations-section) .spec-list li {
     color:#e2e8dc!important;
+  }
+  /* The shared answer-grid uses a light card even inside the dark FAQ section. */
+  .spec-page .spec-faq-section .answer-grid article p {
+    color:#242622!important;
   }
   .spec-page :is(.spec-details-section,.spec-operations-section,.spec-faq-section) .section-head .eyebrow {
     color:#c4f000!important;
