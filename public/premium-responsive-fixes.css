@@ -526,3 +526,29 @@ html[dir="rtl"] .corridor-list strong{text-align:right}
     font-size:clamp(1.12rem,4.5vw,1.3rem)!important;
   }
 }
+
+/* Interior templates mix paper and charcoal surfaces. Keep their accents readable. */
+html body main .market-detail-section .origin-note,
+html body main .market-detail-section .origin-note :is(h2,h3,p,li,strong) {
+  color:#242622!important;
+}
+main .article-editorial-section .article-rfq-desk .rfq-desk-content p {
+  color:#e2e6e0!important;
+}
+main .article-editorial-section :is(.service-card-text .service-kicker,.article-executive-summary .summary-kicker,.rel-meta .rel-category),
+main .insight-section .insight-card-meta .insight-category-tag,
+main .ct-portfolio-main .ct-portfolio-section-title .ct-portfolio-kicker {
+  color:#465514!important;
+}
+main :is(.oils-hero,.oil-hero) .eyebrow {
+  color:#d2ee7a!important;
+}
+html body main .oil-applications-section .oil-app-actions .button.dark-btn {
+  color:#f4f6ed!important;
+  -webkit-text-fill-color:#f4f6ed!important;
+}
+html body main .oil-applications-section .oil-app-actions .button.dark-btn:is(:hover,:focus-visible) {
+  background-color:#c4f000!important;
+  color:#0b0d0a!important;
+  -webkit-text-fill-color:#0b0d0a!important;
+}
