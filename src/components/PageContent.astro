@@ -1545,11 +1545,12 @@ const verifiedLater = {
 )}
 
 {product && (() => {
+  const productQuoteHref = `${sectionHref('contact')}?intent=buyer_request&product=${encodeURIComponent(product.id)}#commercial-form`;
   const rawEvidence = (product?.id && productEvidence[product.id as keyof typeof productEvidence]) ? productEvidence[product.id as keyof typeof productEvidence] : null;
   const evidence = rawEvidence && (rawEvidence as any).origin?.[lang] ? rawEvidence : null;
   return (
   <>
-    <PageHero lang={lang} eyebrow={`${t.products} · B2B`} title={product.names[lang]} lead={product.descriptions[lang]} parentHref={sectionHref('products')} parentLabel={t.products} product={product} ctaHref={`${sectionHref('contact')}?intent=buyer_request#commercial-form`} ctaLabel={t.quote} imageNote={editorial.productImageNote} />
+    <PageHero lang={lang} eyebrow={`${t.products} · B2B`} title={product.names[lang]} lead={product.descriptions[lang]} parentHref={sectionHref('products')} parentLabel={t.products} product={product} ctaHref={productQuoteHref} ctaLabel={t.quote} imageNote={editorial.productImageNote} />
     <section class="section product-detail-content"><div class="container content-grid">
       <div class="prose">
         <div class="content-block product-commercial-facts"><h2>{lang === 'tr' ? 'Ticari değerlendirme bilgileri' : lang === 'en' ? 'Commercial assessment information' : lang === 'de' ? 'Angaben zur kaufmännischen Bewertung' : lang === 'it' ? 'Informazioni per la valutazione commerciale' : lang === 'ru' ? 'Параметры коммерческой оценки' : lang === 'fa' ? 'اطلاعات ارزیابی تجاری' : lang === 'zh' ? '大宗商品商业评估核心参数' : lang === 'vi' ? 'Thông tin đánh giá thương mại' : lang === 'uk' ? 'Інформація для комерційного оцінювання' : lang === 'ro' ? 'Informații pentru evaluarea comercială' : lang === 'bg' ? 'Информация за търговска оценка' : lang === 'sr' ? 'Informacije za komercijalnu procenu' : lang === 'ar' ? 'معلومات التقييم التجاري' : 'Commercial assessment information'}</h2>
@@ -1615,20 +1616,20 @@ const verifiedLater = {
                          lang === 'sr' ? 'CTSEG arhitektura komercijalne provere i upravljanja sourcingom' :
                          lang === 'ar' ? 'منظومة CTSEG للتحقق التجاري وحوكمة التوريد' :
                          'CTSEG Trade Verification & Sourcing Governance'}</strong>
-                <p>{lang === 'tr' ? 'CTSEG, doğrudan üretici olmayıp bağımsız ticaret ve tedarik koordinatörü olarak hareket eder. Her sevkiyatta parti analiz sertifikası (COA), akredite laboratuvar testleri ve sözleşme güvencesi CTSEG operasyon mimarisiyle koordine edilir.' :
-                    lang === 'en' ? 'CTSEG acts as an independent trade and sourcing coordinator rather than an integrated producer. Every consignment is coordinated with batch analysis certificates (COA), accredited lab tests, and contract fulfillment governance.' :
-                    lang === 'de' ? 'CTSEG fungiert als unabhängiger Handels- und Beschaffungskoordinator. Jede Lieferung wird durch Chargenprüfberichte (COA), akkreditierte Labortests und Vertragssicherheit im CTSEG-Rahmen koordiniert.' :
-                    lang === 'it' ? 'CTSEG opera come coordinatore commerciale e di sourcing indipendente. Ogni spedizione è coordinata con certificati di analisi (COA), test di laboratorio accreditati e conformità contrattuale.' :
-                    lang === 'ru' ? 'CTSEG действует как независимый координатор торговли и сорсинга. Каждая партия координируется с сертификатами анализа (COA), тестами аккредитованных лаборарий и исполнением контрактов.' :
-                    lang === 'fa' ? 'CTSEG به عنوان هماهنگ‌کننده مستقل تجارت و تأمین فعالیت می‌کند. تمامی محموله‌ها با گواهی آنالیز پارت (COA)، آزمون‌های معتبر آزمایشگاهی و تضمین تعهدات قراردادی هماهنگ می‌شوند.' :
-                    lang === 'zh' ? 'CTSEG 作为独立国际贸易协同机构，并非单一生产企业。每一批次大宗货物均在 CTSEG 贸易治理体系下执行出厂化验单 (COA) 核验、第三方实验室送检及商事履约保障。' :
-                    lang === 'vi' ? 'CTSEG hoạt động như một đơn vị điều phối thương mại và thu mua độc lập. Mỗi lô hàng đều được điều phối với chứng nhận phân tích lô (COA), kiểm định phòng lab và bảo đảm thực hiện hợp đồng.' :
-                    lang === 'uk' ? 'CTSEG діє як незалежний координатор торгівлі та постачання, а не як інтегрований виробник. Для кожної партії в процесі CTSEG координуються документи, сертифікат аналізу (COA), необхідні лабораторні випробування та договірні вимоги.' :
-                    lang === 'ro' ? 'CTSEG acționează ca operator independent de coordonare comercială și sourcing, nu ca producător integrat. Pentru fiecare livrare, documentele de lot, certificatul de analiză (COA), testele de laborator aplicabile și cerințele contractuale sunt coordonate în cadrul procesului CTSEG.' :
-                    lang === 'bg' ? 'CTSEG действа като независим координатор на търговията и снабдяването, а не като интегриран производител. За всяка доставка партидните документи, сертификатът за анализ (COA), приложимите лабораторни тестове и договорните изисквания се координират в процеса на CTSEG.' :
-                    lang === 'sr' ? 'CTSEG deluje kao nezavisni koordinator trgovine i sourcinga, a ne kao integrisani proizvođač. Za svaku isporuku, dokumentacija serije, sertifikat analize (COA), primenljiva laboratorijska ispitivanja i ugovorni zahtevi koordiniraju se kroz CTSEG proces.' :
-                    lang === 'ar' ? 'تعمل CTSEG كمنسق مستقل للتجارة والتوريد وليست منتجاً متكاملاً. يتم تنسيق وثائق كل دفعة وشهادة التحليل COA والاختبارات المخبرية المطلوبة ومتطلبات التنفيذ التعاقدي ضمن عملية CTSEG.' :
-                    'CTSEG acts as an independent trade and sourcing coordinator rather than an integrated producer.'}</p>
+                <p>{lang === 'tr' ? 'CTSEG üretici değil, bağımsız tedarik ve ticaret koordinatörüdür. Gerekli parti belgeleri, analizler ve sözleşme koşulları talep bazında değerlendirilir.' :
+                    lang === 'en' ? 'CTSEG coordinates sourcing and trade independently and is not the manufacturer. Required lot documents, testing and contract terms are reviewed per request.' :
+                    lang === 'de' ? 'CTSEG koordiniert Beschaffung und Handel unabhängig und ist nicht der Hersteller. Erforderliche Chargendokumente, Prüfungen und Vertragsbedingungen werden je Anfrage geprüft.' :
+                    lang === 'it' ? 'CTSEG coordina in modo indipendente il sourcing e il commercio e non è il produttore. Documenti di lotto, analisi e condizioni contrattuali sono valutati per ogni richiesta.' :
+                    lang === 'ru' ? 'CTSEG независимо координирует закупки и торговлю и не является производителем. Документы на партию, испытания и условия договора рассматриваются по каждой заявке.' :
+                    lang === 'fa' ? 'CTSEG هماهنگ‌کننده مستقل تأمین و تجارت است، نه تولیدکننده. مدارک لازم هر بچ، آزمایش‌ها و شرایط قرارداد بر اساس هر درخواست بررسی می‌شوند.' :
+                    lang === 'zh' ? 'CTSEG 是独立的采购及贸易协调方，并非生产商。所需批次文件、检测和合同条款按每项询价单独评估。' :
+                    lang === 'vi' ? 'CTSEG điều phối thu mua và thương mại độc lập, không phải nhà sản xuất. Hồ sơ lô, kiểm nghiệm và điều khoản hợp đồng được xem xét theo từng yêu cầu.' :
+                    lang === 'uk' ? 'CTSEG незалежно координує закупівлю й торгівлю та не є виробником. Потрібні документи на партію, випробування й договірні умови розглядаються за кожним запитом.' :
+                    lang === 'ro' ? 'CTSEG coordonează independent aprovizionarea și comerțul și nu este producătorul. Documentele de lot, testele și condițiile contractuale se evaluează pentru fiecare cerere.' :
+                    lang === 'bg' ? 'CTSEG независимо координира снабдяването и търговията и не е производител. Документите за партидата, изпитванията и договорните условия се разглеждат за всяко запитване.' :
+                    lang === 'sr' ? 'CTSEG nezavisno koordinira nabavku i trgovinu i nije proizvođač. Dokumentacija serije, ispitivanja i ugovorni uslovi razmatraju se za svaki upit.' :
+                    lang === 'ar' ? 'تنسّق CTSEG التوريد والتجارة بصورة مستقلة وليست الجهة المصنّعة. تُراجع وثائق الدفعة والفحوص المطلوبة وشروط العقد لكل طلب.' :
+                    'CTSEG coordinates sourcing and trade independently and is not the manufacturer. Required lot documents, testing and contract terms are reviewed per request.'}</p>
               </div>
             </div>
           </div>
@@ -1638,7 +1639,7 @@ const verifiedLater = {
         <div class="content-block"><h2>{t.logistics}</h2><p>{t.contactLead}</p>{product.media.secondary && <ProductMedia product={product} lang={lang} secondary={true} className="secondary-product-media" />}</div>
         <div class="content-block faq"><h2>{t.faq}</h2><details open><summary>{t.origin}</summary><p>{t.complianceText}</p></details><details><summary>{t.samplePolicy}</summary><p>{t.sampleText}</p></details></div>
       </div>
-      <aside class="side-panel"><p class="eyebrow">{t.logistics}</p><h2>{t.quote}</h2><p>{t.contactLead}</p><p><strong>{t.samplePolicy}</strong><br/>{t.sampleText}</p><a class="button" href={`${sectionHref('contact')}?intent=buyer_request#commercial-form`} data-product-quote data-product-name={product.names[lang]}>{lang === 'tr' ? 'Bu ürün için teklif iste' : lang === 'en' ? 'Request commercial details' : t.quote}</a></aside>
+      <aside class="side-panel"><p class="eyebrow">{t.logistics}</p><h2>{t.quote}</h2><p>{t.contactLead}</p><p><strong>{t.samplePolicy}</strong><br/>{t.sampleText}</p><a class="button" href={productQuoteHref} data-product-quote data-product-name={product.names[lang]}>{lang === 'tr' ? 'Bu ürün için teklif iste' : lang === 'en' ? 'Request commercial details' : t.quote}</a></aside>
     </div></section>
   </>
   );
