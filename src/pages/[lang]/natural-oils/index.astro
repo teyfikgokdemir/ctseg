@@ -268,10 +268,9 @@ const heroImage = naturalOilVisualMap.hero;
       <div class="container oils-two-col">
         <div class="oils-col-box">
           <h2>{c.process}</h2>
-          <ol class="oils-step-list">
-            {c.steps.map((step, idx) => (
+          <ol class="oils-step-list" role="list">
+            {c.steps.map(step => (
               <li>
-                <span class="oils-step-num">0{idx + 1}</span>
                 <strong>{step}</strong>
               </li>
             ))}
@@ -705,15 +704,6 @@ const heroImage = naturalOilVisualMap.hero;
     gap: 0.85rem;
     padding: 0.95rem 0;
     border-bottom: 1px solid rgba(0, 0, 0, 0.12);
-  }
-  .oils-step-num {
-    font-size: 0.78rem;
-    font-weight: 800;
-    color: #2c382f;
-    background: #c7ff38;
-    padding: 0.2rem 0.5rem;
-    border-radius: 999px;
-    flex-shrink: 0;
   }
   .oils-buyer-list li {
     padding: 0.95rem 0;
