@@ -235,9 +235,8 @@ const relatedCards = relatedSlugs.map((relSlug) => ({
           <h2>{ui.rfqBriefHeading}</h2>
         </div>
         <div class="oil-brief-grid">
-          {product.rfqChecklist.map((item, idx) => (
+          {product.rfqChecklist.map(item => (
             <article class="oil-brief-card">
-              <span class="oil-brief-num">0{idx + 1}</span>
               <h3>{item}</h3>
             </article>
           ))}
@@ -655,15 +654,6 @@ const relatedCards = relatedSlugs.map((relSlug) => ({
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
-  }
-  .oil-brief-num {
-    align-self: flex-start;
-    font-size: 0.75rem;
-    font-weight: 800;
-    color: #111612;
-    background: #c7ff38;
-    padding: 0.18rem 0.55rem;
-    border-radius: 999px;
   }
   .oil-brief-card h3 {
     margin: 0;

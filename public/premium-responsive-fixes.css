@@ -343,19 +343,18 @@ html[dir="rtl"] .corridor-list strong{text-align:right}
 .company-trust-heading p{margin:0!important;justify-self:end!important;max-width:30ch!important;color:#282b26!important;font-size:clamp(15px,1.15vw,17px)!important;line-height:1.58!important;font-weight:500!important;text-align:right!important}
 .company-trust-heading p::before{content:"";display:block;width:44px;height:3px;margin:0 0 14px auto;border-radius:999px;background:#c4f000}
 .company-trust-band .trust-facts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;margin-top:0!important;border-top:0!important}
-.company-trust-band .trust-facts>div{position:relative!important;min-height:160px!important;padding:26px!important;border:1px solid #dcd9cf!important;border-radius:16px!important;background-color:#ffffff!important;box-shadow:0 12px 32px rgba(12,12,12,.045)!important;overflow:hidden!important}
-.company-trust-band .trust-facts>div::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:#c4f000}
-.company-trust-band .trust-facts>div::after{content:"✓";position:absolute;right:20px;top:18px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#c4f000;color:#0b0d0a;font-size:14px;font-weight:700}
-.company-trust-band .trust-facts dt{display:none!important}
-.company-trust-band .trust-facts dd{margin:48px 0 0!important;max-width:24ch!important;color:#161815!important;font-size:clamp(1.08rem,1.35vw,1.3rem)!important;line-height:1.28!important;letter-spacing:-.015em!important;font-weight:600!important}
+.company-trust-band .trust-facts>li{position:relative!important;min-height:160px!important;padding:26px!important;border:1px solid #dcd9cf!important;border-radius:16px!important;background-color:#ffffff!important;box-shadow:0 12px 32px rgba(12,12,12,.045)!important;overflow:hidden!important}
+.company-trust-band .trust-facts>li::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:#c4f000}
+.company-trust-band .trust-facts>li::after{content:"✓";position:absolute;right:20px;top:18px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#c4f000;color:#0b0d0a;font-size:14px;font-weight:700}
+.company-trust-band .trust-facts p{margin:48px 0 0!important;max-width:24ch!important;color:#161815!important;font-size:clamp(1.08rem,1.35vw,1.3rem)!important;line-height:1.28!important;letter-spacing:-.015em!important;font-weight:600!important}
 @media(max-width:860px){
   .company-trust-heading{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
   .company-trust-heading h2{max-width:100%!important}
   .company-trust-heading p{justify-self:start!important;text-align:left!important;max-width:100%!important}
   .company-trust-heading p::before{margin-left:0;margin-right:auto}
   .company-trust-band .trust-facts{grid-template-columns:minmax(0,1fr)!important}
-  .company-trust-band .trust-facts>div{min-height:130px!important;padding:22px!important}
-  .company-trust-band .trust-facts dd{margin-top:42px!important;max-width:100%!important}
+  .company-trust-band .trust-facts>li{min-height:130px!important;padding:22px!important}
+  .company-trust-band .trust-facts p{margin-top:42px!important;max-width:100%!important}
 }
 
 /* Two commercial directions gateway */

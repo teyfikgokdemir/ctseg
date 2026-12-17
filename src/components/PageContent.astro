@@ -324,7 +324,6 @@ const legalPage = id && key === 'legal' ? legal[id as keyof typeof legal] : null
 const originalPost = insight && id ? getPostForInsight(lang, id) : null;
 const homeHref = localizedPath(lang, 'home');
 const sectionHref = (section:string) => localizedPath(lang, section);
-const indexLabel = (index:number) => String(index + 1).padStart(2,'0');
 const marketNames = {
   tr:['Türkiye','Avrupa','Uluslararası'], en:['Türkiye','Europe','International'], de:['Türkei','Europa','International'],
   it:['Turchia','Europa','Internazionale'], ru:['Турция','Европа','Международные рынки'], fa:['ترکیه','اروپا','بین‌المللی'],
@@ -1173,7 +1172,7 @@ const verifiedLater = {
             <div class="content-block" id="regional-sectors">
               <h2>{regionalIntentHome.sectorsTitle}</h2>
               <p>{regionalIntentHome.sectorsLead}</p>
-              <ol class="check-list">{regionalIntentHome.sectors.map((item,index)=><li><strong>{String(index+1).padStart(2,'0')}</strong> · {item}</li>)}</ol>
+              <ul class="check-list" role="list">{regionalIntentHome.sectors.map(item=><li>{item}</li>)}</ul>
             </div>
             <div class="content-block">
               <h2>{regionalIntentHome.supportTitle}</h2>
@@ -1221,7 +1220,7 @@ const verifiedLater = {
             <div class="content-block" id="regional-sectors">
               <h2>{iranTradeContent.fa.inboundTitle}</h2>
               <p>{iranTradeContent.fa.inboundLead}</p>
-              <ol class="check-list">{iranTradeContent.fa.inboundItems.map((item,index)=><li><strong>{String(index+1).padStart(2,'0')}</strong> · {item}</li>)}</ol>
+              <ul class="check-list" role="list">{iranTradeContent.fa.inboundItems.map(item=><li>{item}</li>)}</ul>
             </div>
             <div class="content-block">
               <h2>{iranTradeContent.fa.outboundTitle}</h2>
@@ -1337,20 +1336,20 @@ const verifiedLater = {
     {<div class="container process-detail-link"><a class="text-link" href={workHref} data-how-we-work-cta>{processPage?.title} →</a> · <a class="text-link" href={scenarioHref} data-case-scenario-cta>{completionHome.scenarioCta} →</a></div>}
     <section class="section trade-corridors"><div class="container">
       <div class="section-head"><h2>{platform.corridorsTitle}</h2><p>{platform.corridorsLead}</p></div>
-      <div class="corridor-list">{platform.corridors.map((corridor,index) => <div><span>{indexLabel(index)}</span><strong>{corridor}</strong></div>)}</div>
+      <div class="corridor-list">{platform.corridors.map(corridor => <div><strong>{corridor}</strong></div>)}</div>
     </div></section>
     <section class="markets-editorial section" id="markets"><div class="container">
       <p class="eyebrow">{editorial.marketsKicker}</p>
       <div class="section-head"><h2>{h.marketsTitle}</h2><p>{h.marketsLead}</p></div>
-      <div class="market-line">{marketNames.map((market,index) => <div><span>{indexLabel(index)}</span><strong>{market}</strong></div>)}</div>
+      <div class="market-line">{marketNames.map(market => <div><strong>{market}</strong></div>)}</div>
     </div></section>
     <section class="section company-trust-band" id="company"><div class="container">
       <div class="company-trust-heading"><h2>{completionHome.trustTitle}</h2><p>{company.name[lang] || company.name.en}</p></div>
-      <dl class="trust-facts">
-        <div><dt>01</dt><dd>{completionHome.established}</dd></div>
-        <div><dt>02</dt><dd>{completionHome.founder}</dd></div>
-        <div><dt>03</dt><dd>{completionHome.headquarters}</dd></div>
-      </dl>
+      <ul class="trust-facts" role="list">
+        <li><p>{completionHome.established}</p></li>
+        <li><p>{completionHome.founder}</p></li>
+        <li><p>{completionHome.headquarters}</p></li>
+      </ul>
     </div></section>
     <section class="section commercial-form-section" id="contact"><div class="container"><CommercialRequestForm lang={lang}  /></div></section>
   </>
@@ -1657,7 +1656,7 @@ const verifiedLater = {
         <div class="content-block">
           <h2>{chinaMarketEntry.sectorsTitle}</h2>
           <p>{chinaMarketEntry.sectorsLead}</p>
-          <ol class="check-list">{chinaMarketEntry.sectors.map((item,index)=><li><strong>{String(index+1).padStart(2,'0')}</strong> · {item}</li>)}</ol>
+          <ul class="check-list" role="list">{chinaMarketEntry.sectors.map(item=><li>{item}</li>)}</ul>
         </div>
         <div class="content-block">
           <h2>{chinaMarketEntry.supportTitle}</h2>
@@ -1821,7 +1820,7 @@ const verifiedLater = {
         <div class="content-block">
           <h2>{vietnamMarketEntry.sectorsTitle}</h2>
           <p>{vietnamMarketEntry.sectorsLead}</p>
-          <ol class="check-list">{vietnamMarketEntry.sectors.map((item,index)=><li><strong>{String(index+1).padStart(2,'0')}</strong> · {item}</li>)}</ol>
+          <ul class="check-list" role="list">{vietnamMarketEntry.sectors.map(item=><li>{item}</li>)}</ul>
         </div>
         <div class="content-block">
           <h2>{vietnamMarketEntry.supportTitle}</h2>
@@ -2310,7 +2309,7 @@ const verifiedLater = {
         </div>
         <div class="operational-trust-panel">
           <ol>
-            {operationalTrust.steps.map((step,index)=><li><span>{indexLabel(index)}</span><strong>{step}</strong></li>)}
+            {operationalTrust.steps.map(step=><li><strong>{step}</strong></li>)}
           </ol>
           <a class="button button-secondary" href={workHref} data-how-we-work-cta>{operationalTrust.cta} →</a>
         </div>
@@ -2323,7 +2322,7 @@ const verifiedLater = {
   <>
     <PageHero lang={lang} eyebrow={processPageNavLabel[lang] || processPageNavLabel.en} title={processPage.title} lead={processPage.description} dedupeHeading={true} />
     <section class="section process-overview-section"><div class="container">
-      <ol class="detailed-process">{processPage.steps.map((step,index)=><li><span>{indexLabel(index)}</span><h2>{step}</h2></li>)}</ol>
+      <ol class="detailed-process" role="list">{processPage.steps.map(step=><li><h2>{step}</h2></li>)}</ol>
       <div class="role-boundary"><strong>{processLabels.boundary}</strong><p>{processPage.role}</p></div>
     </div></section>
     <section class="section answer-section process-answer-section"><div class="container">
@@ -2339,8 +2338,8 @@ const verifiedLater = {
     <PageHero lang={lang} eyebrow="CTSEG" title={scenarioPage.title} lead={scenarioPage.description} />
     <section class="section"><div class="container">
       <div class="scenario-disclaimer">{scenarioPage.disclaimer}</div>
-      <div class="scenario-list">{scenarioPage.items.map((item,index)=><article>
-        <div class="scenario-heading"><span>{indexLabel(index)}</span><h2>{item[0]}</h2></div>
+      <div class="scenario-list">{scenarioPage.items.map(item=><article>
+        <div class="scenario-heading"><h2>{item[0]}</h2></div>
         <dl>{scenarioPage.labels.map((label,valueIndex)=><div><dt>{label}</dt><dd>{item[valueIndex+1]}</dd></div>)}</dl>
         <a class="text-link" href={sectionHref('contact')} data-case-scenario-cta>{completionHome.commercialCta} →</a>
       </article>)}</div>

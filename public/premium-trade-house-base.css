@@ -138,10 +138,10 @@ main .process-detail-link {
 .company-trust-band{background:var(--premium-acid);color:var(--premium-ink)}
 .company-trust-heading{display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:end}
 .trust-facts{display:grid!important;grid-template-columns:repeat(3,1fr);margin-top:54px;border-top:1px solid rgba(10,10,10,.24)}
-.trust-facts>div{padding:28px;border-right:1px solid rgba(10,10,10,.24)}
-.trust-facts>div:last-child{border-right:0}
-.trust-facts dt{font-size:12px;font-weight:800;margin-bottom:30px}
-.trust-facts dd{font-size:clamp(18px,1.5vw,24px);font-weight:650}
+.trust-facts>li{padding:28px;border-right:1px solid rgba(10,10,10,.24)}
+.trust-facts>li:last-child{border-right:0}
+
+.trust-facts p{font-size:clamp(18px,1.5vw,24px);font-weight:650}
 .cta-statement{border-radius:var(--premium-radius);background:var(--premium-charcoal);color:#fff;padding:clamp(38px,6vw,88px)!important;position:relative;overflow:hidden}
 .cta-statement::after{content:"LET'S TALK TRADE";position:absolute;right:-4%;bottom:-10%;font-size:clamp(70px,12vw,190px);font-weight:800;line-height:.75;letter-spacing:-.08em;color:rgba(255,255,255,.035);pointer-events:none}
 .cta-statement .eyebrow{color:var(--premium-acid)}
@@ -195,7 +195,7 @@ main .process-detail-link {
   .platform-sector-grid{grid-template-columns:1fr!important}.platform-sector-grid article{min-height:430px!important}.platform-sector-grid article>div{padding:24px!important}.platform-sector-grid article h3{font-size:38px!important}
   .section{padding-block:72px}.section-head h2,.markets-editorial h2,.company-trust-heading h2,.cta-statement h2{font-size:clamp(44px,14vw,70px)!important}
   .market-line>div{grid-template-columns:48px 1fr;min-height:96px}.market-line strong{font-size:38px}
-  .trust-facts{grid-template-columns:1fr}.trust-facts>div{border-right:0;border-bottom:1px solid rgba(10,10,10,.2)}.trust-facts>div:last-child{border-bottom:0}
+  .trust-facts{grid-template-columns:1fr}.trust-facts>li{border-right:0;border-bottom:1px solid rgba(10,10,10,.2)}.trust-facts>li:last-child{border-bottom:0}
   .cta-statement{padding:34px 24px!important}.premium-cursor{display:none!important}
   .product-commercial-facts dl>div{grid-template-columns:1fr!important;gap:6px!important;padding:14px 0!important}
 }
