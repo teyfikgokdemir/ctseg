@@ -46,6 +46,11 @@ html[data-locale="he"] body main .he-facts dl dt {
   -webkit-text-fill-color: currentColor !important;
 }
 
+/* Dark fallback stays visible when the form's existing dark gradient is unavailable. */
+html[data-locale="he"] body main .he-standard-form-section .commercial-form-panel .commercial-form-disclosure {
+  background-color: #111713 !important;
+}
+
 /* Only labels on the dark form surround; fields retain their light backgrounds. */
 html[data-locale="he"] body main .he-standard-form-section .commercial-form-panel
   .commercial-form .commercial-field > span {
