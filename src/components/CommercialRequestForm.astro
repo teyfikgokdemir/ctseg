@@ -1,5 +1,5 @@
 ---
-import { localizedPath } from '../data/site';
+import { localizedPath, productIds, products } from '../data/site';
 import { company } from '../data/site';
 import { contactCopy, emailHref, whatsappHref, type ContactLocale } from '../data/contact-experience';
 import { contactQualification } from '../data/contact-qualification';
@@ -7,6 +7,11 @@ import { contactQualification } from '../data/contact-qualification';
 const { lang, showDirectCards = true } = Astro.props as { lang:ContactLocale; showDirectCards?: boolean };
 const turnstileSitekey = '0x4AAAAAAFhkvxouanUPhB6V';
 const copy = contactCopy[lang];
+// Only public catalogue IDs accepted here; form text is never read from the URL.
+const catalogueProductNames = Object.fromEntries(productIds.flatMap((id) => {
+  const name = products[id]?.names?.[lang];
+  return lang !== 'he' && typeof name === 'string' && name.trim() ? [[id, name]] : [];
+}));
 const websiteLabel: Record<string,string> = {
   tr:'Web sitesi', en:'Website', de:'Website des Unternehmens', it:'Sito web aziendale',
   ru:'Сайт компании', fa:'وب‌سایت شرکت', zh:'公司网站', vi:'Website doanh nghiệp',
@@ -409,7 +414,7 @@ const dynamicPlaceholders = {
   html[data-locale="he"] .intent-card strong{font-size:14px!important;font-weight:600!important;line-height:1.35!important}
 </style>
 
-<script define:vars={{ copy, dynamicPlaceholders }}>
+<script define:vars={{ copy, dynamicPlaceholders, catalogueProductNames }}>
   (() => {
     document.querySelectorAll('[data-commercial-form]').forEach((form) => {
       if(form.dataset.enhanced)return;form.dataset.enhanced='true';
@@ -496,17 +501,31 @@ const dynamicPlaceholders = {
         form.querySelectorAll('[data-attribution]').forEach((input)=>{input.value=input.dataset.attribution==='page_path'?location.pathname:(attribution[input.dataset.attribution]||'')});
       };
       refreshAttribution();
-      const savedProduct=sessionStorage.getItem('ctseg-product-request');
-      if(savedProduct&&product instanceof HTMLInputElement){product.value=savedProduct;sessionStorage.removeItem('ctseg-product-request')}
       const requestParams=new URLSearchParams(location.search);
-      const requestedIntent=({buyer:'buyer_request',supplier:'supplier_market_entry'})[requestParams.get('intent')] || requestParams.get('intent');
+      const intentParam=requestParams.get('intent');
+      const supportedIntents=['buyer_request','supplier_market_entry','external_trade_desk'];
+      const requestedIntent=intentParam==='buyer'?'buyer_request':intentParam==='supplier'?'supplier_market_entry':intentParam;
       const requestedSupport=requestParams.get('support');
       const requestedDirection=requestParams.get('direction');
       const requestedFamily=requestParams.get('category');
-      if(requestedIntent&&['buyer_request','supplier_market_entry','external_trade_desk'].includes(requestedIntent)){
+      const catalogueId=requestParams.get('product');
+      const catalogueName=requestedIntent==='buyer_request'&&catalogueId&&Object.hasOwn(catalogueProductNames,catalogueId)
+        ? catalogueProductNames[catalogueId] : '';
+      let savedProduct='';
+      try {
+        savedProduct=sessionStorage.getItem('ctseg-product-request')||'';
+        sessionStorage.removeItem('ctseg-product-request');
+      } catch {}
+      const fromLegacy=!catalogueId&&(!requestedIntent||requestedIntent==='buyer_request') ? savedProduct : '';
+      if(requestedIntent&&supportedIntents.includes(requestedIntent)){
         updateIntentState(requestedIntent,true);
-      }else if(savedProduct){
+      }else if(fromLegacy){
         updateIntentState('buyer_request',true);
+      }
+      if(product instanceof HTMLInputElement&&!product.value.trim()&&(catalogueName||fromLegacy)){
+        product.value=catalogueName||fromLegacy;
+        const details=product.closest('details');
+        if(details)details.open=true;
       }
       if(supportNeed instanceof HTMLSelectElement&&['supplier_sourcing','rfq_comparison','private_label','market_entry','document_assessment','external_trade_desk','other'].includes(requestedSupport||''))supportNeed.value=requestedSupport;
       if(tradeDirection instanceof HTMLSelectElement&&['export_from_turkiye','import_to_turkiye','cross_border_sourcing','market_entry','other'].includes(requestedDirection||''))tradeDirection.value=requestedDirection;

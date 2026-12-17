@@ -35,6 +35,14 @@ Commercial glass sourcing is retired. Historical country and corridor informatio
 - [food](https://ctseg.com.tr/en/industries/food/)
 
 
+## Buyer enquiry and product-sourcing references
+- [Buyer enquiry form in English](https://ctseg.com.tr/en/contact/?intent=buyer_request#commercial-form)
+- [Buyer enquiry form in Turkish](https://ctseg.com.tr/tr/iletisim/?intent=buyer_request#commercial-form)
+- [Green peeled pistachio kernels](https://ctseg.com.tr/en/trade-products/green-peeled-pistachio-kernels/)
+- [Date paste and syrup](https://ctseg.com.tr/en/trade-products/date-paste-syrup/)
+
+Share the product specification, destination and intended use, trial and recurring quantities, and required lot documents. These category pages describe sourcing enquiries, not stocked items, confirmed shipment routes or binding terms. Verify the named producer, quoted batch and documents before treating any parameters as an offer.
+
 ## Specialization research
 - [Vietnam textiles](https://ctseg.com.tr/en/industries/textiles/vietnam-textiles/)
 - [South Korean cosmetics](https://ctseg.com.tr/en/industries/beauty/korean-cosmetics/)
@@ -63,4 +71,4 @@ These pages describe buyer requirements and supplier research, not confirmed sto
 - he: https://ctseg.com.tr/he/
 - ar: https://ctseg.com.tr/ar/
 
-Updated: 2026-11-19. Refer to individual current pages for detailed scope and contact paths.
+Updated: 2026-12-17. Refer to individual current pages for detailed scope and contact paths.

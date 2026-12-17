@@ -65,6 +65,7 @@ export const gscLegacyRedirects = new Map([
   ["/uk/services/cost-optimisation-tco/", "/uk/posluhy/analiz-sukupnoi-vartosti/"],
   ["/uk/services/market-entry/", "/uk/posluhy/vykhid-na-rynok/"],
   ["/uk/services/strategic-sourcing/", "/uk/posluhy/stratehichne-postachannia/"],
+  ["/uk/services/supplier-sourcing-and-verification/", "/uk/posluhy/perevirka-postachalnykiv/"],
   ["/uk/services/supplier-verification/", "/uk/posluhy/perevirka-postachalnykiv/"],
   ["/uk/services/tco/", "/uk/posluhy/analiz-sukupnoi-vartosti/"],
   ["/uk/services/trade-advisory/", "/uk/posluhy/mizhnarodnyi-torhovelnyi-konsaltynh/"],
@@ -84,5 +85,6 @@ export const gscLegacyRedirects = new Map([
   ["/uk/trade-products/pumpkin-seeds/", "/uk/torhovi-produkty/pumpkin-seeds/"],
   ["/uk/trade-products/raisins/", "/uk/torhovi-produkty/raisins/"],
   ["/uk/trade-products/saffron/", "/uk/torhovi-produkty/saffron/"],
+  ["/uk/trade-products/sunflower-seeds/", "/uk/torhovi-produkty/sunflower-seeds/"],
   ["/uk/trade-products/walnuts/", "/uk/torhovi-produkty/walnuts/"],
 ]);
