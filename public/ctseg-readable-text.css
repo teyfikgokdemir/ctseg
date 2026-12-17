@@ -1,0 +1,58 @@
+/* Separate dark-photo and dark-card labels from light-paper text styles. */
+html body main .trade-hero .trade-hero__content > .eyebrow {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: .3rem .55rem;
+  border-radius: .25rem;
+  background-color: #252820;
+  color: #e1f0bd !important;
+  -webkit-text-fill-color: currentColor !important;
+  overflow-wrap: anywhere;
+}
+
+html body main .trade-hero .trade-hero__content .actions > .button.button-secondary {
+  background: #252820 !important;
+  border-color: #a9b396 !important;
+  color: #f8faf4 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html body main .trade-hero .trade-hero__content .actions > .button.button-secondary:is(:hover, :focus-visible) {
+  background: #374032 !important;
+  color: #f8faf4 !important;
+}
+html body main .trade-assurance .trade-split > div > .eyebrow {
+  color: #e1f0bd !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* On the Hebrew oil detail pages the lime RFQ button needs dark text in every state. */
+html[data-locale="he"] body main .oil-applications-section .oil-app-actions a.button.dark-btn {
+  background: #c4f000 !important;
+  color: #151b0e !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-locale="he"] body main .oil-applications-section .oil-app-actions a.button.dark-btn:is(:hover, :focus-visible) {
+  background: #d4f66b !important;
+  color: #151b0e !important;
+}
+
+html[data-locale="he"] body main .he-article-body .side-panel > p {
+  color: #41483d !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-locale="he"] body main .he-facts dl dt {
+  color: #4d554b !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Only labels on the dark form surround; fields retain their light backgrounds. */
+html[data-locale="he"] body main .he-standard-form-section .commercial-form-panel
+  .commercial-form .commercial-field > span {
+  color: #eef0ea !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+html body main .article-meta-header .article-date-meta > span {
+  color: #605f58;
+}
