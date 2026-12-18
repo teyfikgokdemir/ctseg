@@ -33,5 +33,8 @@
     "lighthouse": "^13.4.1",
     "playwright-core": "1.65.0",
     "sharp": "0.35.5"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
   }
 }
