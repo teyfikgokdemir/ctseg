@@ -1,8 +1,9 @@
 ---
 import { specializationUi } from '../../../../data/specialization-ui';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import { activeLocales, schemaLanguage } from '../../../../data/locales';
+import { activeLocales, schemaLanguage, type ActiveLocale } from '../../../../data/locales';
 import { industrySpecializations, type SpecializationRecord } from '../../../../data/industry-specializations';
+import { commercialAnswerLeads } from '../../../../data/global-sourcing-answer-leads';
 import { globalCopy } from '../../../../data/global-sourcing-locales';
 import { industryIds, globalHome, globalPath } from '../../../../data/global-sourcing';
 import { localizedPath, type Locale } from '../../../../data/site';
@@ -25,6 +26,7 @@ export function getStaticPaths() {
 
 const { spec, lang } = Astro.props as { spec: SpecializationRecord; lang: string };
 const content = spec.content[lang] || spec.content.en;
+const heroLead = spec.id === 'nuts-dried-fruits' ? commercialAnswerLeads[lang as ActiveLocale]?.nutsAndDriedFruits ?? content.lead : content.lead;
 const c = globalCopy[lang] || globalCopy.en;
 const labels = specializationUi[lang];
 const sectorIndex = industryIds.indexOf(spec.industryId as any);
@@ -79,6 +81,7 @@ const schemas = [serviceSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : 
 const relatedSolutionIds = spec.id === 'korean-cosmetics' || spec.id === 'oem-odm-cosmetics'
   ? ['oem-odm', 'private-label']
   : spec.id === 'private-label-cosmetics' ? ['private-label']
+  : spec.id === 'nuts-dried-fruits' ? ['import-sourcing','buyer-supplier-matching']
   : spec.industryId === 'industrial' ? ['industrial-procurement']
   : spec.industryId === 'textiles' ? ['oem-odm'] : ['import-sourcing'];
 const solutionIds = ['import-sourcing','export-development','buyer-supplier-matching','oem-odm','private-label','distributor-discovery','industrial-procurement'];
@@ -117,7 +120,7 @@ const relatedSpecs = industrySpecializations
           <div class="spec-hero__content">
             <p class="spec-eyebrow">{content.eyebrow}</p>
             <h1 class="spec-title">{content.h1}</h1>
-            <p class="spec-lead">{content.lead}</p>
+            <p class="spec-lead">{heroLead}</p>
             <div class="spec-hero__actions">
               <a class="button button--primary" href={contactHref} data-trade-intent="buyer_request">
                 {content.ctaButton} ↗
