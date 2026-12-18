@@ -244,7 +244,7 @@ const heroSrcset = generatedImageSrcset(HOME_HERO_IMAGE,HOME_HERO_WIDTHS);
       <div class="cookie-copy-inline"><strong>{t.cookieTitle}</strong><span>{t.cookieCopy}</span><a href={cookieHref}>{t.details}</a></div>
       <div class="cookie-actions"><button type="button" data-cookie-reject>{t.reject}</button><button type="button" class="accept" data-cookie-accept>{t.accept}</button></div>
     </aside>
-    {pageKey === 'home' && <WorldFoodPopup lang={lang} />}
+    {pageKey === 'home' && !noindex && <WorldFoodPopup lang={lang} />}
     <script>
       import { createAnalytics } from '../lib/analytics-stack';
       import { analyticsConfig } from '../lib/analytics-config';

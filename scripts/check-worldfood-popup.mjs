@@ -62,9 +62,9 @@ try {
     await context.close();
   }
 
-  {
-    const { context, popup } = await pageAt('/tr/hakkimizda/', before, { width: 390, height: 844 });
-    assert.equal(await popup.count(), 0, 'The popup must not mount on internal pages');
+  for (const path of ['/tr/hakkimizda/', '/404.html']) {
+    const { context, popup } = await pageAt(path, before, { width: 390, height: 844 });
+    assert.equal(await popup.count(), 0, 'The popup must only mount on indexed homepages');
     await context.close();
   }
   console.log('WorldFood popup tests passed: mobile/desktop, TR/EN, photo, close/Escape, once per session, cookie priority, exact deadline, homepage only.');
