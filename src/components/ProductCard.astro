@@ -28,7 +28,7 @@ const rfqPrompt = {
   sr:'Komercijalna procena & RFQ',
   ar:'تقييم تجاري وطلب تسعير'
 }[lang] || 'RFQ';
-const originDisplay = {
+const originDisplay = product.originByLocale?.[lang] || {
   tr: product.origin,
   en: product.origin,
   de: product.origin,

@@ -45,7 +45,9 @@ for (const file of trackedFiles.filter((file)=>isTextFile(file)&&existsSync(reso
 for (const file of files.filter(isTextFile)) scanUtf8AndMojibake(file, `build ${relative(root, file).replaceAll('\\','/')}`);
 let checkedLinks = 0;
 const pageRecords = [];
+let productSchemaPages = 0;
 let productAssessmentServicePages = 0;
+let quoteFirstServicePages = 0;
 let contactEmailPanels = 0;
 let searchLandingPages = 0;
 const companyNames = {
@@ -344,19 +346,30 @@ for (const file of htmlFiles) {
   const portfolioImageCount = (html.match(/src="\/images\/generated\/2-\d+\.webp\?v=[a-f0-9]+"/g) || []).length;
   if (portfolioImageCount !== 0) errors.push(`${label}: product-catalogue portfolio visual must not appear in the trade-platform architecture`);
   if (contactPages.has(label) && html.includes('data-contact-email')) contactEmailPanels++;
-  if (html.includes('#product-sourcing-service')) {
-    productAssessmentServicePages++;
-    const schemas = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
-      .flatMap(([, json]) => JSON.parse(json));
-    const assessment = schemas.find((schema) => schema['@id']?.endsWith('#product-sourcing-service'));
-    if (assessment?.['@type'] !== 'Service' || assessment.serviceType !== 'Specification-led B2B sourcing assessment') {
-      errors.push(`${label}: product route must use sourcing Service schema`);
+  const hasProductSchema = parsedSchemas.some(schema => schema?.['@type'] === 'Product');
+  const hasProductSourcingService = html.includes('#product-sourcing-service');
+  const isQuoteFirst = /&amp;product=(?:green-peeled-pistachio|date-paste-syrup)#commercial-form/.test(html);
+  if (isQuoteFirst) {
+    quoteFirstServicePages++;
+    if (!hasProductSourcingService || hasProductSchema || /"@type":"(?:Offer|AggregateOffer)"/.test(html)) {
+      errors.push(`${label}: quote-first route must describe sourcing, not an offer`);
     }
-    if (!assessment?.image || assessment.image.endsWith('/images/2.webp')) errors.push(`${label}: invalid sourcing Service schema image`);
-    if (schemas.some((schema) => schema['@type'] === 'Product')) errors.push(`${label}: quote-only catalogue page emits Product snippet markup`);
+  }
+  if (hasProductSchema) {
+    productSchemaPages++;
+    errors.push(`${label}: sourcing pages must not claim Product rich results without verified offers or reviews`);
+  }
+  if (hasProductSourcingService) {
     const detailMedia = [...html.matchAll(/data-product-media="(?:primary|secondary)"[^>]*>[\s\S]*?<img[^>]+src="([^"]+)"/g)].map((match) => match[1]);
     if (new Set(detailMedia).size !== detailMedia.length) errors.push(`${label}: duplicate primary/secondary product media`);
     if (!/data-product-media="primary" data-media-type="(?:poster|photo)"/.test(html)) errors.push(`${label}: primary product media type missing`);
+  }
+  if (hasProductSourcingService) {
+    productAssessmentServicePages++;
+    const assessment = parsedSchemas.find(schema => schema?.['@id']?.endsWith('#product-sourcing-service'));
+    if (assessment?.['@type'] !== 'Service' || assessment.serviceType !== 'Specification-led B2B sourcing assessment') errors.push(`${label}: product route must use sourcing Service schema`);
+    if (!assessment?.image || assessment.image.endsWith('/images/2.webp')) errors.push(`${label}: invalid sourcing Service schema image`);
+    if (assessment?.url !== canonical) errors.push(`${label}: sourcing Service URL must match the canonical`);
   }
   if (!isGlobalSourcing && /https:\/\/ctseg\.com\.tr\/(?:tr\/cozumler|en\/solutions|de\/loesungen|it\/soluzioni|ru\/resheniya|uk\/rishennia|fa\/solutions|zh\/solutions|vi\/solutions|ro\/solutii|bg\/resheniya|sr\/resenja|ar\/solutions)\//.test(canonical || '')) {
     searchLandingPages++;
@@ -411,6 +424,8 @@ for (const [sourceLabel, sourceRecord] of builtTradeRecords) {
     }
   }
 }
+if (productSchemaPages !== 0) errors.push(`expected no unsupported Product schemas, found ${productSchemaPages}`);
+if (quoteFirstServicePages !== 24) errors.push(`expected 24 quote-first routes for two products across twelve catalogue locales, found ${quoteFirstServicePages}`);
 if (productAssessmentServicePages !== 216) errors.push(`expected 216 specification-led product sourcing Service schemas across twelve full catalogue locales, found ${productAssessmentServicePages}`);
 if (searchLandingPages !== 48) errors.push(`expected 48 localized high-intent search landings, found ${searchLandingPages}`);
 if (contactEmailPanels !== 14) errors.push(`expected 14 localized contact email panels across two generic homepages and twelve full contact pages, found ${contactEmailPanels}`);
@@ -477,7 +492,7 @@ if (errors.length) {
   for (const error of [...new Set(errors)]) console.error(`- ${error}`);
   process.exit(1);
 }
-console.log(`Site check passed: ${htmlFiles.length} HTML pages, ${checkedLinks} internal links, 216 product-sourcing Service schemas, twelve textile route counterparts, UTF-8, metadata, image, locale navigation and reciprocal hreflang checks.`);
+console.log(`Site check passed: ${htmlFiles.length} HTML pages, ${checkedLinks} internal links, 216 product-sourcing Service schemas (no unsupported Product markup), including 24 request-only routes, twelve textile route counterparts, UTF-8, metadata, image, locale navigation and reciprocal hreflang checks.`);
 
 
 

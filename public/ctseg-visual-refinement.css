@@ -312,7 +312,7 @@ html body main .catalogue-grid .product-card .product-media img {
   }
 }
 
-/* Process stages are informational, not links. Numbering is not a CTA. */
+/* Process stages are informational, not links. */
 html body main .process-section .process-rail li {
   cursor: default !important;
   transition: none !important;
@@ -321,17 +321,6 @@ html body main .process-section .process-rail li:hover {
   padding-inline-start: 24px !important;
   padding-inline-end: 22px !important;
   background: transparent !important;
-}
-html body main .process-section .process-rail .process-step-number {
-  display: inline-flex !important;
-  justify-content: flex-end !important;
-  align-items: center !important;
-  color: #c4f000 !important;
-  font-size: 13px !important;
-  line-height: 1 !important;
-  font-weight: 700 !important;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .06em;
 }
 @media (max-width: 719px) {
   html body main .process-section .process-rail li:hover {

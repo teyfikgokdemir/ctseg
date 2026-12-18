@@ -4,6 +4,7 @@ import { syriaMarketContent } from './syria-market';
 import { localizedSlug } from '../lib/localized-slug';
 import { ukCore, ukInsightTitles, ukLegal, ukProducts, ukServices } from './uk-content';
 import { arCore, arInsightTitles, arLegal, arProducts, arServices } from './ar-content';
+import { isQuoteFirstProduct, quoteFirstDescriptions, quoteOriginByLocale } from './quote-first-catalogue';
 
 export const locales = siteLocales;
 export type Locale = SiteLocale;
@@ -409,10 +410,10 @@ export const productNames: Record<(typeof productIds)[number], Localized> = {
   'kaleghouchi-pistachio': { tr:'Kalleh Ghouchi Fıstık', en:'Kalleh Ghouchi Pistachio (Jumbo)', de:'Kalleh-Ghouchi-Pistazien (Jumbo)', it:'Pistacchio Kalleh Ghouchi (Jumbo)', ru:'Фисташки Калле-Гучи (Kalleh Ghouchi)', fa:'پسته کله‌قوچی', zh:'大颗粒巨头开心果 (Kalleh Ghouchi / Jumbo)', vi:'Hạt dẻ cười Kalleh Ghouchi (Jumbo)' },
   'fandoghi-pistachio': { tr:'Fandoghi Fıstık', en:'Fandoghi Pistachio (Round)', de:'Fandoghi Pistazien (Rund)', it:'Pistacchio Fandoghi (Tondo)', ru:'Фисташки Фандоги (Круглые)', fa:'پسته فندقی', zh:'圆粒开心果 (Fandoghi / Round)', vi:'Hạt dẻ cười Fandoghi' },
   'ahmad-aghaei-pistachio': { tr:'Ahmad Aghaei Fıstık', en:'Ahmad Aghaei Pistachio', de:'Ahmad Aghaei Pistazien', it:'Pistacchio Ahmad Aghaei', ru:'Фисташки Ахмад Агаи', fa:'پسته احمد آقایی', zh:'艾哈迈德阿加伊开心果 (Ahmad Aghaei)', vi:'Hạt dẻ cười Ahmad Aghaei' },
-  'green-peeled-pistachio': { tr:'Yeşil Soyulmuş İç Fıstık', en:'Green Peeled Pistachio Kernels', de:'Grüne geschälte Pistazienkerne', it:'Pistacchio verde sgusciato', ru:'Очищенные зелёные ядра фисташек', fa:'مغز پسته سبز دوپوست', zh:'天然特级双脱皮纯绿开心果仁', vi:'Nhân hạt dẻ cười xanh tách vỏ' },
+  'green-peeled-pistachio': { tr:'Yeşil Soyulmuş İç Fıstık', en:'Green Peeled Pistachio Kernels', de:'Grüne geschälte Pistazienkerne', it:'Pistacchio verde sgusciato', ru:'Очищенные зелёные ядра фисташек', fa:'مغز پسته سبز پوست‌گرفته', zh:'脱皮绿开心果仁', vi:'Nhân hạt dẻ cười xanh tách vỏ' },
   'pistachio-granules': { tr:'Kırık & Granül İç Fıstık', en:'Pistachio Kernels & Granules', de:'Pistazienbruch & Granulat', it:'Granella e pezzi di pistacchio', ru:'Крошка и гранулы фисташек', fa:'گرانول و خلال مغز پسته', zh:'食品工业用开心果碎与精细颗粒', vi:'Hạt dẻ cười mảnh & hạt nghiền' },
   'mazafati-dates': { tr:'Mazafati Hurması', en:'Mazafati Dates', de:'Mazafati Datteln', it:'Datteri Mazafati', ru:'Финики Мазафати', fa:'خرمای مضافتی', zh:'马扎法蒂优质鲜黑椰枣 (Mazafati)', vi:'Chà là Mazafati cao cấp' },
-  'date-paste-syrup': { tr:'Hurma Ezmesi & Şurubu', en:'Date Paste & Syrup', de:'Dattelpaste & Dattelsirup', it:'Pasta e sciroppo di datteri', ru:'Паста и сироп из фиников', fa:'خمیر و شیره خرما', zh:'工业食品级天然纯椰枣原浆与高浓缩椰枣糖浆', vi:'Paste chà là & Siro chà là cô đặc' },
+  'date-paste-syrup': { tr:'Hurma Ezmesi & Şurubu', en:'Date Paste & Syrup', de:'Dattelpaste & Dattelsirup', it:'Pasta e sciroppo di datteri', ru:'Паста и сироп из фиников', fa:'خمیر و شیره خرما', zh:'椰枣泥与椰枣糖浆', vi:'Paste chà là & Siro chà là' },
   raisins: { tr:'Kuru Üzüm', en:'Raisins', de:'Rosinen', it:'Uva passa', ru:'Изюм', fa:'کشمش', zh:'大宗高品质脱水葡萄干系列 (金色 / 绿色 / 玛拉耶尔)', vi:'Nho khô xuất khẩu cao cấp' },
   almonds: { tr:'Badem', en:'Almonds', de:'Mandeln', it:'Mandorle', ru:'Миндаль', fa:'بادام', zh:'大宗精选原颗带壳巴旦木及精选巴旦木仁', vi:'Hạnh nhân hạt & nhân hạnh nhân' },
   walnuts: { tr:'Ceviz', en:'Walnuts', de:'Walnüsse', it:'Noci', ru:'Грецкие орехи', fa:'گردو', zh:'优质带壳核桃及手工精选高等级核桃仁', vi:'Quả óc chó & nhân óc chó' },
@@ -466,16 +467,7 @@ export const productDescriptions: Record<(typeof productIds)[number], Localized>
     zh:'壳色亮白、果型优美修长、果仁风味浓醇的经典品种，在欧洲高端坚果及中东主流分销市场极具竞争力。',
     vi:'Hạt dẻ cười vỏ sáng, dáng thon dài thanh lịch với hương vị thơm ngậy, rất được ưa chuộng tại thị trường Châu Âu.'
   },
-  'green-peeled-pistachio': {
-    tr:'Erken hasat, yoğun yeşil renkli, kabuksuz iç fıstık; pastacılık, çikolata, dondurma ve gurme mutfaklar için en üst sınıf.',
-    en:'Early-harvest, intensely green peeled kernels for high-end patisserie, gelato, chocolate and culinary arts.',
-    de:'Früh geerntete, intensiv grüne geschälte Kerne für Feinbäckerei, Gelato, Schokolade und Gastronomie.',
-    it:'Pistacchio pelato verde intenso da raccolta precoce per pasticceria fine, gelato, cioccolato e alta cucina.',
-    ru:'Ядра раннего сбора насыщенного зелёного цвета для кондитерского искусства, джелато и шоколада высшего класса.',
-    fa:'مغز پسته کال سبز دست‌چین با رنگ سبز خیره‌کننده (گرید A تا S)، ویژه صنایع شیرینی‌پزی لوکس، شکلات و ژلاتو.',
-    zh:'早采特选深绿色脱皮开心果仁 (Grade S/A/B)，色泽翠绿天然、无壳无衣，专供顶级法式烘焙甜品、意式冰淇淋 (Gelato) 及奢华手工生巧制造。',
-    vi:'Nhân hạt dẻ cười thu hoạch sớm màu xanh đậm tách vỏ cao cấp cho bánh ngọt đỉnh cao, kem gelato Ý và sô-cô-la thủ công.'
-  },
+  'green-peeled-pistachio': { ...quoteFirstDescriptions['green-peeled-pistachio'] },
   'pistachio-granules': {
     tr:'Farklı kalibrelerde elenmiş saf fıstık granülü ve pirinç fıstık; unlu mamuller, kaplama ve dolgular için hazır çözüm.',
     en:'Graded pure pistachio granules and slivers ready for bakery, confectionery toppings, fillings and crusts.',
@@ -496,16 +488,7 @@ export const productDescriptions: Record<(typeof productIds)[number], Localized>
     zh:'果肉细腻软糯、色泽乌黑油亮、天然高水分的传统鲜食黑椰枣，口感清甜醇和，冷链温控保鲜，专供商超零售及礼盒分装。',
     vi:'Chà là tươi Mazafati mềm mọng, màu đen óng tự nhiên với vị ngọt thanh tao, phù hợp bán lẻ trực tiếp và phục vụ bàn tiệc.'
   },
-  'date-paste-syrup': {
-    tr:'Katkısız hurma ezmesi ve konsantre hurma şurubu; rafine şeker ikamesi olarak fırıncılık ve barlarda endüstriyel hammadde.',
-    en:'Pure additive-free date paste and concentrated syrup serving as natural sugar replacer for bakery and snack bars.',
-    de:'Zusatzstofffreie Dattelpaste und konzentrierter Dattelsirup als natürlicher Zuckerersatz für Riegel und Backwaren.',
-    it:'Pasta di datteri senza additivi e sciroppo concentrato come alternativa naturale allo zucchero per snack e bakery.',
-    ru:'Натуральная финиковая паста и сироп без добавок как замена рафинированного сахара для батончиков и выпечки.',
-    fa:'خمیر خرمای خالص همگن و شیره خرمای طبیعی غلیظ بدون افزودنی، جایگزین طبیعی شکر برای صنایع غذایی.',
-    zh:'100% 纯天然无添加均质椰枣原浆与高浓度椰枣糖浆，作为精制糖与人工甜味剂的纯净天然替代源，广泛应用于健康烘焙、功能能量棒及调味品。',
-    vi:'Paste chà là không phụ gia và siro chà là cô đặc đóng vai trò chất thay thế đường tự nhiên cho làm bánh và thanh năng lượng ngũ cốc.'
-  },
+  'date-paste-syrup': { ...quoteFirstDescriptions['date-paste-syrup'] },
   raisins: {
     tr:'Güneşte ve gölgede kurutulmuş Sultaniye, altın ve yeşil kuru üzüm; fırıncılık, kahvaltılık gevrek ve atıştırmalık için.',
     en:'Sun-dried and shade-dried Sultana, golden and green raisins for baking, breakfast cereals and snacking.',
@@ -653,7 +636,8 @@ Object.assign(productSlugs['mixed-nuts'], {
 
 export const products = Object.fromEntries(productIds.map((id) => [id, {
   id, names: productNames[id], descriptions: productDescriptions[id], media: productMedia[id], slugs: productSlugs[id],
-  origin: ['akbari-pistachio','kaleghouchi-pistachio','fandoghi-pistachio','ahmad-aghaei-pistachio','green-peeled-pistachio','pistachio-granules','mazafati-dates','date-paste-syrup','saffron','dried-mulberries','zereshk'].includes(id) ? 'Iran' : 'Türkiye / Iran / verified source'
+  origin: isQuoteFirstProduct(id) ? quoteOriginByLocale.en : ['akbari-pistachio','kaleghouchi-pistachio','fandoghi-pistachio','ahmad-aghaei-pistachio','pistachio-granules','mazafati-dates','saffron','dried-mulberries','zereshk'].includes(id) ? 'Iran' : 'Türkiye / Iran / verified source',
+  originByLocale: isQuoteFirstProduct(id) ? quoteOriginByLocale : undefined
 }])) as Record<(typeof productIds)[number], any>;
 
 export const editorialCopy: Record<Locale, {
@@ -1378,7 +1362,7 @@ for (const id of serviceIds) {
 for (const id of productIds) {
   const [name,description]=arProducts[id];
   Object.assign(productNames[id],{ar:name});
-  Object.assign(productDescriptions[id],{ar:description});
+  if (!isQuoteFirstProduct(id)) Object.assign(productDescriptions[id],{ar:description});
 }
 insightIds.forEach((id,index)=>{
   const title=arInsightTitles[index];
@@ -1410,7 +1394,7 @@ for (const id of serviceIds) {
 for (const id of productIds) {
   const [name,description]=ukProducts[id];
   Object.assign(productNames[id],{uk:name});
-  Object.assign(productDescriptions[id],{uk:description});
+  if (!isQuoteFirstProduct(id)) Object.assign(productDescriptions[id],{uk:description});
 }
 insightIds.forEach((id,index)=>{
   const title=ukInsightTitles[index];
@@ -1678,7 +1662,7 @@ const balkanProductDescriptions:any = {
 for(const lang of ['ro','bg','sr']){
   productIds.forEach((id,index)=>{
     Object.assign(productNames[id] as any,{[lang]:balkanProductNames[lang][index]});
-    Object.assign(productDescriptions[id] as any,{[lang]:balkanProductDescriptions[lang][index]});
+    if (!isQuoteFirstProduct(id) || !(lang in quoteFirstDescriptions[id])) Object.assign(productDescriptions[id],{[lang]:balkanProductDescriptions[lang][index]});
     Object.assign(productSlugs[id] as any,{[lang]:id});
   });
 }

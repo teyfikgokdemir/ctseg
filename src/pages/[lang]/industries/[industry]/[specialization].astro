@@ -256,11 +256,10 @@ const relatedSpecs = industrySpecializations
           <p class="eyebrow">{industryName}</p>
           <h2>{content.processTitle}</h2>
         </div>
-        <ol class="detailed-process" style="list-style:none;margin:0;padding:0;">
-          {content.process.map((step, idx) => (
+        <ol class="detailed-process" role="list" style="list-style:none;margin:0;padding:0;">
+          {content.process.map(step => (
             <li>
               <div>
-                <span class="process-step-num">0{idx + 1}</span>
                 <p>{step}</p>
               </div>
             </li>
@@ -487,14 +486,6 @@ const relatedSpecs = industrySpecializations
     margin-top: 3px;
     color: #c4f000;
   }
-  .process-step-num {
-    display: inline-block;
-    color: #c4f000;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    margin-bottom: 8px;
-  }
   .spec-cta-card {
     margin-top: 0;
     background: linear-gradient(145deg, #182219 0%, #101611 100%) !important;
@@ -554,7 +545,6 @@ const relatedSpecs = industrySpecializations
   .spec-process-section .detailed-process{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,72px)}
   .spec-process-section .detailed-process li{border-top:1px solid #a8b4a4;padding:22px 0}
   .spec-process-section .detailed-process li p{font-size:clamp(17px,1.4vw,21px);line-height:1.55;color:#1c2a20}
-  .spec-process-section .process-step-num{color:#566c36}
   .spec-process-section a{color:#1c2a20;text-decoration-thickness:1px;text-underline-offset:4px}
   .spec-faq-section{background:#18251e}
   .spec-faq-section .answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,84px)}

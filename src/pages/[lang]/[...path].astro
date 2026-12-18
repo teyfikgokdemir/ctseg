@@ -173,16 +173,18 @@ if (record.key === 'insights' && !record.id) {
 }
 if (record.key === 'products' && record.id) {
   const product = products[record.id as keyof typeof products];
-  // Catalogue pages describe a quote-led sourcing service rather than a priced offer.
+  // CTSEG assesses sourcing requests. It publishes neither retail offers nor
+  // customer reviews here. Describe the actual service without product-rich-result markup.
   schemas.push({
     '@context':'https://schema.org','@type':'Service',
-    '@id':`${canonicalFor(record)}#product-sourcing-service`,name:`${product.names[record.lang]} sourcing assessment`,
+    '@id':`${canonicalFor(record)}#product-sourcing-service`,url:canonicalFor(record),name:`${product.names[record.lang]} sourcing assessment`,
     description:product.descriptions[record.lang],serviceType:'Specification-led B2B sourcing assessment',
     image:`https://ctseg.com.tr${product.media.src}`,
     provider:{'@id':'https://ctseg.com.tr/#organization'},areaServed:['Türkiye','Europe','International'],
     additionalProperty:[
-      {'@type':'PropertyValue',name:ui[record.lang].origin,value:product.origin},
-      {'@type':'PropertyValue',name:'Commercial model',value:'Qualification and specification-led B2B assessment'}
+      {'@type':'PropertyValue',name:ui[record.lang].origin,value:product.originByLocale?.[record.lang] ?? product.origin},
+      {'@type':'PropertyValue',name:'Commercial model',value:'Qualification and specification-led B2B assessment'},
+      {'@type':'PropertyValue',name:'Assessment status',value:'Specification, availability, MOQ, documents and commercial terms verified on request'}
     ]
   });
   schemas.push({
