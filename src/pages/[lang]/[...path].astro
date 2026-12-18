@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageContent from '../../components/PageContent.astro';
 import { schemaLanguage } from '../../data/locales';
 import { insights, products, services, ui } from '../../data/site';
-import { isQuoteFirstProduct } from '../../data/quote-first-catalogue';
 import { guides, processPages } from '../../data/completion';
 import { getPosts, getPostForInsight } from '../../data/blog';
 import { searchLandings } from '../../data/search-landings';
@@ -174,25 +173,18 @@ if (record.key === 'insights' && !record.id) {
 }
 if (record.key === 'products' && record.id) {
   const product = products[record.id as keyof typeof products];
-  if (!isQuoteFirstProduct(product.id)) schemas.push({
-    '@context':'https://schema.org','@type':'Product',
-    '@id':`${canonicalFor(record)}#product`,url:canonicalFor(record),
-    name:product.names[record.lang],description:product.descriptions[record.lang],image:`https://ctseg.com.tr${product.media.src}`,
-    category:'B2B trade product',inLanguage:schemaLanguage(record.lang),
-    additionalProperty:[
-      {'@type':'PropertyValue',name:ui[record.lang].origin,value:product.originByLocale?.[record.lang] ?? product.origin},
-      {'@type':'PropertyValue',name:'Assessment status',value:'Specification, availability, MOQ, documents and commercial terms verified on request'}
-    ]
-  });
+  // CTSEG assesses sourcing requests. It publishes neither retail offers nor
+  // customer reviews here. Describe the actual service without product-rich-result markup.
   schemas.push({
     '@context':'https://schema.org','@type':'Service',
-    '@id':`${canonicalFor(record)}#product-sourcing-service`,name:`${product.names[record.lang]} sourcing assessment`,
+    '@id':`${canonicalFor(record)}#product-sourcing-service`,url:canonicalFor(record),name:`${product.names[record.lang]} sourcing assessment`,
     description:product.descriptions[record.lang],serviceType:'Specification-led B2B sourcing assessment',
     image:`https://ctseg.com.tr${product.media.src}`,
     provider:{'@id':'https://ctseg.com.tr/#organization'},areaServed:['Türkiye','Europe','International'],
     additionalProperty:[
       {'@type':'PropertyValue',name:ui[record.lang].origin,value:product.originByLocale?.[record.lang] ?? product.origin},
-      {'@type':'PropertyValue',name:'Commercial model',value:'Qualification and specification-led B2B assessment'}
+      {'@type':'PropertyValue',name:'Commercial model',value:'Qualification and specification-led B2B assessment'},
+      {'@type':'PropertyValue',name:'Assessment status',value:'Specification, availability, MOQ, documents and commercial terms verified on request'}
     ]
   });
   schemas.push({

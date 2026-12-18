@@ -346,7 +346,7 @@ for (const file of htmlFiles) {
   const portfolioImageCount = (html.match(/src="\/images\/generated\/2-\d+\.webp\?v=[a-f0-9]+"/g) || []).length;
   if (portfolioImageCount !== 0) errors.push(`${label}: product-catalogue portfolio visual must not appear in the trade-platform architecture`);
   if (contactPages.has(label) && html.includes('data-contact-email')) contactEmailPanels++;
-  const hasProductSchema = html.includes('"@type":"Product"');
+  const hasProductSchema = parsedSchemas.some(schema => schema?.['@type'] === 'Product');
   const hasProductSourcingService = html.includes('#product-sourcing-service');
   const isQuoteFirst = /&amp;product=(?:green-peeled-pistachio|date-paste-syrup)#commercial-form/.test(html);
   if (isQuoteFirst) {
@@ -357,8 +357,7 @@ for (const file of htmlFiles) {
   }
   if (hasProductSchema) {
     productSchemaPages++;
-    const schemaImage = html.match(/"@type":"Product"[\s\S]*?"image":"([^"]+)"/)?.[1];
-    if (!schemaImage || schemaImage.endsWith('/images/2.webp')) errors.push(`${label}: invalid Product schema image`);
+    errors.push(`${label}: sourcing pages must not claim Product rich results without verified offers or reviews`);
   }
   if (hasProductSourcingService) {
     const detailMedia = [...html.matchAll(/data-product-media="(?:primary|secondary)"[^>]*>[\s\S]*?<img[^>]+src="([^"]+)"/g)].map((match) => match[1]);
@@ -367,7 +366,10 @@ for (const file of htmlFiles) {
   }
   if (hasProductSourcingService) {
     productAssessmentServicePages++;
-    if (!html.includes('"@type":"Service"') || !html.includes('"serviceType":"Specification-led B2B sourcing assessment"')) errors.push(`${label}: product route must use sourcing Service schema`);
+    const assessment = parsedSchemas.find(schema => schema?.['@id']?.endsWith('#product-sourcing-service'));
+    if (assessment?.['@type'] !== 'Service' || assessment.serviceType !== 'Specification-led B2B sourcing assessment') errors.push(`${label}: product route must use sourcing Service schema`);
+    if (!assessment?.image || assessment.image.endsWith('/images/2.webp')) errors.push(`${label}: invalid sourcing Service schema image`);
+    if (assessment?.url !== canonical) errors.push(`${label}: sourcing Service URL must match the canonical`);
   }
   if (!isGlobalSourcing && /https:\/\/ctseg\.com\.tr\/(?:tr\/cozumler|en\/solutions|de\/loesungen|it\/soluzioni|ru\/resheniya|uk\/rishennia|fa\/solutions|zh\/solutions|vi\/solutions|ro\/solutii|bg\/resheniya|sr\/resenja|ar\/solutions)\//.test(canonical || '')) {
     searchLandingPages++;
@@ -422,7 +424,7 @@ for (const [sourceLabel, sourceRecord] of builtTradeRecords) {
     }
   }
 }
-if (productSchemaPages !== 192) errors.push(`expected 192 Product schemas with verifiable specification semantics, found ${productSchemaPages}`);
+if (productSchemaPages !== 0) errors.push(`expected no unsupported Product schemas, found ${productSchemaPages}`);
 if (quoteFirstServicePages !== 24) errors.push(`expected 24 quote-first routes for two products across twelve catalogue locales, found ${quoteFirstServicePages}`);
 if (productAssessmentServicePages !== 216) errors.push(`expected 216 specification-led product sourcing Service schemas across twelve full catalogue locales, found ${productAssessmentServicePages}`);
 if (searchLandingPages !== 48) errors.push(`expected 48 localized high-intent search landings, found ${searchLandingPages}`);
@@ -490,7 +492,7 @@ if (errors.length) {
   for (const error of [...new Set(errors)]) console.error(`- ${error}`);
   process.exit(1);
 }
-console.log(`Site check passed: ${htmlFiles.length} HTML pages, ${checkedLinks} internal links, 192 Product and 216 product-sourcing Service schemas, including 24 request-only routes, twelve textile route counterparts, UTF-8, metadata, image, locale navigation and reciprocal hreflang checks.`);
+console.log(`Site check passed: ${htmlFiles.length} HTML pages, ${checkedLinks} internal links, 216 product-sourcing Service schemas (no unsupported Product markup), including 24 request-only routes, twelve textile route counterparts, UTF-8, metadata, image, locale navigation and reciprocal hreflang checks.`);
 
 
 
