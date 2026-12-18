@@ -25,7 +25,9 @@ const [title, description, close, alt] = copy[lang] ?? copy.en;
       <h2 id="worldfood-title">{title}</h2>
       <p id="worldfood-description">{description}</p>
     </div>
-    <img data-src="/images/worldfood-istanbul-2026-visitor-badge.jpg" width="1080" height="1440" alt={alt} decoding="async" />
+    <template data-worldfood-photo>
+      <img data-src="/images/worldfood-istanbul-2026-visitor-badge.jpg" width="1080" height="1440" alt={alt} decoding="async" />
+    </template>
   </div>
 </dialog>
 
@@ -35,7 +37,7 @@ const [title, description, close, alt] = copy[lang] ?? copy.en;
   const key = 'ctseg-worldfood-2026-shown';
   if (dialog && typeof dialog.showModal === 'function' && Date.now() < expiry) {
     const consent = document.querySelector<HTMLElement>('[data-cookie-consent]');
-    const img = dialog.querySelector<HTMLImageElement>('img[data-src]');
+    const photo = dialog.querySelector<HTMLTemplateElement>('[data-worldfood-photo]');
     let shown = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let expiryTimer: ReturnType<typeof setTimeout> | undefined;
@@ -59,7 +61,12 @@ const [title, description, close, alt] = copy[lang] ?? copy.en;
       if (closeExpired() || shown || alreadyShown() || (consent && !consent.hidden) || document.hidden) return;
       if (document.querySelector('dialog[open]')) return;
       dialog.showModal();
-      if (img && img.dataset.src) img.src = img.dataset.src;
+      const img = photo?.content.querySelector<HTMLImageElement>('img[data-src]');
+      if (img && photo && img.dataset.src) {
+        const visiblePhoto = img.cloneNode(true) as HTMLImageElement;
+        visiblePhoto.src = img.dataset.src;
+        photo.replaceWith(visiblePhoto);
+      }
       shown = true;
       observer?.disconnect();
       try { sessionStorage.setItem(key, '1'); } catch { /* UI still works without storage */ }

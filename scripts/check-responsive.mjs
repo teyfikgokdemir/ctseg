@@ -4,8 +4,11 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 
 const executables = [
+  process.env.CHROME_BIN,
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
@@ -14,7 +17,7 @@ const executables = [
   '/usr/bin/chromium-browser',
   '/usr/bin/google-chrome'
 ];
-const executablePath = executables.find(existsSync);
+const executablePath = executables.filter(Boolean).find(existsSync);
 if (!executablePath) {
   console.error('Chrome or Edge executable was not found.');
   process.exit(1);
@@ -52,6 +55,12 @@ const server = createServer(async (request, response) => {
 await new Promise((resolvePromise) => server.listen(4321, '127.0.0.1', resolvePromise));
 let browser;
 try {
+  // Exercise the real popup flow first, including dismissal, expiry and navigation.
+  const popupCheck = await promisify(execFile)(process.execPath, [
+    fileURLToPath(new URL('./check-worldfood-popup.mjs', import.meta.url)),
+    'http://127.0.0.1:4321'
+  ], { env: { ...process.env, CHROME_PATH: executablePath } });
+  process.stdout.write(popupCheck.stdout);
   const output = resolve('.artifacts/visual');
   mkdirSync(output, { recursive:true });
   browser = await chromium.launch({ executablePath, headless:true });
@@ -206,6 +215,8 @@ try {
     console.log(`[check-responsive] Running ${testCase.name} (${testCase.path})...`);
     testCase.persian = false;
     const page = await browser.newPage({ viewport:{ width:testCase.width, height:testCase.height } });
+    // These underlying page-layout checks represent a visit after the popup was dismissed.
+    await page.addInitScript(() => sessionStorage.setItem('ctseg-worldfood-2026-shown', '1'));
     // Turnstile may keep network connections open; readiness is verified below via images and layout assertions.
     const navigationResponse = await page.goto(`http://127.0.0.1:4321${testCase.path}`, { waitUntil:'domcontentloaded' });
     if (!navigationResponse || navigationResponse.status() !== 200) {

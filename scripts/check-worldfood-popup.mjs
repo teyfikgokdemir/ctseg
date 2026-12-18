@@ -36,6 +36,9 @@ try {
     if (path === '/') await popup.locator('button').click();
     else await page.keyboard.press('Escape');
     await popup.waitFor({ state: 'hidden' });
+    const languageToggle = page.locator(path === '/' ? '[data-menu-toggle]' : '[data-language-toggle]');
+    await languageToggle.click();
+    assert.equal(await languageToggle.getAttribute('aria-expanded'), 'true', 'Underlying navigation works after dismissal');
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.clock.runFor(2200);
     assert.equal(await popup.isVisible(), false);
@@ -58,7 +61,7 @@ try {
     const { context, page, popup } = await pageAt('/', cutoff, { width: 390, height: 844 });
     await page.clock.runFor(2200);
     assert.equal(await popup.isVisible(), false, 'The popup must stay closed at expiry');
-    assert.equal(await popup.locator('img').getAttribute('src'), null, 'The photo must not be fetched after expiry');
+    assert.equal(await popup.locator('img').count(), 0, 'The photo must not be inserted or fetched after expiry');
     await context.close();
   }
 
