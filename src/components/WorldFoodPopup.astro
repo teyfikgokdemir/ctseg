@@ -1,0 +1,149 @@
+---
+const { lang } = Astro.props as { lang: string };
+const copy: Record<string, readonly [string, string, string, string]> = {
+  tr: ['CTSEG, WorldFood İstanbul’u Ziyaret Etti', 'CTSEG olarak 18 Aralık’ta WorldFood İstanbul’u ziyaret ettik. Kuru meyve ve kuruyemişte odağımız, üreticilerle doğrudan çalışmak ve ürün kalitesi, ambalaj ve düzenli tedarik kapasitesini birlikte değerlendirmek.', 'Kapat', 'CTSEG WorldFood İstanbul ziyaretçi kartı'],
+  en: ['CTSEG Visited WorldFood Istanbul', 'CTSEG visited WorldFood Istanbul on 18 December. In dried fruits and nuts, our focus is on working directly with producers and assessing product quality, packaging and reliable supply capacity together.', 'Close', 'CTSEG’s WorldFood Istanbul visitor badge'],
+  de: ['CTSEG besuchte die WorldFood Istanbul', 'CTSEG besuchte am 18. Dezember die WorldFood Istanbul. Bei Trockenfrüchten und Nüssen setzen wir auf die direkte Zusammenarbeit mit Herstellern und beurteilen gemeinsam Produktqualität, Verpackung und zuverlässige Lieferkapazitäten.', 'Schließen', 'Besucherausweis von CTSEG für die WorldFood Istanbul'],
+  it: ['CTSEG ha visitato WorldFood Istanbul', 'Il 18 dicembre CTSEG ha visitato WorldFood Istanbul. Per la frutta essiccata e la frutta a guscio puntiamo a lavorare direttamente con i produttori e a valutare insieme qualità dei prodotti, imballaggio e continuità delle forniture.', 'Chiudi', 'Badge visitatore CTSEG di WorldFood Istanbul'],
+  fa: ['بازدید CTSEG از نمایشگاه WorldFood Istanbul', 'در ۱۸ دسامبر، CTSEG از نمایشگاه WorldFood Istanbul بازدید کرد. در حوزه میوه‌های خشک و آجیل، تمرکز ما بر همکاری مستقیم با تولیدکنندگان و ارزیابی مشترک کیفیت محصول، بسته‌بندی و توان تأمین مستمر است.', 'بستن', 'کارت بازدید CTSEG از نمایشگاه WorldFood Istanbul'],
+  ru: ['CTSEG посетила выставку WorldFood Istanbul', '18 декабря CTSEG посетила выставку WorldFood Istanbul. В сегменте сухофруктов и орехов мы ориентируемся на прямую работу с производителями и совместную оценку качества продукции, упаковки и возможностей регулярных поставок.', 'Закрыть', 'Бейдж посетителя CTSEG на выставке WorldFood Istanbul'],
+  zh: ['CTSEG 参观伊斯坦布尔国际食品展', '12月18日，CTSEG 参观了 WorldFood Istanbul。在干果和坚果领域，我们专注于与生产商直接合作，共同评估产品质量、包装和稳定供货能力。', '关闭', 'CTSEG 伊斯坦布尔国际食品展访客证'],
+  vi: ['CTSEG tham quan WorldFood Istanbul', 'Ngày 18 tháng 12, CTSEG đã tham quan WorldFood Istanbul. Với trái cây sấy và các loại hạt, chúng tôi tập trung làm việc trực tiếp với nhà sản xuất và cùng đánh giá chất lượng sản phẩm, bao bì và khả năng cung ứng ổn định.', 'Đóng', 'Thẻ khách tham quan WorldFood Istanbul của CTSEG'],
+  uk: ['CTSEG відвідала виставку WorldFood Istanbul', '18 грудня CTSEG відвідала виставку WorldFood Istanbul. У сегменті сухофруктів і горіхів ми зосереджуємося на прямій роботі з виробниками та спільній оцінці якості продукції, пакування й можливостей регулярного постачання.', 'Закрити', 'Перепустка відвідувача CTSEG на WorldFood Istanbul'],
+  ro: ['CTSEG a vizitat WorldFood Istanbul', 'Pe 18 decembrie, CTSEG a vizitat WorldFood Istanbul. În domeniul fructelor uscate și al nucilor, ne concentrăm pe colaborarea directă cu producătorii și pe evaluarea comună a calității produselor, a ambalajelor și a capacității de aprovizionare constantă.', 'Închide', 'Ecusonul de vizitator CTSEG la WorldFood Istanbul'],
+  bg: ['CTSEG посети изложението WorldFood Istanbul', 'На 18 декември CTSEG посети изложението WorldFood Istanbul. При сушените плодове и ядките се фокусираме върху пряка работа с производителите и съвместна оценка на качеството на продуктите, опаковките и възможностите за редовни доставки.', 'Затвори', 'Бадж на CTSEG за посещение на WorldFood Istanbul'],
+  he: ['CTSEG ביקרה בתערוכת WorldFood Istanbul', 'ב־18 בדצמבר ביקרה CTSEG בתערוכת WorldFood Istanbul. בתחום הפירות היבשים והאגוזים אנחנו מתמקדים בעבודה ישירה עם יצרנים ובהערכה משותפת של איכות המוצרים, האריזה ויכולת האספקה הסדירה.', 'סגירה', 'תג המבקר של CTSEG בתערוכת WorldFood Istanbul'],
+  ar: ['زارت CTSEG معرض WorldFood Istanbul', 'في 18 ديسمبر، زارت CTSEG معرض WorldFood Istanbul. في قطاع الفواكه المجففة والمكسرات، نركز على العمل مباشرة مع المنتجين وتقييم جودة المنتجات والتعبئة والقدرة على التوريد المنتظم معًا.', 'إغلاق', 'بطاقة زائر CTSEG في معرض WorldFood Istanbul'],
+};
+const [title, description, close, alt] = copy[lang] ?? copy.en;
+---
+<dialog class="worldfood-dialog" data-worldfood-popup aria-labelledby="worldfood-title" aria-describedby="worldfood-description">
+  <button class="worldfood-close" type="button" aria-label={close} autofocus>×</button>
+  <div class="worldfood-grid">
+    <div class="worldfood-text">
+      <span class="worldfood-label">CTSEG · WORLDFOOD 2026</span>
+      <h2 id="worldfood-title">{title}</h2>
+      <p id="worldfood-description">{description}</p>
+    </div>
+    <template data-worldfood-photo>
+      <img data-src="/images/worldfood-istanbul-2026-visitor-badge.jpg" width="1080" height="1440" alt={alt} decoding="async" />
+    </template>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-worldfood-popup]');
+  const expiry = Date.parse('2027-01-01T00:00:00+03:00');
+  const key = 'ctseg-worldfood-2026-shown';
+  if (dialog && typeof dialog.showModal === 'function' && Date.now() < expiry) {
+    const consent = document.querySelector<HTMLElement>('[data-cookie-consent]');
+    const photo = dialog.querySelector<HTMLTemplateElement>('[data-worldfood-photo]');
+    let shown = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let expiryTimer: ReturnType<typeof setTimeout> | undefined;
+    let observer: MutationObserver | undefined;
+    const stop = () => {
+      observer?.disconnect();
+      clearTimeout(timer);
+      clearTimeout(expiryTimer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+    const closeExpired = () => {
+      if (Date.now() < expiry) return false;
+      if (dialog.open) dialog.close();
+      stop();
+      return true;
+    };
+    const alreadyShown = () => {
+      try { return sessionStorage.getItem(key) === '1'; } catch { return false; }
+    };
+    const show = () => {
+      if (closeExpired() || shown || alreadyShown() || (consent && !consent.hidden) || document.hidden) return;
+      if (document.querySelector('dialog[open]')) return;
+      dialog.showModal();
+      const img = photo?.content.querySelector<HTMLImageElement>('img[data-src]');
+      if (img && photo && img.dataset.src) {
+        const visiblePhoto = img.cloneNode(true) as HTMLImageElement;
+        visiblePhoto.src = img.dataset.src;
+        photo.replaceWith(visiblePhoto);
+      }
+      shown = true;
+      observer?.disconnect();
+      try { sessionStorage.setItem(key, '1'); } catch { /* UI still works without storage */ }
+    };
+    function refresh() {
+      if (closeExpired() || shown) return;
+      clearTimeout(timer);
+      if (!consent || consent.hidden) timer = setTimeout(show, 1100);
+    }
+    if (!alreadyShown()) {
+      dialog.querySelector('button')?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', stop, { once: true });
+      expiryTimer = setTimeout(closeExpired, expiry - Date.now());
+      if (consent) {
+        observer = new MutationObserver(refresh);
+        observer.observe(consent, { attributes: true, attributeFilter: ['hidden'] });
+      }
+      document.addEventListener('visibilitychange', refresh);
+      refresh();
+    }
+  }
+</script>
+
+<style>
+  .worldfood-dialog {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    margin: auto;
+    inline-size: min(46rem, calc(100% - 2rem));
+    max-inline-size: none;
+    max-block-size: calc(100% - 2rem);
+    max-block-size: calc(100dvh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0;
+    border: 1px solid #37518b;
+    border-radius: 1.25rem;
+    color: #f8faff;
+    background: #13244b;
+    box-shadow: 0 18px 100px #050b27a6;
+  }
+  .worldfood-dialog::backdrop { background: #040b2080; }
+  .worldfood-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+    align-items: center;
+    gap: 1.25rem;
+    padding: 3rem 1.5rem 1.5rem;
+  }
+  .worldfood-text { display: grid; gap: .8rem; }
+  .worldfood-label { color: #a9c8ff; font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
+  h2 { margin: 0; color: #fff; font-size: clamp(1.3rem, 4vw, 2rem); line-height: 1.14; }
+  p { margin: 0; color: #e1eafa; font-size: .98rem; line-height: 1.55; }
+  img { display: block; width: 100%; height: auto; max-height: 25rem; object-fit: contain; border-radius: .7rem; }
+  .worldfood-close {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset-block-start: .35rem;
+    inset-inline-end: .35rem;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #fff;
+    background: #263c6a;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .worldfood-close:hover { background: #38578c; }
+  .worldfood-close:focus-visible { outline: 2px solid #c4dbff; outline-offset: 2px; }
+  @media (max-width: 600px) {
+    .worldfood-grid { grid-template-columns: minmax(0, 1fr); padding: 3.2rem 1rem 1rem; gap: 1rem; }
+    img { max-height: 37vh; max-height: 37dvh; }
+  }
+</style>
