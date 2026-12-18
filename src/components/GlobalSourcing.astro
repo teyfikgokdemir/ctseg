@@ -1,5 +1,7 @@
 ---
 import {globalImageAlt} from '../data/global-image-alt';
+import type { ActiveLocale } from '../data/locales';
+import { commercialAnswerLeads } from '../data/global-sourcing-answer-leads';
 import { globalCopy } from '../data/global-sourcing-locales';
 import { industryIds,capabilityIds,globalPath,globalTitle,globalDescription,type GlobalMode } from '../data/global-sourcing';
 import { localizedPath,productIds,products } from '../data/site';
@@ -27,10 +29,13 @@ const introImageSrc=mode==='industries'?'/images/ctseg-global-trade-hero-new.web
 const introImageSrcset=isEditorialOverview?undefined:`/images/global-sourcing/${industryImage}-640.webp 640w, /images/global-sourcing/${industryImage}-1280.webp 1280w`;
 const introImageAlt=isEditorialOverview?'':globalImageAlt[lang][Math.max(0,heroImageAltIndex)];
 const heroVisual=['industries','solutions','solution','industry','markets','about','process'].includes(mode);
-const heroDescription=mode==='solutions'?c.lead:mode==='industries'?c.lead:description;
+const answerLeads = commercialAnswerLeads[lang as ActiveLocale];
+const heroDescription = mode === 'solution' && id === 'import-sourcing' ? answerLeads?.importSourcing ?? description
+  : mode === 'industry' && id === 'food' ? answerLeads?.food ?? description
+  : mode === 'solutions' || mode === 'industries' ? c.lead : description;
 const showIndustries=['home','industries'].includes(mode);
 const showSolutions=['home','solutions'].includes(mode);
-const relatedIndustries = id === 'oem-odm' ? ['textiles','beauty','industrial'] : id === 'private-label' ? ['beauty','textiles','packaging'] : id === 'industrial-procurement' ? ['industrial','construction','agriculture'] : id === 'distributor-discovery' ? ['beauty','textiles','food'] : ['industrial','textiles','packaging'];
+const relatedIndustries = id === 'import-sourcing' ? ['food','industrial','packaging'] : id === 'oem-odm' ? ['textiles','beauty','industrial'] : id === 'private-label' ? ['beauty','textiles','packaging'] : id === 'industrial-procurement' ? ['industrial','construction','agriculture'] : id === 'distributor-discovery' ? ['beauty','textiles','food'] : ['industrial','textiles','packaging'];
 const showMarkets=['home','markets'].includes(mode);
 const showProcess=['home','process','about','industry'].includes(mode);
 ---
