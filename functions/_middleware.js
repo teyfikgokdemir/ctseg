@@ -1,5 +1,7 @@
 import { gscLegacyRedirects } from '../src/data/gsc-legacy-redirects.mjs';
 
+import { hebrewHubSuspended, hebrewHubDestination, isHebrewPath } from '../src/data/hebrew-hub-status.mjs';
+
 // Exact approved overview decisions; check:migration verifies every entry against docs/migrations.
 const overviewTargets = new Map([
   ["/tr/hizmetler/", "/tr/solutions/"],
@@ -35,6 +37,13 @@ const overviewTargets = new Map([
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const pathname = url.pathname;
+  // Explicitly precede all permanent legacy/retired rules for the paused locale.
+  if (hebrewHubSuspended && isHebrewPath(pathname) && ['GET','HEAD'].includes(context.request.method)) {
+    return new Response(null, {
+      status: 302,
+      headers: { Location: hebrewHubDestination, 'Cache-Control': 'no-store' }
+    });
+  }
   if (/^\/(?:[a-z]{2}\/)?glass(?:\/|$)/i.test(pathname)) {
     return new Response(context.request.method === 'HEAD' ? null : '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Offering retired | CTSEG</title><main><h1>This offering has been retired</h1><p>CTSEG no longer offers commercial glass sourcing.</p><a href="/en/global-markets/">Explore current industries</a></main></html>', {
       status: 410,

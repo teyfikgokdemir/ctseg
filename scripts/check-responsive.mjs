@@ -1,3 +1,4 @@
+import { hebrewHubSuspended } from '../src/data/hebrew-hub-status.mjs';
 import { existsSync, mkdirSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -163,7 +164,7 @@ try {
   // 2026-10-22: cover all 13 active Natural Oils locales at mobile width,
   // including RTL (fa/he/ar), plus representative desktop and market home
   // contexts. These are real viewport checks, not relaxed assertions.
-  const oilLocales = ['tr','en','de','it','fa','ru','zh','vi','uk','ro','bg','he','ar'];
+  const oilLocales = ['tr','en','de','it','fa','ru','zh','vi','uk','ro','bg','he','ar'].filter(code => !hebrewHubSuspended || code !== 'he');
   for (const locale of oilLocales) {
     cases.push({
       name:`mobile390-${locale}-natural-oils`,
@@ -172,7 +173,7 @@ try {
       height:844
     });
   }
-  for (const locale of ['tr','en','de','fa','he','ar']) {
+  for (const locale of ['tr','en','de','fa','he','ar'].filter(code => !hebrewHubSuspended || code !== 'he')) {
     cases.push({
       name:`desktop1440-${locale}-natural-oils`,
       path:`/${locale}/natural-oils/`,
@@ -180,7 +181,7 @@ try {
       height:1000
     });
   }
-  for (const locale of ['uk','ro','bg','he','ar']) {
+  for (const locale of ['uk','ro','bg','he','ar'].filter(code => !hebrewHubSuspended || code !== 'he')) {
     cases.push({
       name:`mobile390-${locale}-home`,
       path:`/${locale}/`,
@@ -190,7 +191,7 @@ try {
   }
   const sourcingLocales = ['tr','en','de','it','fa','ru','zh','vi','uk','ro','bg','ar'];
   const productionLocaleCount = sourcingLocales.length;
-  const rootLocaleCount = productionLocaleCount + 1;
+  const rootLocaleCount = productionLocaleCount + (hebrewHubSuspended ? 0 : 1);
   const sourcingFamilies = {
     // retired: carpets (now 301 redirected in _redirects)
     // retired: silk-carpets (now 301 redirected in _redirects)
@@ -769,6 +770,7 @@ try {
     await page.close();
   }
   const rootTargets={tr:'/',en:'/en/',de:'/de/',it:'/it/',fa:'/fa/',ru:'/ru/',zh:'/zh/',vi:'/vi/',uk:'/uk/',ro:'/ro/',bg:'/bg/',he:'/he/',ar:'/ar/'};
+  if (hebrewHubSuspended) delete rootTargets.he;
   const globalLocaleEntries = [
     {lang:'tr',path:'/',targets:rootTargets,alternates:['tr','en','x-default']},
     {lang:'en',path:'/en/',targets:rootTargets,alternates:['tr','en','x-default']},
@@ -831,7 +833,7 @@ try {
     }
   }
 
-  for(const viewport of [{name:'desktop',width:1440,height:1000},{name:'mobile',width:390,height:844}]){
+  if (!hebrewHubSuspended) for(const viewport of [{name:'desktop',width:1440,height:1000},{name:'mobile',width:390,height:844}]){
     const page=await browser.newPage({viewport:{width:viewport.width,height:viewport.height}});
     const response=await page.goto('http://127.0.0.1:4321/he/',{waitUntil:'domcontentloaded'});
     if(response?.status()!==200)failures.push(`Hebrew hub/${viewport.name}: HTTP ${response?.status()??'none'}`);

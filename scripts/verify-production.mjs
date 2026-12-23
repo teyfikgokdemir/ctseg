@@ -1,4 +1,8 @@
+import { hebrewHubSuspended, isHebrewPath } from '../src/data/hebrew-hub-status.mjs';
 const redirectChecks = [
+  ...(hebrewHubSuspended ? ['/he', '/he/', '/he/industries/food/', '/he/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D/'].map(path => ({
+    url: 'https://ctseg.com.tr' + path, expected: 'https://ctseg.com.tr/en/', status:302, label:'Suspended Hebrew ' + path,
+  })) : []),
   {
     url: 'https://ctseg.com.tr/medical/reflex-disposable-gloves/',
     expected: 'https://ctseg.com.tr/tr/industries/',
@@ -25,7 +29,7 @@ const pageChecks = [
       body.includes('<html lang="tr"') &&
       body.includes('https://ctseg.com.tr/en/') &&
       body.includes('hreflang="fa"') &&
-      body.includes('hreflang="he"') &&
+      body.includes('hreflang="he"') === !hebrewHubSuspended &&
       !/reflex/i.test(body),
   },
   {
@@ -113,7 +117,7 @@ for (const check of redirectChecks) {
       const location = response.headers.get('location');
       last = `status=${response.status} location=${location}`;
       const absolute = location ? new URL(location, check.url).toString() : '';
-      if ([301, 302, 307, 308].includes(response.status) && absolute === check.expected) {
+      if ((check.status ? response.status === check.status : [301, 302, 307, 308].includes(response.status)) && absolute === check.expected) {
         console.log(`PASS: ${check.label} (attempt ${attempt})`);
         passed = true;
         break;
@@ -127,6 +131,7 @@ for (const check of redirectChecks) {
 }
 
 for (const check of pageChecks) {
+  if (hebrewHubSuspended && isHebrewPath(new URL(check.url).pathname)) continue;
   let passed = false;
   let last = '';
   for (let attempt = 1; attempt <= 20; attempt++) {

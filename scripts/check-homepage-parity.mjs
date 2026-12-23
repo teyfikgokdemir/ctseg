@@ -1,9 +1,10 @@
+import { hebrewHubSuspended } from '../src/data/hebrew-hub-status.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const ACTIVE_LOCALES = [
   'tr', 'en', 'de', 'it', 'fa', 'ru', 'zh', 'vi', 'uk', 'ro', 'bg', 'he', 'ar'
-];
+].filter(code => !hebrewHubSuspended || code !== 'he');
 
 const SECTOR_IDS = [
   'global-sourcing',
@@ -175,7 +176,7 @@ function getHomepagePath(locale) {
 
 let failures = [];
 
-console.log('Running CTSEG Enhanced DOM Parity Verification across all 13 locales...\n');
+console.log('Running CTSEG Enhanced DOM Parity Verification across active locales...\n');
 
 for (const locale of ACTIVE_LOCALES) {
   const filePath = getHomepagePath(locale);
@@ -347,5 +348,5 @@ if (failures.length > 0) {
   }
   process.exit(1);
 } else {
-  console.log('SUCCESS: All 13 locales maintain 100% verified DOM components, sequence, sector titles, regional content, and RFQ form parity!');
+  console.log('SUCCESS: All active locales maintain 100% verified DOM components, sequence, sector titles, regional content, and RFQ form parity!');
 }
