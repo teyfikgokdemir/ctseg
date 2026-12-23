@@ -1,3 +1,4 @@
+import { hebrewHubSuspended } from '../src/data/hebrew-hub-status.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, mkdirSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -24,7 +25,7 @@ try {
   const page=await browser.newPage();
   await page.route('**/*',route => new URL(route.request().url()).hostname==='127.0.0.1' ? route.continue() : route.abort());
   const cases = topics.map(topic=>({lang:'en',topic,width:390}));
-  for(const lang of ['tr','de','it','fa','ru','zh','vi','uk','ro','bg','he','ar']) {
+  for(const lang of ['tr','de','it','fa','ru','zh','vi','uk','ro','bg','he','ar'].filter(code => !hebrewHubSuspended || code !== 'he')) {
     for(const width of [320,1440]) cases.push({lang,topic:topics.find(t=>t.id==='korean-cosmetics'),width});
   }
   mkdirSync('.artifacts/specializations',{recursive:true});
@@ -54,7 +55,7 @@ try {
   if(heroHeading.overflow>1)failures.push({case:'long-translated-hero-heading',width:320,...heroHeading});
   count++;
   assert.equal(failures.length,0,JSON.stringify(failures,null,2));
-  console.log(`Specialization responsive passed: ${count} cases; all 24 topics, all 13 locales, 320/390/1440px, RTL, loaded images, semantic process, buyer paths and long translated CTAs. No external requests allowed.`);
+  console.log(`Specialization responsive passed: ${count} cases; all 24 topics, all active locales, 320/390/1440px, RTL, loaded images, semantic process, buyer paths and long translated CTAs. No external requests allowed.`);
 } finally {
   await browser?.close();
   await new Promise(resolve=>server.close(resolve));

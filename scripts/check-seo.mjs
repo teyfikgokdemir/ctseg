@@ -1,3 +1,4 @@
+import { hebrewHubSuspended } from '../src/data/hebrew-hub-status.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
@@ -138,11 +139,13 @@ const redirects = redirectsText.split(/\r?\n/)
     const [source,target,status] = line.split(/\s+/);
     return {source,target,status};
   });
+const pausedHebrewRedirects = new Set(['/he','/he/','/he/*']);
 const redirectsBySource = new Map(redirects.map((item) => [item.source,item]));
 const staticRedirectCount = redirects.filter(({source}) => !/[*:]/.test(source)).length;
 if (staticRedirectCount > 2000) errors.push(`Cloudflare Pages static redirect limit exceeded: ${staticRedirectCount}`);
 for (const redirect of redirects) {
-  if (redirect.status !== '301') errors.push(`${redirect.source}: redirect status must be 301`);
+  const expectedStatus = hebrewHubSuspended && pausedHebrewRedirects.has(redirect.source) ? '302' : '301';
+  if (redirect.status !== expectedStatus) errors.push(`${redirect.source}: redirect status must be ${expectedStatus}`);
   if (redirect.source === redirect.target) errors.push(`${redirect.source}: redirect loop`);
   if (redirectsBySource.has(redirect.target)) errors.push(`${redirect.source}: redirect chain through ${redirect.target}`);
   const targetPath = redirect.target.startsWith('http') ? new URL(redirect.target).pathname : redirect.target;

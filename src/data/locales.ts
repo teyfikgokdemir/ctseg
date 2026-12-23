@@ -1,3 +1,5 @@
+import { hebrewHubSuspended } from './hebrew-hub-status.mjs';
+
 export const localeRegistry = [
   { code:'tr', label:'Türkçe', locale:'tr-TR', direction:'ltr', prefix:'/', ogLocale:'tr_TR', active:true, order:1 },
   { code:'en', label:'English', locale:'en-GB', direction:'ltr', prefix:'/en/', ogLocale:'en_GB', active:true, order:2 },
@@ -10,7 +12,7 @@ export const localeRegistry = [
   { code:'uk', label:'Українська', locale:'uk-UA', direction:'ltr', prefix:'/uk/', ogLocale:'uk_UA', active:true, order:9 },
   { code:'ro', label:'Română', locale:'ro-RO', direction:'ltr', prefix:'/ro/', ogLocale:'ro_RO', active:true, order:10 },
   { code:'bg', label:'Български', locale:'bg-BG', direction:'ltr', prefix:'/bg/', ogLocale:'bg_BG', active:true, order:11 },
-  { code:'he', label:'עברית', locale:'he-IL', direction:'rtl', prefix:'/he/', ogLocale:'he_IL', active:true, order:12 },
+  { code:'he', label:'עברית', locale:'he-IL', direction:'rtl', prefix:'/he/', ogLocale:'he_IL', active:!hebrewHubSuspended, order:12 },
   { code:'ar', label:'العربية', locale:'ar-SA', direction:'rtl', prefix:'/ar/', ogLocale:'ar_SA', active:true, order:13 }
 ] as const;
 

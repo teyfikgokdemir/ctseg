@@ -1,6 +1,7 @@
+import { hebrewHubSuspended } from '../src/data/hebrew-hub-status.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
-const languages=['tr','en','de','it','fa','ru','zh','vi','uk','ro','bg','he','ar'];
+const languages=['tr','en','de','it','fa','ru','zh','vi','uk','ro','bg','he','ar'].filter(code => !hebrewHubSuspended || code !== 'he');
 const ids=['industrial','textiles','beauty','agriculture','construction','packaging','food'];
 // Visitor-facing sector pages must not display AI provenance banners.
 // Generation provenance remains documented in docs/global-sourcing-assets.json.
@@ -45,7 +46,7 @@ for(const lang of languages){
   }
   assert(existsSync(`dist/${lang}/global-markets/index.html`));
 }
-console.log('Global sourcing contract passed: 13 homes, 91 industry pages, 91 capability pages, 13 region directories.');
+console.log(`Global sourcing contract passed: ${languages.length} homes, ${languages.length*7} industry pages, ${languages.length*7} capability pages, ${languages.length} region directories.`);
 for(const [file,expected] of [
   ['dist/en/contact/index.html','/de/kontakt/'],
   ['dist/en/privacy-policy/index.html','/de/datenschutzerklaerung/']
@@ -65,7 +66,7 @@ const legacyServiceIndex = {
   uk:'posluhy',ro:'servicii',bg:'uslugi',ar:'services',he:'שירותים'
 };
 const redirects=readFileSync('public/_redirects','utf8');
-for(const [lang,slug] of Object.entries(legacyServiceIndex)){
+for(const [lang,slug] of Object.entries(legacyServiceIndex).filter(([lang]) => languages.includes(lang))){
   const legacy=`/${lang}/${slug}/`;
   const destination=`/${lang}/solutions/`;
   assert(redirects.split(/\r?\n/).some(line=>line.trim()===`${legacy} ${destination} 301`),

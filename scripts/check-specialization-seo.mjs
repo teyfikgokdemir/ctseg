@@ -1,9 +1,10 @@
+import { hebrewHubSuspended } from '../src/data/hebrew-hub-status.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
 const source = readFileSync('src/data/industry-specializations.ts', 'utf8');
 const topics = JSON.parse(source.slice(source.indexOf('= [') + 2, source.indexOf('\n];') + 2));
-const locales = ['tr','en','de','it','fa','ru','zh','vi','uk','ro','bg','he','ar'];
+const locales = ['tr','en','de','it','fa','ru','zh','vi','uk','ro','bg','he','ar'].filter(code => !hebrewHubSuspended || code !== 'he');
 const origin = 'https://ctseg.com.tr';
 const errors = [];
 const check = (condition, message) => { if (!condition) errors.push(message); };

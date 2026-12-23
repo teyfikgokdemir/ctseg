@@ -1,3 +1,4 @@
+import { hebrewHubSuspended } from '../src/data/hebrew-hub-status.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, relative, resolve } from 'node:path';
@@ -230,7 +231,7 @@ for (const file of htmlFiles) {
   if (!html.includes('/fonts/dm-sans-latin-ext-variable.woff2') || !html.includes('/fonts/source-serif-4-latin-ext-variable.woff2')) {
     errors.push(`${label}: local font preloads missing`);
   }
-  const homeHreflangs = ['tr','en','de','it','fa','ru','zh','vi','uk','ro','bg','he','ar','x-default'];
+  const homeHreflangs = ['tr','en','de','it','fa','ru','zh','vi','uk','ro','bg','he','ar','x-default'].filter(code => !hebrewHubSuspended || code !== 'he');
   const requiredHreflangs = isGlobalSourcing ? homeHreflangs : tradeRecord
     ? [...tradeLocaleCodes,'x-default']
     : isHomepage
@@ -293,7 +294,7 @@ for (const file of htmlFiles) {
     const mobileLocales = html.match(/class="[^"]*\bmobile-lang-grid\b[^"]*"[\s\S]*?<\/div>/)?.[0] ?? '';
     const desktopTrigger = html.match(/<button[^>]+data-language-toggle[\s\S]*?<\/button>/)?.[0] ?? '';
     if (isGlobalHeader && (!html.includes('<summary data-language-toggle>') || !html.includes('aria-controls="global-mobile-nav"') || !html.includes('aria-expanded="false"'))) errors.push(`${label}: accessible global language/mobile menu controls missing`);
-    const expectedLocaleCount = 13;
+    const expectedLocaleCount = hebrewHubSuspended ? 12 : 13;
     if ((desktopLocales.match(/data-locale-option/g) || []).length !== expectedLocaleCount) errors.push(`${label}: desktop locale panel must contain ${expectedLocaleCount} languages`);
     if ((mobileLocales.match(/data-locale-option/g) || []).length !== expectedLocaleCount) errors.push(`${label}: mobile locale panel must contain ${expectedLocaleCount} languages`);
     if (!isGlobalHeader && (!/class="locale-flag"[^>]+src="\/images\/flags\/(?:tr|gb|de|it|ir|ru|cn|vn|ro|bg|il|ua|sa)\.svg"/.test(desktopTrigger) || /locale-name/.test(desktopTrigger))) {

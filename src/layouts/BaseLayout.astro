@@ -1,4 +1,5 @@
 ---
+import { hebrewHubSuspended } from '../data/hebrew-hub-status.mjs';
 import { analyticsDisclosure } from "../lib/analytics-disclosure";
 import '../styles/site.css';
 import {globalCopy} from '../data/global-sourcing-locales';
@@ -100,6 +101,7 @@ if (pageKey === 'home') {
 if (String(lang) === 'he') alternates.he = canonicalUrl;
 else if (hebrewCounterpart) alternates.he = hebrewCounterpart;
 if(pageKey === 'home') alternates=globalAlternates('home');
+if (hebrewHubSuspended) delete alternates.he;
 const alternateCodes = pageKey.startsWith('global-') ? activeLocales : pageKey === 'glass-industry'
   ? activeLocales
   : pageKey === 'glass-product'
