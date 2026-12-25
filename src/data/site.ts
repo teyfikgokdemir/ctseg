@@ -36,7 +36,7 @@ export const company = {
   addressCountry: 'TR',
   email: 'info@ctseg.com.tr',
   phone: '+90 532 622 63 36',
-  whatsapp: '905326226336'
+  whatsapp: '908502410889'
 } as const;
 
 export const companyCopy: Record<Locale, {
