@@ -30,6 +30,29 @@
       ],
       "version": "2.0.0",
       "updatedAt": "2026-11-08T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:ctseg.com.tr:resource:llms-full",
+      "displayName": "CTSEG Expanded Multilingual Page Reference",
+      "type": "text/plain",
+      "url": "https://ctseg.com.tr/llms-full.txt",
+      "description": "Current canonical sitemap pages grouped by actual HTML language, with rendered page descriptions and short introductions. Refer to linked pages for complete context.",
+      "tags": [
+        "international-trade",
+        "strategic-sourcing",
+        "b2b",
+        "multilingual"
+      ],
+      "capabilities": [
+        "SiteDiscovery",
+        "CanonicalLinks"
+      ],
+      "representativeQueries": [
+        "Where can I find CTSEG sourcing guides by language?",
+        "Which canonical CTSEG resources describe commercial sourcing?"
+      ],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-27T01:21:43Z"
     }
   ]
 }

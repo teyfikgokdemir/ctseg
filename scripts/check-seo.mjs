@@ -1,6 +1,7 @@
 import { hebrewHubSuspended } from '../src/data/hebrew-hub-status.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
+import { verifyLlmsFull } from './generate-llms-full.mjs';
 
 const dist = resolve('dist');
 const errors = [];
@@ -226,6 +227,8 @@ if (/X-Robots-Tag\s*:\s*(?:noindex|none)/i.test(deploymentHeaders)) errors.push(
 const robotsTxt = readFileSync(join(dist,'robots.txt'),'utf8');
 if (/Disallow:\s*\/(?:\s|$)/i.test(robotsTxt)) errors.push('robots.txt blocks the site');
 if (!robotsTxt.includes('Sitemap: https://ctseg.com.tr/sitemap-index.xml')) errors.push('robots.txt has the wrong sitemap URL');
+
+try { verifyLlmsFull(dist); } catch (error) { errors.push(error.message); }
 
 if (errors.length) {
   console.error(`SEO check failed with ${new Set(errors).size} error(s):`);

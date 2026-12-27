@@ -23,6 +23,9 @@ CTSEG coordinates specification-led B2B supplier discovery, commercial compariso
 ## Scope and evidence
 Commercial glass sourcing is retired. Historical country and corridor information is contextual; it does not establish a current offer or priority market. Requirements, product origin, supplier evidence, compliance, samples, MOQ, lead time and logistics must be assessed for the specific enquiry. CTSEG is not a manufacturer, certification authority, customs adviser or guaranteed buyer.
 
+## Expanded reference
+- [Full multilingual canonical page reference](https://ctseg.com.tr/llms-full.txt) — generated from the current sitemap and rendered page content.
+
 ## Canonical entry points
 - [Global sourcing](https://ctseg.com.tr/en/)
 - [Global markets](https://ctseg.com.tr/en/global-markets/)
