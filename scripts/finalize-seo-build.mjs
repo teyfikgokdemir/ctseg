@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
+import { generateLlmsFull } from './generate-llms-full.mjs';
 
 import { gscLegacyRedirects } from '../src/data/gsc-legacy-redirects.mjs';
 
@@ -65,3 +66,6 @@ const slashRedirects = walk(dist)
 const output = `${original}\n\n# Slashless companions for explicit legacy routes\n${legacySlashlessRedirects.join('\n')}\n\n# Canonical trailing-slash redirects generated from public build routes\n${slashRedirects.join('\n')}\n`;
 writeFileSync(redirectsFile, output, 'utf8');
 console.log(`Added ${legacySlashlessRedirects.length} legacy slashless redirects and ${slashRedirects.length} deterministic canonical trailing-slash redirects to dist/_redirects.`);
+
+// Expanded AI discovery uses the same generated, indexable sitemap and rendered pages.
+generateLlmsFull(dist);
