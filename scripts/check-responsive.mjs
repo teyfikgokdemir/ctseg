@@ -356,6 +356,15 @@ try {
       overflow:document.documentElement.scrollWidth - window.innerWidth,
       headers:document.querySelectorAll('header').length,
       footers:document.querySelectorAll('footer').length,
+      footerLayout:(() => {
+        const footer=document.querySelector('[data-footer-design="trade-house"]');
+        const within=(el)=>{const box=el.getBoundingClientRect();return box.width>0&&box.height>0&&box.left>=-1&&box.right<=innerWidth+1};
+        const targets=footer?[...footer.querySelectorAll('a')]:[];
+        const mobile=innerWidth<=760;
+        return {present:!!footer, columns:footer?getComputedStyle(footer.querySelector('.footer-main')).gridTemplateColumns.split(' ').length:0,
+          linksWithin:targets.length>0&&targets.every(within), localeLinks:footer?.querySelectorAll('[data-footer-locale]').length||0,
+          mobileTargets:!mobile||targets.every(el=>el.getBoundingClientRect().height>=43), quote:!!footer?.querySelector('.footer-trade-action[href]')};
+      })(),
       logo:(() => {
         const renderedLogos = [...document.querySelectorAll('.brand img,.fa-brand img,.footer-mobile-masthead__logo img')]
           .filter((image) => {
@@ -763,7 +772,10 @@ try {
     const badTradeImages=result.tradeVisuals.some((visual)=>visual.naturalWidth<1||visual.naturalHeight<1||visual.width<=0||visual.height<=0||!visual.alt||!visual.srcset||!visual.sizes||!visual.dimensions||visual.objectFit!=='cover'||!visual.objectPosition)||
       new Set(result.tradeVisuals.map((visual)=>visual.src)).size!==result.tradeVisuals.length||
       (isGenericHomepage&&(result.tradeVisuals.length!==1||new Set(result.tradeVisuals.map((visual)=>visual.key)).size!==1||result.tradeVisuals.filter((visual)=>visual.fetchPriority==='high').length!==1));
-    if (result.overflow > 1 || result.headers !== 1 || result.footers !== 1 || !result.logo || !result.images || badTradeImages || !mobileMenu || !bodyScrollLocked || badLayout || badLocale || badContactEmail || badPersian || badPersianMobileMenu || badPersianNav || badUx || !persianNavWorks) {
+    const badFooter = result.lang!=='he' && (!result.footerLayout.present || !result.footerLayout.linksWithin ||
+      result.footerLayout.localeLinks!==rootLocaleCount || result.footerLayout.columns!==(testCase.width<=760?2:4) ||
+      !result.footerLayout.mobileTargets || !result.footerLayout.quote);
+    if (badFooter || result.overflow > 1 || result.headers !== 1 || result.footers !== 1 || !result.logo || !result.images || badTradeImages || !mobileMenu || !bodyScrollLocked || badLayout || badLocale || badContactEmail || badPersian || badPersianMobileMenu || badPersianNav || badUx || !persianNavWorks) {
       failures.push(`${testCase.name}: ${JSON.stringify({...result,dynamicUx,mobileMenu,bodyScrollLocked,persianMobileMenu,persianNavWorks})}`);
     }
     console.log(`${testCase.name}: ${testCase.width}x${testCase.height}, lang=${result.lang}, overflow=${result.overflow}px`);

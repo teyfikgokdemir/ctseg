@@ -194,6 +194,16 @@ for (const file of htmlFiles) {
   if (!/<meta name="description" content="[^"]+"/.test(html)) errors.push(`${label}: missing description`);
   if (canonicalCount !== 1) errors.push(`${label}: expected one canonical, found ${canonicalCount}`);
   if (headerCount !== 1 || footerCount !== 1) errors.push(`${label}: header/footer count ${headerCount}/${footerCount}`);
+  if (lang !== 'he') {
+  const tradeHouseFooter = html.match(/<footer\b[^>]*data-footer-design="trade-house"[^>]*>[\s\S]*?<\/footer>/)?.[0];
+  if (!tradeHouseFooter || !tradeHouseFooter.includes('class="footer-trade-action"') ||
+      !tradeHouseFooter.includes('class="footer-contact-email"') ||
+      (tradeHouseFooter.match(/data-footer-locale=/g) || []).length !== (hebrewHubSuspended ? 12 : 13) ||
+      (tradeHouseFooter.match(/class="footer-link-group"/g) || []).length !== 2 ||
+      (tradeHouseFooter.match(/class="footer-logo-lockup"|class="brand footer-logo-lockup"/g) || []).length !== 1) {
+    errors.push(`${label}: shared CTSEG footer, quote, two link groups, email, single brand and locale links contract failed`);
+  }
+  }
   if (/CTSEG Koz\u006Detik/i.test(html)) errors.push(`${label}: prohibited company wording remains`);
   if (/\u00C3[\u00BC\u00B6\u00A7\u009F\u0087\u0096\u009C\u00A4\u00A0]|\u00C2\u00A9|\u00E2[\u20AC\u201D\u2013\u2014\u2122\u0153]|\u00C4[\u0178\u00B1]|\u00C5[\u0178\u017E\u009F\u009E]|\uFFFD/.test(html)) {
     errors.push(`${label}: mojibake text remains`);
