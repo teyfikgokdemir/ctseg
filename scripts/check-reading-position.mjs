@@ -83,6 +83,14 @@ try {
  await page.locator('[data-trade-locale="tr"]').click();
  await settled(page);
  assert(Math.abs(await fraction(page,'.trade-assurance')-source)<.15,'specialized locale section');cases++;
+ // A long desktop language dropdown can scroll the source page before the link's
+ // click event. The reading position at menu open is the one to transfer.
+ await page.goto(base+'/en/');await settled(page);await jumpSection(page,'#sectors');
+ const beforeMenu=await fraction(page,'#sectors');
+ await page.locator('[data-language-toggle]').click();
+ await page.locator('#language-panel [data-locale="de"]').click();
+ await settled(page);
+ assert(Math.abs(await fraction(page,'#sectors')-beforeMenu)<.10,'desktop long dropdown retains reading location');cases++;
  // A direct fragment remains authoritative; a user-clicked normal link was already checked above.
  await page.goto(base+'/#sectors');await settled(page);
  assert((await position(page))>100,'explicit fragment still works');cases++;

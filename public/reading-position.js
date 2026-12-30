@@ -56,15 +56,30 @@
     timer = setTimeout(save, 160);
   };
   const localizedLink = 'a[data-locale-option],a[data-footer-locale],a[data-trade-locale],.he-lang a[hreflang]';
+  // A long language dropdown or a mobile menu may itself move the document
+  // as the browser scrolls the chosen option into view. Save the actual reading
+  // position when the menu is opened, not that incidental menu scroll.
+  let menuPosition = null;
+  const menuOpeners = '[data-language-toggle],[data-menu-toggle],[data-trade-menu-toggle]';
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    const link = event.target instanceof Element && event.target.closest(localizedLink);
+    const clicked = event.target instanceof Element ? event.target : null;
+    const opener = clicked?.closest(menuOpeners);
+    if (opener) {
+      menuPosition = opener.getAttribute('aria-expanded') === 'true' ? null : { opener, position:capture() };
+      return;
+    }
+    const link = clicked?.closest(localizedLink);
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
     const target = new URL(link.href, location.href);
     if (target.origin !== location.origin || target.hash || target.search) return;
+    const menuLink = link.matches('[data-locale-option],[data-trade-locale]') && !link.matches('[data-footer-locale]');
+    const position = menuLink && menuPosition?.opener.isConnected &&
+      menuPosition.opener.getAttribute('aria-expanded') === 'true' ? menuPosition.position : capture();
+    menuPosition = null;
     try {
       sessionStorage.setItem(transferKey, JSON.stringify({
-        target:normalizedPath(target.pathname), expires:Date.now() + 30000, position:capture()
+        target:normalizedPath(target.pathname), expires:Date.now() + 30000, position
       }));
     } catch {}
   }, true);
