@@ -24,7 +24,7 @@ const origin='http://127.0.0.1:'+server.address().port;
 const locales=['tr','en','de','it','fa','ru','zh','vi','uk','ro','bg','ar'];
 const expected=[];
 for(const lang of locales){
- expected.push({path:lang==='tr'?'/':'/'+lang+'/',families:'dark'});
+ expected.push({path:lang==='tr'?'/':'/'+lang+'/',families:'dark',home:true});
  expected.push({path:'/'+lang+'/industries/',families:'light'});
  expected.push({path:'/'+lang+'/natural-oils/',families:'dark'});
 }
@@ -44,12 +44,31 @@ const browser=await chromium.launch({headless:true,executablePath});
 let count=0, cards=0;
 try{
  mkdirSync('.artifacts/visual',{recursive:true});
- for(const view of expected)for(const width of [390,1440]){
-  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',isMobile:width===390,hasTouch:width===390,serviceWorkers:'block'});
+ for(const view of expected)for(const width of (view.home?[320,390,1440]:[390,1440])){
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',isMobile:width<720,hasTouch:width<720,serviceWorkers:'block'});
   await context.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
   try{
    const page=await context.newPage();
    const response=await page.goto(origin+view.path,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,view.path);
+   if(view.home){
+    const route=await page.locator('#markets').evaluate(e=>{
+      const head=e.querySelector('.section-head'),h=head.querySelector('h2').getBoundingClientRect(),p=head.querySelector('p').getBoundingClientRect();
+      const tiles=[...e.querySelectorAll('.market-line > div')].map(el=>{
+        const r=el.getBoundingClientRect(),label=el.querySelector('strong'),cs=getComputedStyle(label);
+        return {width:r.width,height:r.height,top:r.top,left:r.left,right:r.right,center:cs.textAlign==='center',overflow:label.scrollWidth>label.clientWidth+1,links:el.querySelectorAll('a,button').length};
+      });
+      return {tiles,gap:p.top-h.bottom};
+    });
+    assert.equal(route.tiles.length,3,view.path+' expected three markets');
+    assert(route.gap>=0&&route.gap<=28,view.path+' '+width+' compact heading gap '+route.gap);
+    assert(route.tiles.every(t=>t.center&&!t.overflow&&!t.links&&t.left>=-1&&t.right<=width+1&&t.height<=90),view.path+' '+width+' centered readable compact tiles');
+    assert(Math.max(...route.tiles.map(t=>t.width))-Math.min(...route.tiles.map(t=>t.width))<2,view.path+' '+width+' equal widths');
+    assert(Math.max(...route.tiles.map(t=>t.height))-Math.min(...route.tiles.map(t=>t.height))<2,view.path+' '+width+' equal heights');
+    const rows=new Set(route.tiles.map(t=>Math.round(t.top))).size;
+    assert.equal(rows,width<375?3:1,view.path+' '+width+' no orphaned market tile');
+    if(view.path==='/')await page.locator('#markets').screenshot({path:'.artifacts/visual/market-routes-'+width+'.png',animations:'disabled'});
+    if(width===320)continue;
+   }
    const result=await page.evaluate(({dark,light,photo})=>{
     const elements=(sel)=>[...document.querySelectorAll('main '+sel.split(',').join(',main '))].filter(e=>e.getBoundingClientRect().width>0);
     const info=(e,family)=>{
@@ -81,5 +100,6 @@ try{
    cards+=result.cards.length;count++;
   }finally{await context.close();}
  }
+ console.log('PASS: 36 market-route locale/viewport cases (320/390/1440), balanced tiles, heading gap and no fake links.');
  console.log('PASS: '+count+' cross-site card page/viewport cases, '+cards+' visual cards; dark/light themes, frame, responsive bounds and PWA intact');
 }finally{await browser.close();server.close();}
