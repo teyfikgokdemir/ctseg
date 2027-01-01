@@ -23,6 +23,17 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+server.address().port;
 const locales=['tr','en','de','it','fa','ru','zh','vi','uk','ro','bg','ar'];
 const expected=[];
+const aboutSlug={tr:'hakkimizda',en:'about',de:'ueber-uns',it:'chi-siamo',fa:'about',ru:'o-kompanii',zh:'about',vi:'about',uk:'pro-nas',ro:'despre-noi',bg:'za-nas',ar:'about'};
+for(const locale of locales){
+ const html=await readFile(resolve(dist,locale,aboutSlug[locale],'index.html'),'utf8');
+ const registry=html.match(/<dl\b[^>]*class="[^"]*\bcompany-meta-dl\b[^"]*"[^>]*>([\s\S]*?)<\/dl>/)?.[1]||'';
+ assert(registry.includes('Teyfik Gökdemir')&&registry.includes('2022')&&/(Tuzla|توزلا|Тузла|توزلا|图兹拉)/i.test(registry),locale+' existing corporate identity retained on About');
+}
+for(const entry of readdirSync(dist,{recursive:true,withFileTypes:true})){
+ if(!entry.isFile()||!entry.name.endsWith('.html'))continue;
+ const html=await readFile(resolve(entry.parentPath,entry.name),'utf8');
+ assert(!/\bhref=["'][^"']*#company["']/i.test(html),'No dangling #company link: '+entry.name);
+}
 for(const lang of locales){
  expected.push({path:lang==='tr'?'/':'/'+lang+'/',families:'dark',home:true});
  expected.push({path:'/'+lang+'/industries/',families:'light'});
@@ -51,6 +62,7 @@ try{
    const page=await context.newPage();
    const response=await page.goto(origin+view.path,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,view.path);
    if(view.home){
+    assert.equal(await page.locator('.company-trust-band,#company').count(),0,view.path+' redundant corporate identity section removed');
     const route=await page.locator('#markets').evaluate(e=>{
       const head=e.querySelector('.section-head'),h=head.querySelector('h2').getBoundingClientRect(),p=head.querySelector('p').getBoundingClientRect();
       const tiles=[...e.querySelectorAll('.market-line > div')].map(el=>{
@@ -80,7 +92,7 @@ try{
     };
     const isHome=!!document.querySelector('main[data-global-mode="home"]');
     const specialDark=isHome?elements('.process-section .process-rail > li,.trade-video-section .trade-video-stages > span,.markets-editorial .market-line > div,.trade-house-statement__index > .trade-house-statement__row'):[];
-    const specialLight=isHome?elements('.trade-corridors .corridor-list > div,.company-trust-band .trust-facts > li'):[];
+    const specialLight=isHome?elements('.trade-corridors .corridor-list > div'):[];
     const stages=isHome?elements('.trade-video-section .trade-video-stages > span'):[];
     const stageRows=Object.values(stages.reduce((rows,e)=>{const y=Math.round(e.getBoundingClientRect().top);rows[y]=(rows[y]||0)+1;return rows;},{}));
     const counts=isHome?[elements('.process-section .process-rail > li').length,elements('.trade-corridors .corridor-list > div').length,stages.length]:[];
@@ -100,6 +112,7 @@ try{
    cards+=result.cards.length;count++;
   }finally{await context.close();}
  }
+ console.log('PASS: corporate identity removed from 12 homepage locales; all 12 About registries retain facts and no dangling #company href in built HTML.');
  console.log('PASS: 36 market-route locale/viewport cases (320/390/1440), balanced tiles, heading gap and no fake links.');
  console.log('PASS: '+count+' cross-site card page/viewport cases, '+cards+' visual cards; dark/light themes, frame, responsive bounds and PWA intact');
 }finally{await browser.close();server.close();}
