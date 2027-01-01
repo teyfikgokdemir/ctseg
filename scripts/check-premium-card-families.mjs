@@ -59,7 +59,13 @@ try{
       const lightBg=color.length>=3&&Math.min(...color.slice(0,3))>220;
       return {family,cls:e.className,overflow:e.scrollWidth>e.clientWidth+3,within:box.left>=-1&&box.right<=innerWidth+1, radius:parseFloat(css.borderTopLeftRadius),surface:css.backgroundImage,theme:family==='dark'?darkBg:family==='light'?lightBg:true};
     };
-    return {cards:[...elements(dark).map(e=>info(e,'dark')),...elements(light).map(e=>info(e,'light')),...elements(photo).map(e=>info(e,'photo'))],viewport:document.documentElement.scrollWidth<=innerWidth+2};
+    const isHome=!!document.querySelector('main[data-global-mode="home"]');
+    const specialDark=isHome?elements('.process-section .process-rail > li,.trade-video-section .trade-video-stages > span,.markets-editorial .market-line > div,.trade-house-statement__index > .trade-house-statement__row'):[];
+    const specialLight=isHome?elements('.trade-corridors .corridor-list > div,.company-trust-band .trust-facts > li'):[];
+    const stages=isHome?elements('.trade-video-section .trade-video-stages > span'):[];
+    const stageRows=Object.values(stages.reduce((rows,e)=>{const y=Math.round(e.getBoundingClientRect().top);rows[y]=(rows[y]||0)+1;return rows;},{}));
+    const counts=isHome?[elements('.process-section .process-rail > li').length,elements('.trade-corridors .corridor-list > div').length,stages.length]:[];
+    return {counts,stageRows,cards:[...specialDark.map(e=>info(e,'dark')),...specialLight.map(e=>info(e,'light')),...elements(dark).map(e=>info(e,'dark')),...elements(light).map(e=>info(e,'light')),...elements(photo).map(e=>info(e,'photo'))],viewport:document.documentElement.scrollWidth<=innerWidth+2};
    },{dark,light,photo});
    assert(result.cards.length>0,view.path+' visible cards');
    if(view.families!=='any')assert(result.cards.some(c=>c.family===view.families),view.path+' expected '+view.families);
@@ -70,6 +76,7 @@ try{
     if(c.family!=='photo')assert(c.surface.includes('linear-gradient'),view.path+' '+width+' '+c.cls+' surface');
    }
    assert(result.viewport,view.path+' page overflow');
+   if(result.counts.length){assert.deepEqual(result.counts,[4,4,5],view.path+' homepage process/corridor/video tiles');assert(result.stageRows.every(n=>n>1),view.path+' no orphaned video stage');}
    const pwa=await page.locator('link[rel="manifest"]').count();assert.equal(pwa,1,view.path+' PWA unchanged');
    cards+=result.cards.length;count++;
   }finally{await context.close();}
