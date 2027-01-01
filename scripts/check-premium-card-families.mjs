@@ -55,13 +55,13 @@ try{
       const head=e.querySelector('.section-head'),h=head.querySelector('h2').getBoundingClientRect(),p=head.querySelector('p').getBoundingClientRect();
       const tiles=[...e.querySelectorAll('.market-line > div')].map(el=>{
         const r=el.getBoundingClientRect(),label=el.querySelector('strong'),cs=getComputedStyle(label);
-        return {width:r.width,height:r.height,top:r.top,left:r.left,right:r.right,center:cs.textAlign==='center',overflow:label.scrollWidth>label.clientWidth+1,links:el.querySelectorAll('a,button').length};
+        return {width:r.width,height:r.height,top:r.top,left:r.left,right:r.right,center:cs.textAlign==='center',overflow:label.scrollWidth>label.clientWidth+1||el.scrollWidth>el.clientWidth+3,geometry:[el.scrollWidth,el.clientWidth,label.scrollWidth,label.clientWidth,Math.round(label.getBoundingClientRect().left-r.left),Math.round(r.right-label.getBoundingClientRect().right),getComputedStyle(el,'::before').marginInlineStart],links:el.querySelectorAll('a,button').length};
       });
       return {tiles,gap:p.top-h.bottom};
     });
     assert.equal(route.tiles.length,3,view.path+' expected three markets');
     assert(route.gap>=0&&route.gap<=28,view.path+' '+width+' compact heading gap '+route.gap);
-    assert(route.tiles.every(t=>t.center&&!t.overflow&&!t.links&&t.left>=-1&&t.right<=width+1&&t.height<=90),view.path+' '+width+' centered readable compact tiles');
+    assert(route.tiles.every(t=>t.center&&!t.overflow&&!t.links&&t.left>=-1&&t.right<=width+1&&t.height<=90),view.path+' '+width+' centered readable compact tiles '+JSON.stringify(route.tiles));
     assert(Math.max(...route.tiles.map(t=>t.width))-Math.min(...route.tiles.map(t=>t.width))<2,view.path+' '+width+' equal widths');
     assert(Math.max(...route.tiles.map(t=>t.height))-Math.min(...route.tiles.map(t=>t.height))<2,view.path+' '+width+' equal heights');
     const rows=new Set(route.tiles.map(t=>Math.round(t.top))).size;
