@@ -5,10 +5,12 @@ import { commercialAnswerLeads } from '../data/global-sourcing-answer-leads';
 import { globalCopy } from '../data/global-sourcing-locales';
 import { industryIds,capabilityIds,globalPath,globalTitle,globalDescription,type GlobalMode } from '../data/global-sourcing';
 import { localizedPath,productIds,products } from '../data/site';
+import { homeEnhancement } from '../data/completion';
 import { productMap,israelProductIds } from '../data/hebrew';
 const {lang,mode='home',id} = Astro.props as {lang:string;mode?:GlobalMode;id?:string};
 const c=globalCopy[lang];
 const home=mode==='home';
+const corporateFacts=homeEnhancement[lang as ActiveLocale];
 const sectorIndex=industryIds.indexOf(id as any);
 const title=globalTitle(lang,mode,id);
 const description=globalDescription(lang,mode,id);
@@ -49,7 +51,7 @@ const showProcess=['home','process','about','industry'].includes(mode);
       </div>
     </div>
   </section>
-  {(home || mode==='about') && <section class="gs-statement"><div class="gs-wrap gs-split"><h2>{c.nav[1]}</h2><div><p class="gs-large">{c.intro}</p>{mode !== 'about' && <p>{c.about}</p>}</div></div></section>}
+  {(home || mode==='about') && <section class="gs-statement"><div class="gs-wrap gs-split"><h2>{c.nav[1]}</h2><div><p class="gs-large">{c.intro}</p>{mode !== 'about' && <p>{c.about}</p>}{mode==='about' && corporateFacts && <ul class="gs-company-facts" aria-label={corporateFacts.trustTitle}><li>{corporateFacts.established}</li><li>{corporateFacts.founder}</li><li>{corporateFacts.headquarters}</li></ul>}</div></div></section>}
   {showIndustries && <section class="gs-industries" id="sectors"><div class="gs-wrap"><div class="gs-section-heading"><h2>{c.industriesTitle}</h2><p>{c.lead}</p></div>
     <div class="gs-industry-editorial">{industryIds.filter(i=>i!=='food').map((industry,index)=><article class="gs-industry" data-industry={industry}>
       <a href={globalPath(lang,'industries',industry)} class="gs-industry-media"><img src={`/images/global-sourcing/${industry}-640.webp`} srcset={`/images/global-sourcing/${industry}-640.webp 640w, /images/global-sourcing/${industry}-1280.webp 1280w`} sizes="(max-width:760px) 92vw, 45vw" width="1280" height="800" alt={globalImageAlt[lang][index]} loading="lazy" decoding="async" /></a><div><h3><a href={globalPath(lang,'industries',industry)}>{c.industries[index]}<span aria-hidden="true">↗</span></a></h3><p>{c.sectors[index]}</p></div>
@@ -425,4 +427,13 @@ const showProcess=['home','process','about','industry'].includes(mode);
   .gs[data-global-mode="solution"] .gs-editorial-aside-copy h3{max-width:23ch}
   .gs[data-global-mode="industry"] .gs-editorial-links,
   .gs[data-global-mode="solution"] .gs-editorial-steps{margin-top:0}
+
+  .gs[data-global-mode="about"] .gs-company-facts {
+    list-style:none;display:grid;gap:7px;margin:22px 0 0;padding:16px 0 0;
+    border-top:1px solid rgba(93,103,84,.22);
+  }
+  .gs[data-global-mode="about"] .gs-company-facts li {
+    margin:0;padding:0;font-size:14px;line-height:1.55;font-weight:500;
+    color:inherit;overflow-wrap:anywhere;
+  }
 </style>

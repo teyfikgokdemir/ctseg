@@ -1343,14 +1343,6 @@ const verifiedLater = {
       <div class="section-head"><h2>{h.marketsTitle}</h2><p>{h.marketsLead}</p></div>
       <div class="market-line">{marketNames.map(market => <div><strong>{market}</strong></div>)}</div>
     </div></section>
-    <section class="section company-trust-band" id="company"><div class="container">
-      <div class="company-trust-heading"><h2>{completionHome.trustTitle}</h2><p>{company.name[lang] || company.name.en}</p></div>
-      <ul class="trust-facts" role="list">
-        <li><p>{completionHome.established}</p></li>
-        <li><p>{completionHome.founder}</p></li>
-        <li><p>{completionHome.headquarters}</p></li>
-      </ul>
-    </div></section>
     <section class="section commercial-form-section" id="contact"><div class="container"><CommercialRequestForm lang={lang}  /></div></section>
   </>
 )}

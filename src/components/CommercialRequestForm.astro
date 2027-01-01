@@ -201,7 +201,7 @@ const dynamicPlaceholders = {
         </span>
         <strong>Telegram</strong><small>@teyfikgokdemir</small>
       </a>
-      <button type="button" class="direct-contact-card" data-contact-wechat aria-haspopup="dialog">
+      <button type="button" class="direct-contact-card" id="wechat-contact" data-contact-wechat aria-haspopup="dialog">
         <span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9 3.5c-4.2 0-7.5 2.6-7.5 6 0 1.8.9 3.3 2.3 4.5l-.7 2.3 2.8-1.4c1 .4 2 .6 3.1.6h.4a6.8 6.8 0 0 1-.2-1.5c0-3.6 3.3-6.2 7.3-6.2C15.6 5.3 12.6 3.5 9 3.5ZM6.5 8.2a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm5 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8ZM16.8 9c-3.5 0-6.3 2.2-6.3 5.1s2.8 5.2 6.3 5.2c.9 0 1.8-.2 2.6-.5l2.4 1.2-.6-2c1.2-1 2-2.4 2-3.9 0-2.8-2.9-5.1-6.4-5.1Zm-2.1 4.4a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Zm4.2 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/></svg></span>
         <strong>{wc.name}</strong><small dir="ltr">{wechatContact.id}</small>
       </button>
@@ -369,7 +369,7 @@ const dynamicPlaceholders = {
   .direct-contact-card[data-contact-email]:hover>span, .direct-contact-card[data-contact-email]:focus-visible>span { border-color: #fff; background: rgba(255,255,255,.1); }
 
 
-  .direct-contact-card[data-contact-wechat]{font:inherit;cursor:pointer;text-align:start;width:100%}
+  .direct-contact-card[data-contact-wechat]{font:inherit;cursor:pointer;text-align:start;width:100%;scroll-margin-top:120px}
   .direct-contact-card[data-contact-wechat]>span{color:#07c160!important;border-color:rgba(7,193,96,.5)}
   .direct-contact-card[data-contact-wechat]:hover>span,.direct-contact-card[data-contact-wechat]:focus-visible>span{border-color:#07c160;background:rgba(7,193,96,.1)}
   .direct-contact-card[data-contact-wechat]:focus-visible{outline:2px solid #07c160;outline-offset:3px}
