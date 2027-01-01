@@ -3,10 +3,12 @@ import { localizedPath, productIds, products } from '../data/site';
 import { company } from '../data/site';
 import { contactCopy, emailHref, whatsappHref, type ContactLocale } from '../data/contact-experience';
 import { contactQualification } from '../data/contact-qualification';
+import { wechatContact, wechatCopy } from '../data/wechat-contact';
 
 const { lang, showDirectCards = true } = Astro.props as { lang:ContactLocale; showDirectCards?: boolean };
 const turnstileSitekey = '0x4AAAAAAFhkvxouanUPhB6V';
 const copy = contactCopy[lang];
+const wc = wechatCopy[lang] || wechatCopy.en;
 // Only public catalogue IDs accepted here; form text is never read from the URL.
 const catalogueProductNames = Object.fromEntries(productIds.flatMap((id) => {
   const name = products[id]?.names?.[lang];
@@ -199,7 +201,24 @@ const dynamicPlaceholders = {
         </span>
         <strong>Telegram</strong><small>@teyfikgokdemir</small>
       </a>
+      <button type="button" class="direct-contact-card" data-contact-wechat aria-haspopup="dialog">
+        <span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9 3.5c-4.2 0-7.5 2.6-7.5 6 0 1.8.9 3.3 2.3 4.5l-.7 2.3 2.8-1.4c1 .4 2 .6 3.1.6h.4a6.8 6.8 0 0 1-.2-1.5c0-3.6 3.3-6.2 7.3-6.2C15.6 5.3 12.6 3.5 9 3.5ZM6.5 8.2a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm5 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8ZM16.8 9c-3.5 0-6.3 2.2-6.3 5.1s2.8 5.2 6.3 5.2c.9 0 1.8-.2 2.6-.5l2.4 1.2-.6-2c1.2-1 2-2.4 2-3.9 0-2.8-2.9-5.1-6.4-5.1Zm-2.1 4.4a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Zm4.2 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/></svg></span>
+        <strong>{wc.name}</strong><small dir="ltr">{wechatContact.id}</small>
+      </button>
     </div>
+    )}
+    {showDirectCards && (
+      <dialog class="wechat-contact-dialog" data-wechat-dialog aria-labelledby="wechat-dialog-title" data-copied={wc.copied} data-manual={wc.manual}>
+        <div class="wechat-dialog-head">
+          <h3 id="wechat-dialog-title">{wc.name} · CTSEG</h3>
+          <button type="button" data-wechat-close aria-label={wc.close} autofocus>×</button>
+        </div>
+        <div class="wechat-instruction">{wc.instruction}</div>
+        <img src={wechatContact.qr} width="888" height="990" alt={`CTSEG ${wc.name} QR`} loading="lazy" decoding="async" />
+        <div class="wechat-id-row"><label><span>WeChat ID</span><input data-wechat-id value={wechatContact.id} readonly dir="ltr" /></label><button type="button" data-wechat-copy>{wc.copy}</button></div>
+        <div class="wechat-copy-status" role="status" aria-live="polite"></div>
+        <a class="wechat-open-link" href={wechatContact.href} data-wechat-open target="_blank" rel="noopener noreferrer">{wc.open} <span aria-hidden="true">↗</span></a>
+      </dialog>
     )}
   </div>
   <div class="commercial-form-disclosure commercial-form-disclosure--open">
@@ -349,6 +368,28 @@ const dynamicPlaceholders = {
   .direct-contact-card[data-contact-email]>span { color: #fff !important; border-color: rgba(255,255,255,.3); }
   .direct-contact-card[data-contact-email]:hover>span, .direct-contact-card[data-contact-email]:focus-visible>span { border-color: #fff; background: rgba(255,255,255,.1); }
 
+
+  .direct-contact-card[data-contact-wechat]{font:inherit;cursor:pointer;text-align:start;width:100%}
+  .direct-contact-card[data-contact-wechat]>span{color:#07c160!important;border-color:rgba(7,193,96,.5)}
+  .direct-contact-card[data-contact-wechat]:hover>span,.direct-contact-card[data-contact-wechat]:focus-visible>span{border-color:#07c160;background:rgba(7,193,96,.1)}
+  .direct-contact-card[data-contact-wechat]:focus-visible{outline:2px solid #07c160;outline-offset:3px}
+  .wechat-contact-dialog{position:fixed;inset:0;z-index:1000;width:min(430px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;margin:auto;box-sizing:border-box;padding:20px;border:1px solid rgba(255,255,255,.18);border-radius:18px;background:#101612;color:#f2f4f0;box-shadow:0 28px 80px rgba(0,0,0,.5);text-align:start}
+  .wechat-contact-dialog:not([open]){display:none}
+  .wechat-contact-dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
+  .wechat-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .wechat-dialog-head h3{font-size:1.15rem;letter-spacing:0;margin:0;color:#fff}
+  .wechat-dialog-head button{flex-shrink:0;width:40px;height:40px;border-radius:10px;border:1px solid #3e4b41;background:transparent;color:#f2f4f0;font:inherit;font-size:1.5rem;cursor:pointer}
+  .wechat-contact-dialog>.wechat-instruction{margin:10px 0 14px;color:#c4cdc5!important;font-size:.88rem;line-height:1.45}
+  .wechat-contact-dialog>img{display:block;width:min(260px,100%);height:auto;margin:0 auto;border-radius:12px;background:white}
+  .wechat-id-row{display:flex;align-items:end;gap:8px;margin-top:16px}
+  .wechat-id-row label{flex:1;min-width:0;display:grid;gap:3px;font-size:.72rem;color:#b4c1b7}
+  .wechat-id-row input{width:100%;min-width:0;padding:10px 8px;border:1px solid #3e4b41;border-radius:7px;background:#1b211d;color:white;min-height:42px;font:inherit;font-size:.95rem}
+  .wechat-id-row button{max-width:48%;min-height:42px;padding:9px 10px;border-radius:7px;border:1px solid #07c160;background:transparent;color:#e5f8eb;font:inherit;font-size:.84rem;cursor:pointer}
+  .wechat-copy-status{min-height:1.4em;margin-top:3px;color:#a9dda9;font-size:.76rem}
+  .wechat-open-link{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;border-radius:8px;background:#07c160;color:#07140c!important;text-decoration:none;font-size:.9rem;font-weight:800;padding:10px;text-align:center}
+  .wechat-contact-dialog :is(button,a,input):focus-visible{outline:2px solid #c4f000;outline-offset:2px}
+  @media(max-width:980px) and (min-width:721px){.direct-contact-cards:has([data-contact-wechat]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
   .commercial-form-disclosure{border-radius:0;box-shadow:none}
   .commercial-form-disclosure-title{border-bottom:1px solid #d4d4cc}
   .commercial-field input,.commercial-field select,.commercial-field textarea{border-radius:0}
@@ -416,6 +457,21 @@ const dynamicPlaceholders = {
 
 <script define:vars={{ copy, dynamicPlaceholders, catalogueProductNames }}>
   (() => {
+    document.querySelectorAll('[data-contact-wechat]').forEach((button) => {
+      if(button.dataset.enhanced)return;button.dataset.enhanced='true';
+      const dialog=button.closest('.commercial-form-intro')?.querySelector('[data-wechat-dialog]');
+      if(!(dialog instanceof HTMLDialogElement))return;
+      const input=dialog.querySelector('[data-wechat-id]');
+      const status=dialog.querySelector('[role="status"]');
+      button.addEventListener('click',()=>{if(status)status.textContent='';dialog.showModal()});
+      dialog.querySelector('[data-wechat-close]')?.addEventListener('click',()=>dialog.close());
+      dialog.addEventListener('close',()=>button.focus());
+      dialog.querySelector('[data-wechat-copy]')?.addEventListener('click',async()=>{
+        if(!(input instanceof HTMLInputElement)||!status)return;
+        try{await navigator.clipboard.writeText(input.value);status.textContent=dialog.dataset.copied||''}
+        catch{input.focus();input.select();status.textContent=dialog.dataset.manual||''}
+      });
+    });
     document.querySelectorAll('[data-commercial-form]').forEach((form) => {
       if(form.dataset.enhanced)return;form.dataset.enhanced='true';
       const started=form.querySelector('[data-started-at]');
