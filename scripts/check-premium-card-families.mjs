@@ -55,7 +55,7 @@ const browser=await chromium.launch({headless:true,executablePath});
 let count=0, cards=0;
 try{
  mkdirSync('.artifacts/visual',{recursive:true});
- for(const view of expected)for(const width of (view.home?[320,390,1440]:[390,1440])){
+ for(const view of expected)for(const width of (view.home?[320,360,390,430,1440]:[390,1440])){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',isMobile:width<720,hasTouch:width<720,serviceWorkers:'block'});
   await context.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
   try{
@@ -72,7 +72,17 @@ try{
     assert.equal(links.Facebook.url,'https://www.facebook.com/profile.php?id=61597499760390');
     for(const item of [links.Telegram,links.Instagram,links.Facebook])assert(item.target==='_blank'&&item.rel.includes('noopener')&&item.rel.includes('noreferrer'),'external icon safety');
     wechatURL=links.WeChat.url;assert(wechatURL.startsWith(origin+'/')&&wechatURL.endsWith('#wechat-contact'),view.path+' localized WeChat contact route');
-    if(view.path==='/'&&width!==320)await page.locator('footer .footer-contact').screenshot({path:'.artifacts/visual/footer-social-'+width+'.png',animations:'disabled'});
+        const contactLayout=await page.locator('footer .footer-contact').evaluate(e=>{const box=x=>{const r=x.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,width:r.width,height:r.height,scroll:x.scrollWidth,client:x.clientWidth};};const p=box(e),items=[...e.querySelectorAll(':scope > a:not(.footer-contact-email)')].map(a=>({...box(a),textAlign:getComputedStyle(a).textAlign,justify:getComputedStyle(a).justifyContent}));const icons=[...e.querySelectorAll('.footer-social-icons a')].map(box);const head=e.querySelector(':scope > strong'),email=e.querySelector('.footer-contact-email');return {p,items,icons,heading:getComputedStyle(head).textAlign,email:getComputedStyle(email).justifyContent,rows:new Set(items.map(a=>Math.round(a.top))).size};});
+    if(width<761){
+      const {p,items,icons,heading,email,rows}=contactLayout;
+      assert.equal(heading,'center',view.path+' centered footer contact heading');assert.equal(email,'center',view.path+' centered footer email');
+      assert(items.length===2||items.length===3,view.path+' existing contact link count');
+      assert.equal(rows,width<360?items.length:1,view.path+' '+width+' intentional balanced contact link rows');
+      assert(items.every(a=>a.height>=44&&a.scroll<=a.client+2&&a.textAlign==='center'&&a.justify==='center'),view.path+' '+width+' readable links '+JSON.stringify(items));
+      assert(Math.max(...items.map(a=>a.width))-Math.min(...items.map(a=>a.width))<2,view.path+' '+width+' equal widths');
+      const l=Math.min(...icons.map(a=>a.left)),r=Math.max(...icons.map(a=>a.right));assert(Math.abs((l+r)-(p.left+p.right))<=3,view.path+' '+width+' social row centered');
+    }
+    if(view.path==='/')await page.locator('footer .footer-contact').screenshot({path:'.artifacts/visual/footer-social-'+width+'.png',animations:'disabled'});
     assert.equal(await page.locator('.company-trust-band,#company').count(),0,view.path+' redundant corporate identity section removed');
     const route=await page.locator('#markets').evaluate(e=>{
       const head=e.querySelector('.section-head'),h=head.querySelector('h2').getBoundingClientRect(),p=head.querySelector('p').getBoundingClientRect();
@@ -90,7 +100,7 @@ try{
     const rows=new Set(route.tiles.map(t=>Math.round(t.top))).size;
     assert.equal(rows,width<375||(view.path==='/ro/'&&width<720)?3:1,view.path+' '+width+' no orphaned market tile');
     if(view.path==='/')await page.locator('#markets').screenshot({path:'.artifacts/visual/market-routes-'+width+'.png',animations:'disabled'});
-    if(width===320)continue;
+    if(width!==390&&width!==1440)continue;
    }
    const result=await page.evaluate(({dark,light,photo})=>{
     const elements=(sel)=>[...document.querySelectorAll('main '+sel.split(',').join(',main '))].filter(e=>e.getBoundingClientRect().width>0);
@@ -132,8 +142,8 @@ try{
    }
   }finally{await context.close();}
  }
- console.log('PASS: 36 icon-only footer viewport cases; 12 localized WeChat contact anchors open the existing verified QR dialog; no messaging or external navigation.');
+ console.log('PASS: 60 icon-only footer viewport cases including balanced mobile contact layout; 12 localized WeChat contact anchors open the existing verified QR dialog; no messaging or external navigation.');
  console.log('PASS: corporate identity removed from 12 homepage locales; all 12 About registries retain facts and no dangling #company href in built HTML.');
- console.log('PASS: 36 market-route locale/viewport cases (320/390/1440), balanced tiles, heading gap and no fake links.');
+ console.log('PASS: 60 market-route locale/viewport cases (320/360/390/430/1440), balanced tiles, heading gap and no fake links.');
  console.log('PASS: '+count+' cross-site card page/viewport cases, '+cards+' visual cards; dark/light themes, frame, responsive bounds and PWA intact');
 }finally{await browser.close();server.close();}
