@@ -49,6 +49,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Validate ultra trade path cards across 12 locales
+        run: node scripts/check-trade-path-cards.mjs
+      - name: Validate cross-site premium card families
+        run: node scripts/check-premium-card-families.mjs
       - name: Run responsive audit
         run: npm run check:responsive
       - name: Upload global sourcing layout screenshots
@@ -69,3 +73,5 @@ jobs:
             .artifacts/visual/mobile-tr-global-markets.png
             .artifacts/visual/desktop-tr-solutions.png
             .artifacts/visual/desktop-tr-industries.png
+            .artifacts/visual/trade-paths-390.png
+            .artifacts/visual/trade-paths-1440.png

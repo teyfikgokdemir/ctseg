@@ -994,3 +994,627 @@ html[data-locale="tr"] body main .homepage-trade-hero .hero-copy .ctseg-home-cla
     word-break: normal !important;
   }
 }
+
+/* Homepage only — three editorial trade paths. Restyle the existing
+   conversion links without changing their destinations or tracking intent. */
+html body main #trade-paths .trade-paths-grid {
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  align-items:stretch !important;
+  gap:clamp(12px,1.35vw,24px) !important;
+  width:100% !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  overflow:visible !important;
+}
+html body main #trade-paths .trade-paths-grid > article,
+html body main #trade-paths .trade-paths-grid > article:hover,
+html body main #trade-paths .trade-paths-grid > article:focus-within {
+  --trade-card-inset:clamp(16px,1.65vw,24px);
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:auto !important;
+  padding:0 0 var(--trade-card-inset) !important;
+  margin:0 !important;
+  position:relative !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+  border:1px solid rgba(212,224,204,.16) !important;
+  border-radius:18px !important;
+  color:#f5f7f0 !important;
+  background:linear-gradient(153deg,#30382d 0%,#242a22 45%,#1b201a 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.18) !important;
+  text-align:start !important;
+  transition:border-color 220ms ease,box-shadow 220ms ease !important;
+}
+html body main #trade-paths .trade-paths-grid > article:hover,
+html body main #trade-paths .trade-paths-grid > article:focus-within {
+  border-color:rgba(196,240,0,.4) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 34px rgba(0,0,0,.24) !important;
+}
+html body main #trade-paths .trade-paths-grid > article > .trade-path-card-media {
+  display:block !important;
+  position:relative !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:clamp(144px,12.5vw,196px) !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(212,224,204,.15) !important;
+  background:#252b24 !important;
+  flex:none !important;
+}
+html body main #trade-paths .trade-path-card-media::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:1px;
+  background:linear-gradient(90deg,rgba(196,240,0,.69),rgba(196,240,0,.06) 55%,transparent);
+  pointer-events:none;
+}
+html body main #trade-paths .trade-path-card-media > img {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  object-position:center 47% !important;
+  opacity:1 !important;
+  filter:none !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  transition:transform 360ms ease !important;
+}
+html body main #trade-paths #for-producers .trade-path-card-media > img {object-position:center 55% !important;}
+html body main #trade-paths #external-trade-desk .trade-path-card-media > img {object-position:center 47% !important;}
+@media (hover:hover) {
+  html body main #trade-paths .trade-paths-grid > article:hover .trade-path-card-media > img {transform:scale(1.025) !important;}
+}
+html body main #trade-paths .trade-paths-grid > article > h3,
+html body main #trade-paths .trade-paths-grid > article:hover > h3,
+html body main #trade-paths .trade-paths-grid > article:focus-within > h3 {
+  margin:19px var(--trade-card-inset) 10px !important;
+  padding:0 !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  width:auto !important;
+  color:#f5f7f0 !important;
+  -webkit-text-fill-color:#f5f7f0 !important;
+  font-size:clamp(22px,1.9vw,30px) !important;
+  line-height:1.2 !important;
+  font-weight:670 !important;
+  font-variation-settings:"wght" 670 !important;
+  letter-spacing:-.025em !important;
+  text-align:start !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+  text-shadow:none !important;
+}
+html body main #trade-paths .trade-paths-grid > article > p,
+html body main #trade-paths .trade-paths-grid > article:hover > p,
+html body main #trade-paths .trade-paths-grid > article:focus-within > p {
+  margin:0 var(--trade-card-inset) 18px !important;
+  padding:0 !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  width:auto !important;
+  color:#d5d9d1 !important;
+  -webkit-text-fill-color:#d5d9d1 !important;
+  opacity:1 !important;
+  font-size:14px !important;
+  font-weight:500 !important;
+  font-variation-settings:"wght" 500 !important;
+  line-height:1.58 !important;
+  text-align:start !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+}
+html body main #trade-paths .trade-paths-grid > article > .text-link,
+html body main #trade-paths .trade-paths-grid > article:hover > .text-link,
+html body main #trade-paths .trade-paths-grid > article:focus-within > .text-link {
+  position:static !important;
+  inset:auto !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  align-self:flex-start !important;
+  box-sizing:border-box !important;
+  width:auto !important;
+  min-width:44px !important;
+  min-height:44px !important;
+  max-width:calc(100% - var(--trade-card-inset) - var(--trade-card-inset)) !important;
+  margin:auto var(--trade-card-inset) 0 !important;
+  padding:10px 16px !important;
+  border:1px solid rgba(196,240,0,.42) !important;
+  border-radius:999px !important;
+  color:#e3f7a0 !important;
+  -webkit-text-fill-color:#e3f7a0 !important;
+  background:rgba(196,240,0,.065) !important;
+  font-weight:650 !important;
+  font-variation-settings:"wght" 650 !important;
+  font-size:12px !important;
+  line-height:1.3 !important;
+  letter-spacing:0 !important;
+  text-align:start !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+  transition:background 180ms ease,border-color 180ms ease !important;
+}
+html body main #trade-paths .trade-paths-grid > article > .text-link:hover,
+html body main #trade-paths .trade-paths-grid > article > .text-link:focus-visible {
+  color:#f0ffb4 !important;
+  -webkit-text-fill-color:#f0ffb4 !important;
+  border-color:#c4f000 !important;
+  background:rgba(196,240,0,.15) !important;
+}
+html body main #trade-paths .trade-paths-grid > article > .text-link:focus-visible {
+  outline:2px solid #c4f000 !important;
+  outline-offset:3px !important;
+}
+@media(max-width:980px) {
+  html body main #trade-paths .trade-paths-grid {grid-template-columns:minmax(0,1fr) !important;gap:14px !important;}
+  html body main #trade-paths .trade-paths-grid > article {--trade-card-inset:18px;border-radius:16px !important;}
+  html body main #trade-paths .trade-paths-grid > article > .trade-path-card-media {height:clamp(108px,32vw,132px) !important;}
+  html body main #trade-paths .trade-paths-grid > article > h3 {font-size:23px !important;margin-top:16px !important;}
+  html body main #trade-paths .trade-paths-grid > article > p {font-size:14px !important;margin-bottom:16px !important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html body main #trade-paths .trade-paths-grid > article,
+  html body main #trade-paths .trade-path-card-media > img,
+  html body main #trade-paths .trade-paths-grid > article > .text-link {transition:none !important;transform:none !important;}
+}
+
+/* Shared editorial finish for visible content-card families.
+   Keep the approved #trade-paths design above untouched. Dark regions
+   retain their dark palette; product and long-form editorial cards stay light.
+   No blanket .card/button/form rules, navigation, inputs or accordions. */
+html body main :is(.homepage-trade-hero .trade-gateway-banner > .trade-funnel-card,
+.b2b-sector-grid > .b2b-sector-card,
+.market-corridor-directory__grid > .market-corridor-teaser,
+.gs-solutions .gs-capability-list > article,
+.oils-product-grid > .oils-product-card,
+.oil-brief-grid > .oil-brief-card,
+.glass-hub .grid > .product-card,
+.section .brief-grid > article,
+.company-card) {
+  box-sizing:border-box !important;
+  min-width:0 !important;
+  border:1px solid rgba(212,224,204,.17) !important;
+  border-radius:18px !important;
+  background-color:#242a22 !important;
+  background-image:linear-gradient(151deg,#30382d 0%,#242b23 48%,#1c211b 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 28px rgba(0,0,0,.14) !important;
+  transition:border-color 180ms ease,box-shadow 180ms ease !important;
+}
+html body main :is(.homepage-trade-hero .trade-gateway-banner > .trade-funnel-card,
+.b2b-sector-grid > .b2b-sector-card,
+.market-corridor-directory__grid > .market-corridor-teaser,
+.gs-solutions .gs-capability-list > article,
+.oils-product-grid > .oils-product-card,
+.oil-brief-grid > .oil-brief-card,
+.glass-hub .grid > .product-card,
+.section .brief-grid > article):is(:hover,:focus-within,:focus-visible) {
+  border-color:rgba(196,240,0,.42) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 16px 34px rgba(0,0,0,.19) !important;
+  transform:none !important;
+}
+html body main :is(.b2b-sector-grid > .b2b-sector-card,
+.oils-product-grid > .oils-product-card,
+.glass-hub .grid > .product-card) {overflow:hidden !important;}
+html body main .b2b-sector-grid > .b2b-sector-card > .b2b-sector-card__body,
+html body main .oils-product-grid > .oils-product-card > .oils-product-card__body,
+html body main .glass-hub .product-card > .product-card__body {
+  background:transparent !important;
+  color:#f5f7f0 !important;
+  min-width:0 !important;
+}
+html body main :is(.b2b-sector-card__body h3,.b2b-sector-card__body h3 a,
+.oils-product-card__body h3,.glass-hub .product-card__body h3) {color:#f5f7f0 !important;}
+html body main :is(.b2b-sector-card__body p,.oils-product-card__body p,.glass-hub .product-card__body p) {
+  color:#d6dcd2 !important;
+  -webkit-text-fill-color:#d6dcd2 !important;
+  opacity:1 !important;
+}
+html body main :is(.b2b-sector-card__media,.oils-product-card__media,.glass-hub .product-card__media) {
+  border-bottom:1px solid rgba(212,224,204,.16) !important;
+}
+html body main :is(.b2b-sector-card__media img,.oils-product-card__media img,.glass-hub .product-card__media img,
+.gs-industry-media img,.ct-portfolio-item__image img) {filter:none !important;opacity:1 !important;}
+/* The gateway cards already follow a photo-led hero, so this pair remains
+   text-first; the main hero's primary action is deliberately untouched. */
+html body main .homepage-trade-hero .trade-gateway-banner > .trade-funnel-card {
+  min-height:0 !important;
+  padding:clamp(20px,2.4vw,34px) !important;
+  justify-content:space-between !important;
+}
+html body main .homepage-trade-hero .trade-gateway-banner > .trade-funnel-card :is(.button,.button.button-secondary),
+html body main .b2b-sector-grid > .b2b-sector-card .b2b-sector-card__rfq-link {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  align-self:flex-start !important;
+  width:auto !important;
+  max-width:100% !important;
+  min-height:44px !important;
+  padding:10px 16px !important;
+  border:1px solid rgba(196,240,0,.42) !important;
+  border-radius:999px !important;
+  background:rgba(196,240,0,.065) !important;
+  color:#e3f7a0 !important;
+  -webkit-text-fill-color:#e3f7a0 !important;
+  font-weight:650 !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+  text-align:center !important;
+}
+html body main .homepage-trade-hero .trade-gateway-banner > .trade-funnel-card :is(.button,.button.button-secondary):is(:hover,:focus-visible),
+html body main .b2b-sector-grid > .b2b-sector-card .b2b-sector-card__rfq-link:is(:hover,:focus-visible) {
+  border-color:#c4f000 !important;
+  background:rgba(196,240,0,.15) !important;
+  color:#f0ffb4 !important;
+  -webkit-text-fill-color:#f0ffb4 !important;
+}
+html body main .b2b-sector-card__actions {flex-wrap:wrap !important;gap:10px !important;}
+html body main .b2b-sector-grid > .b2b-sector-card .b2b-sector-card__explore {
+  min-height:44px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  color:#e3f7a0 !important;
+}
+html body main .gs-solutions .gs-capability-list > article {
+  padding:clamp(18px,2.1vw,28px) !important;
+}
+html body main .gs-solutions .gs-capability-list > article h3 {margin-top:0 !important;}
+/* Warm, high-contrast ivory family: do not darken catalogues or editorial
+   reading surfaces, and never replace an actual product photograph. */
+html body main :is(.insight-grid .insight-card,.insight-card,
+.guide-grid .guide-card,.related-insights-grid .related-insight-card,
+.article-service-card,.about-mandate-card,.about-pillar-card,.founder-panel-card,
+[data-product-card].product-card,
+.gs-industry-editorial > .gs-industry,.gs-focused-grid > .gs-focused-item,
+.ct-portfolio-items > .ct-portfolio-item,
+.oils-docs-grid > .oils-doc-card,.oil-specs-grid > .oil-spec-card,
+.buyer-rfq-grid > .buyer-rfq-card,.glass-hub .path-grid > a) {
+  box-sizing:border-box !important;
+  min-width:0 !important;
+  border:1px solid #d6d9cf !important;
+  border-radius:18px !important;
+  background-color:#fdfcf7 !important;
+  background-image:linear-gradient(155deg,#fffffc 0%,#f7f7ef 100%) !important;
+  box-shadow:inset 0 1px 0 #fff,0 10px 26px rgba(29,41,25,.065) !important;
+  transition:border-color 180ms ease,box-shadow 180ms ease !important;
+}
+html body main :is(.insight-card,.guide-card,.related-insight-card,[data-product-card].product-card,
+.gs-industry-editorial > .gs-industry,.gs-focused-grid > .gs-focused-item,
+.ct-portfolio-items > .ct-portfolio-item,.buyer-rfq-grid > .buyer-rfq-card,.glass-hub .path-grid > a):is(:hover,:focus-within,:focus-visible) {
+  border-color:#8ea54e !important;
+  box-shadow:inset 0 1px 0 #fff,0 14px 32px rgba(29,41,25,.11) !important;
+  transform:none !important;
+}
+html body main :is(.insight-card,.guide-card,.related-insight-card,.about-mandate-card,.about-pillar-card,.founder-panel-card) {
+  padding:clamp(18px,2vw,28px) !important;
+}
+html body main [data-product-card].product-card {overflow:hidden !important;}
+html body main [data-product-card].product-card .product-card-copy {background:transparent !important;}
+html body main [data-product-card].product-card .product-media {border-bottom:1px solid #d6d9cf !important;}
+html body main :is(.gs-industry-editorial > .gs-industry,.gs-focused-grid > .gs-focused-item) {
+  padding:0 0 clamp(17px,2vw,25px) !important;
+  overflow:hidden !important;
+}
+html body main .gs-industry-editorial > .gs-industry > div {
+  padding:0 clamp(17px,2vw,25px) !important;
+}
+html body main .gs-focused-grid > .gs-focused-item > :is(h3,p) {
+  margin-inline:clamp(17px,2vw,25px) !important;
+}
+html body main :is(.gs-industry-editorial > .gs-industry,.gs-focused-grid > .gs-focused-item) .gs-industry-media {
+  border-bottom:1px solid #d6d9cf !important;
+}
+html body main .ct-portfolio-items > .ct-portfolio-item {
+  padding:clamp(15px,2vw,24px) !important;
+  margin-block-end:14px !important;
+}
+html body main .ct-portfolio-item__image {border-radius:12px !important;overflow:hidden !important;}
+html body main .ct-portfolio-aside {border-radius:18px !important;overflow:hidden !important;border:1px solid rgba(212,224,204,.2) !important;}
+/* The existing photo-overlay galleries already use a protective caption
+   gradient. Keep imagery and overlay legibility, only refine their frame. */
+html body main :is(.oils-gallery-card,.oil-related-card,.application-grid > .application-card) {
+  border:1px solid rgba(212,224,204,.20) !important;
+  border-radius:18px !important;
+  box-shadow:0 10px 26px rgba(29,41,25,.12) !important;
+}
+html body main :is(.oil-related-card,.application-grid > .application-card):is(:hover,:focus-visible) {
+  border-color:rgba(196,240,0,.55) !important;
+}
+@media(max-width:780px) {
+  html body main :is(.homepage-trade-hero .trade-gateway-banner > .trade-funnel-card,.b2b-sector-grid > .b2b-sector-card,
+  .market-corridor-directory__grid > .market-corridor-teaser,.gs-solutions .gs-capability-list > article,
+  .oils-product-grid > .oils-product-card,.oil-brief-grid > .oil-brief-card,.glass-hub .grid > .product-card,
+  .insight-card,.guide-card,.related-insight-card,.gs-industry-editorial > .gs-industry,
+  .gs-focused-grid > .gs-focused-item,.ct-portfolio-items > .ct-portfolio-item,.buyer-rfq-grid > .buyer-rfq-card) {
+    border-radius:15px !important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html body main :is(.trade-gateway-banner > .trade-funnel-card,.b2b-sector-card,.market-corridor-teaser,
+  .gs-capability-list > article,.oils-product-card,.oil-brief-card,.insight-card,.guide-card,
+  .related-insight-card,[data-product-card],.gs-industry,.gs-focused-item,.ct-portfolio-item,.buyer-rfq-card,
+  .glass-hub .product-card,.application-card,.oil-related-card) {transition:none !important;transform:none !important;}
+}
+
+/* Homepage editorial sequence and market modules: separate premium tiles
+   rather than dividing lines or bright pills. Existing wording, links and
+   semantic list/label roles remain unchanged. */
+html body main[data-global-mode="home"] .process-section .process-rail {
+  gap:12px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+}
+html body main[data-global-mode="home"] .process-section .process-rail > li,
+html body main[data-global-mode="home"] .process-section .process-rail > li:hover {
+  box-sizing:border-box !important;
+  margin:0 !important;
+  min-width:0 !important;
+  min-height:108px !important;
+  padding:18px 18px 18px 34px !important;
+  padding-inline-start:34px !important;
+  padding-inline-end:18px !important;
+  border:1px solid rgba(212,224,204,.17) !important;
+  border-radius:16px !important;
+  background-color:#242a22 !important;
+  background-image:linear-gradient(152deg,#30382e,#222921 60%,#1c211b) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px rgba(0,0,0,.15) !important;
+  transition:none !important;
+}
+html body main[data-global-mode="home"] .process-section .process-rail > li::before {
+  position:absolute !important;
+  left:auto !important;
+  right:auto !important;
+  inset-inline-start:15px !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+  width:7px !important;
+  height:7px !important;
+  border-radius:50% !important;
+  background:#c4f000 !important;
+  box-shadow:0 0 0 4px rgba(196,240,0,.10) !important;
+}
+html body main[data-global-mode="home"] .process-section .process-rail strong {
+  margin:0 !important;
+  color:#f4f7ee !important;
+  -webkit-text-fill-color:#f4f7ee !important;
+  text-align:start !important;
+  text-wrap:pretty !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+  max-width:100% !important;
+  font-size:clamp(16px,1.25vw,19px) !important;
+  line-height:1.38 !important;
+}
+html body main[data-global-mode="home"] .trade-corridors .corridor-list {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:14px !important;
+  border:0 !important;
+}
+html body main[data-global-mode="home"] .trade-corridors .corridor-list > div,
+html body main[data-global-mode="home"] .trade-corridors .corridor-list > div:hover {
+  position:relative !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+  gap:10px !important;
+  min-width:0 !important;
+  min-height:108px !important;
+  padding:clamp(15px,1.8vw,25px) !important;
+  border:1px solid #cfd5c7 !important;
+  border-radius:17px !important;
+  background-color:#fcfbf5 !important;
+  background-image:linear-gradient(152deg,#fffefa,#f3f4e9) !important;
+  box-shadow:inset 0 1px 0 #fff,0 8px 24px rgba(31,42,26,.07) !important;
+  transform:none !important;
+  transition:none !important;
+}
+html body main[data-global-mode="home"] .trade-corridors .corridor-list > div::before {
+  content:"";
+  width:44px;
+  height:12px;
+  flex:none;
+  background:radial-gradient(circle at 5px 50%,#8a9c50 0 4px,transparent 4.5px),
+             radial-gradient(circle at 39px 50%,#8a9c50 0 4px,transparent 4.5px),
+             linear-gradient(#b6c197,#b6c197) center/34px 1px no-repeat;
+}
+html body main[data-global-mode="home"] .trade-corridors .corridor-list strong {
+  width:auto !important;
+  max-width:100% !important;
+  margin:0 !important;
+  color:#20291d !important;
+  -webkit-text-fill-color:#20291d !important;
+  text-align:start !important;
+  font-size:clamp(17px,1.65vw,24px) !important;
+  font-weight:650 !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  line-height:1.3 !important;
+}
+@media(min-width:1180px) {
+  html body main[data-global-mode="home"] .trade-corridors .corridor-list {grid-template-columns:repeat(4,minmax(0,1fr)) !important;}
+}
+@media(max-width:359px) {
+  html body main[data-global-mode="home"] .trade-corridors .corridor-list {grid-template-columns:minmax(0,1fr) !important;}
+}
+/* The operations video's actual playback and approved poster are untouched;
+   stages use compact, noninteractive architectural tiles, not neon badges. */
+html body main[data-global-mode="home"] .trade-video-section .trade-video-stages {
+  display:grid !important;
+  grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+  gap:8px !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin-top:22px !important;
+}
+html body main[data-global-mode="home"] .trade-video-section .trade-video-stages > span {
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  align-items:flex-start !important;
+  gap:7px !important;
+  grid-column:span 2 !important;
+  min-width:0 !important;
+  width:100% !important;
+  min-height:56px !important;
+  padding:10px !important;
+  color:#f0f4e8 !important;
+  -webkit-text-fill-color:#f0f4e8 !important;
+  border:1px solid rgba(212,224,204,.17) !important;
+  border-radius:14px !important;
+  background-color:#242a22 !important;
+  background-image:linear-gradient(155deg,#30382d,#242b23 55%,#1c211b) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 5px 13px rgba(0,0,0,.09) !important;
+  text-transform:none !important;
+  text-align:start !important;
+  letter-spacing:0 !important;
+  font-size:12px !important;
+  font-weight:600 !important;
+  line-height:1.22 !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+}
+html body main[data-global-mode="home"] .trade-video-section .trade-video-stages > span:nth-last-child(-n+2) {grid-column:span 3 !important;}
+html body main[data-global-mode="home"] .trade-video-section .trade-video-stages > span::before {
+  width:7px !important;height:7px !important;flex:none !important;
+  background:#c4f000 !important;box-shadow:0 0 0 3px rgba(196,240,0,.10) !important;
+  margin:0 !important;margin-inline-end:0 !important;
+}
+html body main[data-global-mode="home"] .trade-video-section .trade-video-frame {
+  border:1px solid rgba(212,224,204,.2) !important;
+  border-radius:18px !important;
+  margin-inline:0 !important;
+  overflow:hidden !important;
+  box-shadow:0 18px 38px rgba(0,0,0,.25) !important;
+}
+html body main[data-global-mode="home"] .trade-video-section .trade-video-frame-line {height:2px !important;width:40px !important;}
+html body main[data-global-mode="home"] .trade-video-section .trade-video-frame figcaption span {
+  background:rgba(18,24,16,.92) !important;
+  color:#e3f7a0 !important;
+  border:1px solid rgba(196,240,0,.48) !important;
+  border-radius:8px !important;
+}
+@media(min-width:1440px){
+  html body main[data-global-mode="home"] .trade-video-section .trade-video-stages {grid-template-columns:repeat(5,minmax(0,1fr)) !important;}
+  html body main[data-global-mode="home"] .trade-video-section .trade-video-stages > span,
+  html body main[data-global-mode="home"] .trade-video-section .trade-video-stages > span:nth-last-child(-n+2) {grid-column:span 1 !important;}
+}
+/* Commercial market labels, company facts and four linked coordination
+   pillars are now distinct content cards, not clickable-looking fake rows. */
+html body main[data-global-mode="home"] .markets-editorial .market-line {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:10px !important;
+  border:0 !important;
+}
+html body main[data-global-mode="home"] .markets-editorial .market-line > div,
+html body main[data-global-mode="home"] .markets-editorial .market-line > div:hover {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  padding:16px !important;
+  min-width:0 !important;
+  min-height:78px !important;
+  border:1px solid rgba(212,224,204,.17) !important;
+  border-radius:16px !important;
+  background-color:#242a22 !important;
+  background-image:linear-gradient(152deg,#30382e,#242b23 55%,#1c211b) !important;
+  gap:8px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px rgba(0,0,0,.13) !important;
+  transition:none !important;
+}
+html body main[data-global-mode="home"] .markets-editorial .market-line > div:last-child:nth-child(odd) {grid-column:1 / -1 !important;}
+html body main[data-global-mode="home"] .markets-editorial .market-line > div::before {
+  content:"" !important;position:static !important;flex:none !important;
+  width:7px !important;height:7px !important;border-radius:50% !important;
+  background:#c4f000 !important;
+  box-shadow:0 0 0 4px rgba(196,240,0,.10) !important;
+  transform:none !important;
+}
+html body main[data-global-mode="home"] .markets-editorial .market-line > div::after {content:none !important;display:none !important;}
+html body main[data-global-mode="home"] .markets-editorial .market-line strong {
+  color:#f4f7ee !important;-webkit-text-fill-color:#f4f7ee !important;
+  text-align:start !important;font-size:clamp(16px,1.55vw,23px) !important;line-height:1.25 !important;
+  width:auto !important;max-width:100% !important;white-space:normal !important;overflow-wrap:anywhere !important;
+}
+html body main[data-global-mode="home"] .company-trust-band .trust-facts > li {
+  display:flex !important;align-items:center !important;gap:12px !important;
+  min-width:0 !important;min-height:106px !important;
+  padding:18px !important;
+  border:1px solid #cfd5c7 !important;border-radius:17px !important;
+  background-color:#fcfbf5 !important;background-image:linear-gradient(152deg,#fffefa,#f3f4e9) !important;
+  box-shadow:inset 0 1px 0 #fff,0 8px 24px rgba(31,42,26,.07) !important;
+}
+html body main[data-global-mode="home"] .company-trust-band .trust-facts > li::before {content:none !important;}
+html body main[data-global-mode="home"] .company-trust-band .trust-facts > li::after {
+  display:grid !important;position:static !important;flex:0 0 32px !important;order:-1 !important;
+  width:32px !important;height:32px !important;border:1px solid #afbd8c !important;border-radius:9px !important;
+  background:#e5ebd6 !important;color:#354c20 !important;
+}
+html body main[data-global-mode="home"] .company-trust-band .trust-facts p {
+  margin:0 !important;color:#20291d !important;-webkit-text-fill-color:#20291d !important;
+  font-size:clamp(16px,1.3vw,20px) !important;line-height:1.4 !important;overflow-wrap:anywhere !important;
+}
+html body main[data-global-mode="home"] .trade-house-statement__index {
+  display:grid !important;gap:12px !important;border:0 !important;
+}
+html body main[data-global-mode="home"] .trade-house-statement__index > .trade-house-statement__row,
+html body main[data-global-mode="home"] .trade-house-statement__index > .trade-house-statement__row:is(:hover,:focus-visible) {
+  position:relative !important;
+  padding:clamp(15px,1.5vw,22px) !important;
+  gap:12px !important;
+  min-width:0 !important;min-height:0 !important;
+  grid-template-columns:10px minmax(0,1fr) 22px !important;
+  border:1px solid rgba(212,224,204,.17) !important;
+  border-radius:16px !important;
+  background-color:#242a22 !important;background-image:linear-gradient(152deg,#30382e,#242b23 55%,#1c211b) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px rgba(0,0,0,.12) !important;
+  transition:border-color 180ms ease !important;
+}
+html body main[data-global-mode="home"] .trade-house-statement__index > .trade-house-statement__row:is(:hover,:focus-visible) {border-color:rgba(196,240,0,.5) !important;}
+html body main[data-global-mode="home"] .trade-house-statement__row::before {content:none !important;display:none !important;}
+html body main[data-global-mode="home"] .trade-house-statement__row-copy {
+  grid-template-columns:minmax(0,1fr) !important;gap:7px !important;
+  min-width:0 !important;
+}
+html body main[data-global-mode="home"] .trade-house-statement__row h3 {
+  margin:0 !important;max-width:100% !important;font-size:clamp(18px,1.45vw,23px) !important;
+  line-height:1.25 !important;white-space:normal !important;overflow-wrap:anywhere !important;
+}
+html body main[data-global-mode="home"] .trade-house-statement__row p {
+  margin:0 !important;max-width:100% !important;font-size:14px !important;line-height:1.52 !important;
+}
+html body main[data-global-mode="home"] .trade-house-statement__row .trade-house-statement__arrow {
+  color:#e3f7a0 !important;transform:none !important;
+}
+@media(max-width:719px) {
+  html body main[data-global-mode="home"] .process-section .process-rail > li,
+  html body main[data-global-mode="home"] .process-section .process-rail > li:hover {min-height:68px !important;padding-block:14px !important;}
+}
+@media(max-width:359px){
+  html body main[data-global-mode="home"] .markets-editorial .market-line {grid-template-columns:minmax(0,1fr) !important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html body main[data-global-mode="home"] .trade-house-statement__row,
+  html body main[data-global-mode="home"] .trade-house-statement__arrow,
+  html body main[data-global-mode="home"] .trade-video-frame video{transition:none !important;}
+}

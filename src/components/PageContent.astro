@@ -1136,9 +1136,9 @@ const verifiedLater = {
     <section class="section trade-paths-section" id="trade-paths"><div class="container">
       <div class="section-head"><h2>{platform.pathsTitle}</h2><p>{platform.pathsLead}</p></div>
       <div class="trade-paths-grid">
-        <article id="for-buyers"><h3>{platform.buyerTitle}</h3><p>{platform.buyerText}</p><a class="text-link" href={contactWithIntent('buyer_request')}>{platform.buyerCta} ↗</a></article>
-        <article id="for-producers"><h3>{platform.producerTitle}</h3><p>{platform.producerText}</p><a class="text-link" href={contactWithIntent('supplier_market_entry')}>{platform.producerCta} ↗</a></article>
-        {tradeDesk && <article id="external-trade-desk"><h3>{tradeDesk.cardTitle}</h3><p>{tradeDesk.cardText}</p><a class="text-link" href={contactWithIntent('external_trade_desk')} data-trade-intent="external_trade_desk">{tradeDesk.cta} ↗</a></article>}
+        <article id="for-buyers"><figure class="trade-path-card-media"><img src="/images/generated/manufacturer-buyer-meeting-640.webp" width="640" height="357" alt="" loading="lazy" decoding="async" /></figure><h3>{platform.buyerTitle}</h3><p>{platform.buyerText}</p><a class="text-link" href={contactWithIntent('buyer_request')}>{platform.buyerCta} ↗</a></article>
+        <article id="for-producers"><figure class="trade-path-card-media"><img src="/images/ctseg-2026/container-shipment-coordination.webp" width="1376" height="768" alt="" loading="lazy" decoding="async" /></figure><h3>{platform.producerTitle}</h3><p>{platform.producerText}</p><a class="text-link" href={contactWithIntent('supplier_market_entry')}>{platform.producerCta} ↗</a></article>
+        {tradeDesk && <article id="external-trade-desk"><figure class="trade-path-card-media"><img src="/images/generated/external-trade-desk-640.webp" width="640" height="357" alt="" loading="lazy" decoding="async" /></figure><h3>{tradeDesk.cardTitle}</h3><p>{tradeDesk.cardText}</p><a class="text-link" href={contactWithIntent('external_trade_desk')} data-trade-intent="external_trade_desk">{tradeDesk.cta} ↗</a></article>}
       </div>
     </div></section>
     <section class="section trending-sectors b2b-home-sectors" id="sectors"><div class="container">
