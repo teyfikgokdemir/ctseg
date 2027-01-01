@@ -65,7 +65,7 @@ try{
     assert(Math.max(...route.tiles.map(t=>t.width))-Math.min(...route.tiles.map(t=>t.width))<2,view.path+' '+width+' equal widths');
     assert(Math.max(...route.tiles.map(t=>t.height))-Math.min(...route.tiles.map(t=>t.height))<2,view.path+' '+width+' equal heights');
     const rows=new Set(route.tiles.map(t=>Math.round(t.top))).size;
-    assert.equal(rows,width<375?3:1,view.path+' '+width+' no orphaned market tile');
+    assert.equal(rows,width<375||(view.path==='/ro/'&&width<720)?3:1,view.path+' '+width+' no orphaned market tile');
     if(view.path==='/')await page.locator('#markets').screenshot({path:'.artifacts/visual/market-routes-'+width+'.png',animations:'disabled'});
     if(width===320)continue;
    }
