@@ -33,6 +33,10 @@ jobs:
       - run: npm run check:locales
       - run: npm run check:parity
       - run: npm run check:performance
+      - name: Install isolated PWA test browsers
+        run: npx playwright-core install --with-deps chromium webkit
+      - name: Audit PWA installability, safety and network recovery
+        run: node scripts/check-pwa.mjs
 
   visual-qa:
     name: Responsive visual QA
