@@ -61,7 +61,18 @@ try{
   try{
    const page=await context.newPage();
    const response=await page.goto(origin+view.path,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,view.path);
+   let wechatURL='';
    if(view.home){
+    const social=await page.locator('footer .footer-social-icons').evaluate(e=>({overflow:e.scrollWidth>e.clientWidth+1,items:[...e.querySelectorAll('a')].map(a=>{const b=a.getBoundingClientRect(),s=a.querySelector('svg').getBoundingClientRect();return {name:a.getAttribute('aria-label'),url:a.href,text:a.textContent.trim(),w:b.width,h:b.height,left:b.left,right:b.right,icon:s.width,target:a.target,rel:a.rel};})}));
+    assert(!social.overflow&&social.items.length===4,view.path+' '+width+' four social icons');
+    for(const item of social.items)assert(item.name&&!item.text&&item.w>=44&&item.h>=44&&item.left>=-1&&item.right<=width+1&&item.icon>=28,view.path+' '+width+' accessible icon-only touch target '+JSON.stringify(item));
+    const links=Object.fromEntries(social.items.map(i=>[i.name,i]));
+    assert.equal(links.Telegram.url,'https://t.me/teyfikgokdemir');
+    assert.equal(links.Instagram.url,'https://www.instagram.com/ctsegglobal/');
+    assert.equal(links.Facebook.url,'https://www.facebook.com/profile.php?id=61597499760390');
+    for(const item of [links.Telegram,links.Instagram,links.Facebook])assert(item.target==='_blank'&&item.rel.includes('noopener')&&item.rel.includes('noreferrer'),'external icon safety');
+    wechatURL=links.WeChat.url;assert(wechatURL.startsWith(origin+'/')&&wechatURL.endsWith('#wechat-contact'),view.path+' localized WeChat contact route');
+    if(view.path==='/'&&width!==320)await page.locator('footer .footer-contact').screenshot({path:'.artifacts/visual/footer-social-'+width+'.png',animations:'disabled'});
     assert.equal(await page.locator('.company-trust-band,#company').count(),0,view.path+' redundant corporate identity section removed');
     const route=await page.locator('#markets').evaluate(e=>{
       const head=e.querySelector('.section-head'),h=head.querySelector('h2').getBoundingClientRect(),p=head.querySelector('p').getBoundingClientRect();
@@ -110,8 +121,18 @@ try{
    if(result.counts.length){assert.deepEqual(result.counts,[4,4,5],view.path+' homepage process/corridor/video tiles');assert(result.stageRows.every(n=>n>1),view.path+' no orphaned video stage');}
    const pwa=await page.locator('link[rel="manifest"]').count();assert.equal(pwa,1,view.path+' PWA unchanged');
    cards+=result.cards.length;count++;
+   if(view.home&&width===390){
+    const response=await page.goto(wechatURL,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,view.path+' WeChat contact available');
+    const button=page.locator('#wechat-contact[data-contact-wechat]');assert.equal(await button.count(),1,view.path+' unique WeChat anchor');
+    await button.scrollIntoViewIfNeeded();await button.click({timeout:5000});
+    const dialog=page.locator('dialog[data-wechat-dialog]');assert(await dialog.evaluate(e=>e.open),view.path+' verified QR dialog opens');
+    assert.equal(await dialog.locator('[data-wechat-id]').inputValue(),'ctseg_global');
+    assert.equal(await dialog.locator('[data-wechat-open]').getAttribute('href'),'https://u.wechat.com/kAmy5U9Ic9FWxjr5ap85rgA?s=0');
+    assert.equal(await dialog.locator('img').getAttribute('src'),'/images/wechat/ctseg-global-qr.jpeg');
+   }
   }finally{await context.close();}
  }
+ console.log('PASS: 36 icon-only footer viewport cases; 12 localized WeChat contact anchors open the existing verified QR dialog; no messaging or external navigation.');
  console.log('PASS: corporate identity removed from 12 homepage locales; all 12 About registries retain facts and no dangling #company href in built HTML.');
  console.log('PASS: 36 market-route locale/viewport cases (320/390/1440), balanced tiles, heading gap and no fake links.');
  console.log('PASS: '+count+' cross-site card page/viewport cases, '+cards+' visual cards; dark/light themes, frame, responsive bounds and PWA intact');

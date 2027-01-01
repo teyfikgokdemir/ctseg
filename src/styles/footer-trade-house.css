@@ -169,3 +169,28 @@ html[dir="rtl"] .site-footer[data-footer-design] .footer-statement-copy strong{l
   html body .site-footer[data-footer-design] .footer-credit>a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.site-footer[data-footer-design] a{transition:none!important}}
+
+/* Genuine brand marks on icon-only, keyboard-accessible contact links. */
+html body .site-footer[data-footer-design] .footer-main .footer-social-icons {
+  display:flex;align-items:center;flex-wrap:wrap;gap:4px;
+  grid-column:1/-1;margin-block:9px 0;min-width:0;
+}
+html body .site-footer[data-footer-design] .footer-social-icons > a {
+  width:44px;height:44px;flex:0 0 44px;box-sizing:border-box;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid transparent;border-radius:10px;padding:5px;
+  color:inherit!important;text-decoration:none!important;
+  background:transparent;transition:border-color 160ms ease,background 160ms ease;
+}
+html body .site-footer[data-footer-design] .footer-social-icons > a:is(:hover,:focus-visible) {
+  border-color:var(--footer-gold);background:rgba(204,177,120,.10);
+}
+html body .site-footer[data-footer-design] .footer-social-icons > a:focus-visible {
+  outline:2px solid var(--footer-gold);outline-offset:2px;
+}
+html body .site-footer[data-footer-design] .footer-social-icons > a > svg {
+  display:block;width:30px;height:30px;flex:none;
+}
+@media(prefers-reduced-motion:reduce) {
+  html body .site-footer[data-footer-design] .footer-social-icons > a {transition:none}
+}
