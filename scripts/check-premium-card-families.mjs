@@ -26,8 +26,8 @@ const expected=[];
 const aboutSlug={tr:'hakkimizda',en:'about',de:'ueber-uns',it:'chi-siamo',fa:'about',ru:'o-kompanii',zh:'about',vi:'about',uk:'pro-nas',ro:'despre-noi',bg:'za-nas',ar:'about'};
 for(const locale of locales){
  const html=await readFile(resolve(dist,locale,aboutSlug[locale],'index.html'),'utf8');
- const registry=html.match(/<dl\b[^>]*class="[^"]*\bcompany-meta-dl\b[^"]*"[^>]*>([\s\S]*?)<\/dl>/)?.[1]||'';
- assert(registry.includes('Teyfik Gökdemir')&&registry.includes('2022')&&/(Tuzla|توزلا|Тузла|توزلا|图兹拉)/i.test(registry),locale+' existing corporate identity retained on About');
+ const registry=html.match(/<ul\b[^>]*class="[^"]*\bgs-company-facts\b[^"]*"[^>]*>([\s\S]*?)<\/ul>/)?.[1]||'';
+ assert((registry.includes('Teyfik Gökdemir')||registry.includes('توفیق گوکدمیر'))&&/(2022|۲۰۲۲)/.test(registry)&&/(Tuzla|توزلا|Тузла|图兹拉)/i.test(registry)&&(registry.match(/<li\b/g)||[]).length===3,locale+' existing corporate identity retained on active About');
 }
 for(const entry of readdirSync(dist,{recursive:true,withFileTypes:true})){
  if(!entry.isFile()||!entry.name.endsWith('.html'))continue;
