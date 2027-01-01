@@ -76,7 +76,7 @@ try{
       const color=css.backgroundColor.match(/\d+/g)?.map(Number)||[];
       const darkBg=color.length>=3&&Math.max(...color.slice(0,3))<100;
       const lightBg=color.length>=3&&Math.min(...color.slice(0,3))>220;
-      return {family,cls:e.className,overflow:e.scrollWidth>e.clientWidth+3,within:box.left>=-1&&box.right<=innerWidth+1, radius:parseFloat(css.borderTopLeftRadius),surface:css.backgroundImage,theme:family==='dark'?darkBg:family==='light'?lightBg:true};
+      return {family,cls:e.className||e.parentElement?.className,geometry:[e.scrollWidth,e.clientWidth,box.left,box.right],overflow:e.scrollWidth>e.clientWidth+3,within:box.left>=-1&&box.right<=innerWidth+1, radius:parseFloat(css.borderTopLeftRadius),surface:css.backgroundImage,theme:family==='dark'?darkBg:family==='light'?lightBg:true};
     };
     const isHome=!!document.querySelector('main[data-global-mode="home"]');
     const specialDark=isHome?elements('.process-section .process-rail > li,.trade-video-section .trade-video-stages > span,.markets-editorial .market-line > div,.trade-house-statement__index > .trade-house-statement__row'):[];
@@ -89,7 +89,7 @@ try{
    assert(result.cards.length>0,view.path+' visible cards');
    if(view.families!=='any')assert(result.cards.some(c=>c.family===view.families),view.path+' expected '+view.families);
    for(const c of result.cards){
-    assert(c.within && !c.overflow,view.path+' '+width+' '+c.cls+' overflow');
+    assert(c.within && !c.overflow,view.path+' '+width+' '+c.cls+' overflow '+JSON.stringify(c.geometry));
     assert(c.radius>=14,view.path+' '+width+' '+c.cls+' premium frame');
     assert(c.theme,view.path+' '+width+' '+c.cls+' appropriate theme');
     if(c.family!=='photo')assert(c.surface.includes('linear-gradient'),view.path+' '+width+' '+c.cls+' surface');
