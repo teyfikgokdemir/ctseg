@@ -2,17 +2,23 @@
   "name": "CTSEG",
   "short_name": "CTSEG",
   "start_url": "/",
-  "display": "browser",
+  "display": "standalone",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/icons/pwa-app-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icons/pwa-app-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
-  ]
+  ],
+  "id": "/",
+  "scope": "/",
+  "background_color": "#071b2c",
+  "theme_color": "#071b2c"
 }
