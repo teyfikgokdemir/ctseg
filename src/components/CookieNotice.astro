@@ -13,11 +13,16 @@ const href=lang==='he'?'/he/מדיניות-עוגיות/':localizedPath(lang,'le
   const box=document.querySelector<HTMLElement>('[data-cookie-consent]');
   if(box){
     const key='ctseg-traffic-notice-v1';
-    let acknowledged=false;
-    try{acknowledged=localStorage.getItem(key)==='read'}catch{}
+    const root=document.documentElement;
+    let acknowledged=root.dataset.ctsegTrafficNotice==='read';
+    if(!root.dataset.ctsegTrafficNotice){
+      try{acknowledged=localStorage.getItem(key)==='read'}catch{}
+      root.dataset.ctsegTrafficNotice=acknowledged?'read':'shown';
+    }
     box.hidden=acknowledged;
     box.querySelector('[data-cookie-dismiss]')?.addEventListener('click',()=>{
       try{localStorage.setItem(key,'read')}catch{}
+      root.dataset.ctsegTrafficNotice='read';
       box.hidden=true;
     });
   }

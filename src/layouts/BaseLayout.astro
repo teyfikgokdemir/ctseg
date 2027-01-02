@@ -179,6 +179,12 @@ const heroSrcset = generatedImageSrcset(HOME_HERO_IMAGE,HOME_HERO_WIDTHS);
 <html lang={schemaLanguage(lang)} dir={localeDirection(lang)} data-locale={lang}>
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      // Resolve the informational banner before the hero can paint.
+      let trafficNoticeRead=false;
+      try{trafficNoticeRead=localStorage.getItem("ctseg-traffic-notice-v1")==="read"}catch{}
+      document.documentElement.dataset.ctsegTrafficNotice=trafficNoticeRead?"read":"shown";
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
