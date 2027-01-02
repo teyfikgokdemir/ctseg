@@ -1,6 +1,7 @@
 ---
 import '../../../styles/site.css';
 import SiteFooter from '../../../components/SiteFooter.astro';
+import CookieNotice from '../../../components/CookieNotice.astro';
 import ResponsiveImage from '../../../components/ResponsiveImage.astro';
 import { pathForSector, persianProducerCopy, tradeCopy, tradeLocales, tradeSectorIds, tradeUi, type TradeLocale, type TradeSectorId } from '../../../data/trade-sectors';
 import { company } from '../../../data/site';
@@ -55,6 +56,7 @@ const schema=[
 <section class="section related"><div class="container"><h2>{ui.related}</h2><div><a href={`/${lang}/natural-oils/`}>{(portfolioLocaleCopy[lang] || portfolioLocaleCopy.en).sectors['natural-oils'].title}<span aria-hidden="true">→</span></a><a href={`/${lang}/industries/textiles/`}>{(portfolioLocaleCopy[lang] || portfolioLocaleCopy.en).sectors.textiles.title}<span aria-hidden="true">→</span></a></div></div></section>
 <section class="section trade-cta"><div class="container"><p class="eyebrow">RFQ · CTSEG</p><h2>{copy.cta}</h2><a class="button" href={buyerContact}>{ui.contact}</a></div></section></main>
 <SiteFooter lang={lang} standalone={true} />
+<CookieNotice lang={lang} />
 <script is:inline define:vars={{openLabel:chrome.menu,closeLabel:chrome.close}}>
   const tradeToggle=document.querySelector('[data-trade-menu-toggle]');
   const tradeNav=document.querySelector('[data-trade-locale-nav]');

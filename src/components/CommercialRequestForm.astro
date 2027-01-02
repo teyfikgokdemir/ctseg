@@ -227,14 +227,6 @@ const dynamicPlaceholders = {
     <input type="hidden" name="locale" value={lang} />
     <input type="hidden" name="startedAt" value="" data-started-at />
     <input type="hidden" name="pagePath" value="" data-attribution="page_path" />
-    <input type="hidden" name="landingPath" value="" data-attribution="landing_path" />
-    <input type="hidden" name="referrerHost" value="" data-attribution="referrer_host" />
-    <input type="hidden" name="utmSource" value="" data-attribution="utm_source" />
-    <input type="hidden" name="utmMedium" value="" data-attribution="utm_medium" />
-    <input type="hidden" name="utmCampaign" value="" data-attribution="utm_campaign" />
-    <input type="hidden" name="utmContent" value="" data-attribution="utm_content" />
-    <input type="hidden" name="utmTerm" value="" data-attribution="utm_term" />
-    <input type="hidden" name="clickId" value="" data-attribution="click_id" />
     <div class="form-honeypot" aria-hidden="true"><label>{websiteLabel[lang] || websiteLabel.en}<input name="website" tabindex="-1" autocomplete="off" /></label></div>
     <div class="commercial-intent-cards" role="radiogroup" aria-label={copy.intentLabel}>
       <button type="button" class="intent-card" data-intent-toggle="buyer_request" aria-pressed="false">
@@ -532,15 +524,12 @@ const dynamicPlaceholders = {
 
       updateIntentState(intent instanceof HTMLSelectElement?intent.value:'');
 
-      let startedTracked=false;
-      const track=(event,parameters={})=>window.ctsegTrack?.(event,{form_type:'qualified_commercial_request',trade_intent:intent instanceof HTMLSelectElement?intent.value:'',support_need:supportNeed instanceof HTMLSelectElement?supportNeed.value:'',trade_direction:tradeDirection instanceof HTMLSelectElement?tradeDirection.value:'',product_family:productFamily instanceof HTMLSelectElement?productFamily.value:'',...parameters});
 
       intentCards.forEach((card)=>{
         card.addEventListener('click',()=>{
           const val=card.getAttribute('data-intent-toggle');
           if(val){
             updateIntentState(val,true);
-            track('contact_intent_toggle',{intent:val});
           }
         });
       });
@@ -553,8 +542,8 @@ const dynamicPlaceholders = {
 
       started.value=String(Date.now());
       const refreshAttribution=()=>{
-        const attribution=window.__ctsegAttribution||{};
-        form.querySelectorAll('[data-attribution]').forEach((input)=>{input.value=input.dataset.attribution==='page_path'?location.pathname:(attribution[input.dataset.attribution]||'')});
+        const pagePath=form.querySelector('[data-attribution="page_path"]');
+        if(pagePath)pagePath.value=location.pathname;
       };
       refreshAttribution();
       const requestParams=new URLSearchParams(location.search);
@@ -594,7 +583,6 @@ const dynamicPlaceholders = {
           intent.value=value;
         }
       }));
-      form.addEventListener('focusin',()=>{if(!startedTracked){startedTracked=true;track('contact_form_start')}},{once:true});
       // Additional qualifiers travel in the existing delivered message schema.
       // The 1000-character message plus six bounded qualifiers stays below 2000.
       const buildPayload=()=>{
@@ -608,13 +596,13 @@ const dynamicPlaceholders = {
         return payload;
       };
       const summary=()=>Object.entries(buildPayload()).filter(([key,value])=>!['website','startedAt','privacy','locale','pagePath','landingPath','referrerHost','utmSource','utmMedium','utmCampaign','utmContent','utmTerm','clickId'].includes(key)&&String(value).trim()).map(([key,value])=>`${key}: ${String(value).trim()}`).join('\n');
-      download?.addEventListener('click',()=>{track('form_fallback_download');const blob=new Blob([`CTSEG short commercial request\n\n${summary()}\n`],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='ctseg-commercial-request.txt';link.click();URL.revokeObjectURL(url)});
+      download?.addEventListener('click',()=>{const blob=new Blob([`CTSEG short commercial request\n\n${summary()}\n`],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='ctseg-commercial-request.txt';link.click();URL.revokeObjectURL(url)});
       form.addEventListener('submit',async(event)=>{
         event.preventDefault();fallback.hidden=true;status.textContent='';if(!form.reportValidity())return;
         refreshAttribution();
-        track('contact_form_submit_attempt');const submit=form.querySelector('[type="submit"]');submit.disabled=true;
-        try{const response=await fetch(form.action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(buildPayload())});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.code||'request_failed');status.textContent=copy.success;track('contact_form_success');track('generate_lead');window.CansuEvents?.track(intent instanceof HTMLSelectElement&&intent.value==='buyer_request'&&supportNeed instanceof HTMLSelectElement&&supportNeed.value==='rfq_comparison'?'rfq_submit':'form_submit',{form_type:'qualified_commercial_request',trade_intent:intent instanceof HTMLSelectElement?intent.value:'',support_need:supportNeed instanceof HTMLSelectElement?supportNeed.value:''});window.dispatchEvent(new CustomEvent('ctseg:form-success'));if(document.documentElement.lang==='fa')window.dispatchEvent(new CustomEvent('ctseg:fa-form-success'));form.reset();updateIntentState('');started.value=String(Date.now())}
-        catch{status.textContent=`${copy.error} ${copy.fallback}`;fallback.hidden=false;track('contact_form_error')}
+        const submit=form.querySelector('[type="submit"]');submit.disabled=true;
+        try{const response=await fetch(form.action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(buildPayload())});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.code||'request_failed');status.textContent=copy.success;window.dispatchEvent(new CustomEvent('ctseg:form-success'));if(document.documentElement.lang==='fa')window.dispatchEvent(new CustomEvent('ctseg:fa-form-success'));form.reset();updateIntentState('');started.value=String(Date.now())}
+        catch{status.textContent=`${copy.error} ${copy.fallback}`;fallback.hidden=false}
         finally{submit.disabled=false;window.turnstile?.reset(form.querySelector('.cf-turnstile'))}
       });
     });
