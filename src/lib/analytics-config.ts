@@ -1,1 +1,2 @@
-export const analyticsConfig = { hostname: 'ctseg.com.tr', site: 'ctseg', cansu: true, ga: 'G-B8BLQ7KK2T', advanced: true, clarityCookieless: true, gtm: import.meta.env.PUBLIC_GTM_ID ?? 'GTM-5MZKVF9B', clarity: import.meta.env.PUBLIC_CLARITY_ID ?? 'yoaesxwndk' };
+// Browser analytics is disabled; no provider ID or public environment override.
+export const analyticsConfig = Object.freeze({ hostname: 'ctseg.com.tr', site: 'ctseg', cansu: false, advanced: false, clarityCookieless: false });

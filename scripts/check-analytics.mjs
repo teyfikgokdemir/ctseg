@@ -1,170 +1,19 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-
-const source = stripTypeScriptTypes(readFileSync(process.argv[2] || 'src/lib/analytics-stack.ts', 'utf8')).replace(/export /g, '');
-function fixture(advanced = false, query = '', blocked = false, clarityCookieless = false) {
-  const scripts = [], listeners = {}, storage = new Map();
-  const location = new URL('https://example.com/services/' + query); location.reload = () => { location.reloaded = true; };
-  const document = { cookie: '_ga=one; _clck=two', referrer: 'https://search.example/?email=private@example.com', documentElement: { lang: 'en', scrollHeight: 2000 }, body: { setAttribute() {} }, head: { appendChild(s) { scripts.push(s); } }, getElementById(id) { return scripts.find(s => s.id === id); }, createElement() { return { dataset: {} }; }, addEventListener(n, f) { listeners[n] = f; }, removeEventListener() {} };
-  const context = { document, location, URL, URLSearchParams, Date, Set, console, innerHeight: 1000, scrollY: 0, Element: class {}, sessionStorage: { getItem(k) { if (blocked) throw Error(); return storage.get(k); }, setItem(k,v) { if (blocked) throw Error(); storage.set(k,v); }, removeItem(k) { storage.delete(k); } } };
-  context.window = { addEventListener(n,f) { listeners[n] = f; }, removeEventListener() {} };
-  vm.createContext(context);
-  vm.runInContext(source + `
-globalThis.api = createAnalytics({site:'test',ga:'G-TEST',gtm:'GTM-TEST',clarity:'abcde123',cansu:true,advanced:${advanced},clarityCookieless:${clarityCookieless}});
-`, context);
-  const events = () => context.window.dataLayer.filter(x => x[0] === 'event');
-  return { ...context, context, scripts, storage, events, listeners, api: context.api };
-}
-let checks = 0;
-const check = (name, fn) => { fn(); checks++; console.log('PASS ' + name); };
-
-check('advanced mode sends one denied-storage page view and loads only cookieless vendors before consent', () => {
-  const f = fixture(true);
-  assert.deepEqual(f.scripts.map(s => s.id), ['qct-cansu-umami','qct-privacy-traffic','qct-ga4']);
-  assert.ok(f.scripts.filter(s => ['qct-cansu-umami','qct-privacy-traffic'].includes(s.id)).every(s => s.dataset.site === 'test'));
-  assert.equal(f.window.__qctAnalyticsConsent, false);
-  f.api.setConsent({analytics:false,recording:false});
-  f.api.page();
-  assert.deepEqual(f.scripts.map(s => s.id), ['qct-cansu-umami','qct-privacy-traffic','qct-ga4']);
-  assert.equal(f.window.__qctAnalyticsConsent, false);
-  assert.equal(f.window.dataLayer[0][2].analytics_storage, 'denied');
-  assert.equal(f.window.dataLayer[0][2].ad_storage, 'denied');
-  assert.equal(f.window.dataLayer[0][2].ad_user_data, 'denied');
-  assert.equal(f.window.dataLayer[0][2].ad_personalization, 'denied');
-  assert.equal(f.events().filter(e => e[1] === 'page_view').length, 1);
-  assert.equal(f.api.track('whatsapp_click'), false);
-});
-
-check('basic mode keeps GA opt-in while anonymous aggregate loaders remain always on', () => {
-  const f = fixture(false);
-  assert.deepEqual(f.scripts.map(s => s.id), ['qct-cansu-umami','qct-privacy-traffic']);
-  assert.equal(f.events().filter(e => e[1] === 'page_view').length, 0);
-});
-
-check('cookieless Clarity loads once with denied storage only on non-sensitive URLs', () => {
-  const f = fixture(true, '', false, true);
-  assert.deepEqual(f.scripts.map(s => s.id), ['qct-cansu-umami','qct-privacy-traffic','qct-ga4','qct-clarity']);
-  assert.ok(f.window.clarity.q.some(args => args[0] === 'consentv2' && args[1].analytics_Storage === 'denied' && args[1].ad_Storage === 'denied'));
-  f.api.setConsent({analytics:false,recording:false});
-  assert.equal(f.scripts.filter(s => s.id === 'qct-clarity').length, 1);
-});
-
-check('accept loads only consented vendors and records a page view', () => {
-  const f = fixture();
-  f.api.setConsent({analytics:true,recording:true});
-  assert.equal(f.window.__qctAnalyticsConsent, true);
-  assert.deepEqual(f.scripts.map(s => s.id), ['qct-cansu-umami','qct-privacy-traffic','qct-ga4','qct-gtm','qct-clarity','qct-cansu-source-beacon','qct-cansu-events']);
-  assert.equal(f.window.__qctAnalyticsConsent, true);
-  assert.equal(f.window.dataLayer[0][2].analytics_storage, 'denied');
-  assert.equal(f.events().filter(e => e[1] === 'page_view').length, 1);
-  assert.ok(f.window.clarity.q.some(args => args[0] === 'consentv2' && args[1].analytics_Storage === 'granted'));
-});
-
-check('withdrawal updates consent and stops events without reloading vendors', () => {
-  const f = fixture();
-  f.api.setConsent({analytics:true,recording:true});
-  assert.equal(f.events().filter(e => e[1] === 'page_view').length, 1);
-  f.api.setConsent({analytics:false,recording:false});
-  assert.equal(f.window.__qctAnalyticsConsent, false);
-  assert.equal(f.api.track('whatsapp_click'), false);
-  assert.equal(f.events().filter(e => e[1] === 'page_view').length, 1);
-  assert.equal(f.window.dataLayer.at(-1)[2].analytics_storage, 'denied');
-  assert.ok(f.window.clarity.q.some(args => args[0] === 'consentv2' && args[1].analytics_Storage === 'denied'));
-  f.api.setConsent({analytics:true,recording:true});
-  assert.equal(f.window.__qctAnalyticsConsent, true);
-  assert.deepEqual(f.scripts.map(s => s.id), ['qct-cansu-umami','qct-privacy-traffic','qct-ga4','qct-gtm','qct-clarity','qct-cansu-source-beacon','qct-cansu-events']);
-  assert.equal(f.events().filter(e => e[1] === 'page_view').length, 2);
-});
-
-check('custom events are blocked until consent and sanitized after consent', () => {
-  const f = fixture();
-  assert.equal(f.api.track('whatsapp_click',{email:'private@example.com'}), false);
-  f.api.setConsent({analytics:true,recording:false});
-  assert.equal(f.api.track('whatsapp_click',{link_url:'https://wa.me/905551234567?text=secret', email:'private@example.com', service:'private@example.com', revenue:50000}), true);
-  const data = JSON.stringify(f.events());
-  assert.ok(!data.includes('905551234567'));
-  assert.ok(!data.includes('private@example.com'));
-  assert.ok(!data.includes('50000'));
-  assert.equal(f.api.track('arbitrary_event',{}), false);
-});
-
-check('scroll events wait for consent and reset on SPA navigation', () => {
-  const f = fixture();
-  f.context.scrollY = 950;
-  f.listeners.scroll();
-  assert.equal(f.events().length, 0);
-  f.api.setConsent({analytics:true,recording:false});
-  f.listeners.scroll(); f.listeners.scroll();
-  assert.equal(f.events().filter(e => e[1] === 'scroll_depth').length, 4);
-  f.location.pathname = '/work/test/';
-  f.api.page();
-  f.listeners.scroll();
-  assert.equal(f.events().filter(e => e[1] === 'scroll_depth').length, 8);
-});
-
-check('campaign attribution is captured only after consent and Clarity skips sensitive URLs', () => {
-  const f = fixture(false,'?utm_source=google&utm_medium=cpc&utm_campaign=spring&utm_term=private@example.com&gclid=secret');
-  f.api.setConsent({analytics:false,recording:false});
-  assert.equal(f.storage.size, 0);
-  assert.deepEqual(f.scripts.map(s => s.id), ['qct-cansu-umami','qct-privacy-traffic']);
-  assert.equal(f.window.__qctAnalyticsConsent, false);
-  f.api.setConsent({analytics:true,recording:true});
-  assert.equal(f.window.__qctAnalyticsConsent, true);
-  assert.deepEqual(f.scripts.map(s => s.id), ['qct-cansu-umami','qct-privacy-traffic','qct-ga4','qct-gtm','qct-cansu-source-beacon','qct-cansu-events']);
-  const data = JSON.stringify(f.window.dataLayer);
-  assert.ok(data.includes('spring'));
-  assert.ok(!data.includes('private@example.com'));
-  assert.ok(!data.includes('secret'));
-});
-
-check('blocked storage does not bypass explicit consent', () => {
-  const f = fixture(false,'',true);
-  f.api.setConsent({analytics:false,recording:false});
-  assert.deepEqual(f.scripts.map(s => s.id), ['qct-cansu-umami','qct-privacy-traffic']);
-  f.api.setConsent({analytics:true,recording:false});
-  assert.equal(f.api.track('email_click'), true);
-});
-
-check('wrong host never initializes measurement', () => {
-  const f = fixture();
-  const loaded = f.scripts.length;
-  f.context.window.__qctStack = undefined;
-  vm.runInContext("globalThis.preview = createAnalytics({hostname:'production.example',site:'preview',ga:'G-TEST'});", f.context);
-  f.context.preview.setConsent({analytics:true,recording:true});
-  assert.equal(f.scripts.length, loaded);
-});
-check('Cansu conversion events send only while consent is active', () => {
-  const signals = { count: 0 };
-  const browser = {
-    window: { __qctAnalyticsConsent: false },
-    document: { currentScript: { dataset: { site: 'test' } }, referrer: '', addEventListener() {} },
-    location: { pathname: '/test/', search: '' }, URL, URLSearchParams, Blob,
-    navigator: { sendBeacon() { signals.count++; return true; } },
-    Element: class {}, HTMLFormElement: class {}, setTimeout,
-  };
-  vm.createContext(browser);
-  vm.runInContext(readFileSync('public/cansu-events.js', 'utf8'), browser);
-  assert.equal(browser.window.CansuEvents.track('test_event'), false);
-  assert.equal(signals.count, 0);
-  browser.window.__qctAnalyticsConsent = true;
-  assert.equal(browser.window.CansuEvents.track('test_event'), true);
-  assert.equal(signals.count, 1);
-  browser.window.__qctAnalyticsConsent = false;
-  assert.equal(browser.window.CansuEvents.track('test_event'), false);
-  assert.equal(signals.count, 1);
-});
-
-check('Cansu tracking is not embedded statically in page layouts', () => {
-  const layout = readFileSync('src/layouts/BaseLayout.astro', 'utf8');
-  assert.doesNotMatch(layout, /cansu-(?:source-beacon|events|umami-loader)/);
-});
-
-check('CSP permits the shared privacy collector and Umami control plane', () => {
-  const headers = readFileSync('public/_headers', 'utf8');
-  assert.match(headers, /connect-src[^;]*https:\/\/cansu\.teyfikgokdemir\.com/);
-  assert.match(headers, /script-src[^;]*https:\/\/teyfikgokdemir\.com/);
-});
-
-console.log(`${checks} analytics checks passed`);
+const source = stripTypeScriptTypes(readFileSync('src/lib/analytics-stack.ts','utf8')).replace(/export /g,'');
+const config = {hostname:'ctseg.com.tr',site:'ctseg',ga:'G-TEST',gtm:'GTM-TEST',clarity:'abcde123',cansu:true,advanced:true,clarityCookieless:true};
+const forbidden = /googletagmanager|google-analytics|clarity\.ms|cansu-umami|cansu-source-beacon|privacy-traffic|cansu-events|yandex\.ru\/metrika/i;
+let hits=0;
+const fail=()=>{hits++;throw Error('Unexpected analytics browser side effect')};
+const context={window:new Proxy({}, {set:fail,get:fail}),document:new Proxy({},{get:fail,set:fail}),location:new Proxy({},{get:fail}),sessionStorage:new Proxy({},{get:fail}),localStorage:new Proxy({},{get:fail}),fetch:fail,navigator:new Proxy({},{get:fail}),config};
+vm.createContext(context);
+vm.runInContext(source+'\nglobalThis.api = createAnalytics(config);',context);
+for(const opts of [{analytics:false},{analytics:true,recording:true,marketing:true}]){context.api.setConsent(opts);context.api.page();assert.equal(context.api.track('form_submit',{email:'fixture@example.invalid'}),false);context.api.destroy();}
+assert.equal(hits,0);console.log('PASS analytics runtime is inert for all settings, no browser state/requests');
+const legacy=readFileSync('public/cansu-events.js','utf8');
+vm.runInContext(legacy,context);assert.equal(hits,0);console.log('PASS legacy script URL is inert');
+for(const file of ['src/layouts/BaseLayout.astro','src/layouts/HebrewLayout.astro','src/components/CookieNotice.astro','public/_headers'])assert.doesNotMatch(readFileSync(file,'utf8'),forbidden,file);
+const notice=readFileSync('src/components/CookieNotice.astro','utf8');assert.match(notice,/data-cookie-dismiss/);assert.doesNotMatch(notice,/data-cookie-accept|data-cookie-reject/);console.log('PASS no false optional consent choice or third-party analytics permission');
+if(existsSync('dist')){let assets=0;function scan(dir){for(const e of readdirSync(dir,{withFileTypes:true})){const p=dir+'/'+e.name;if(e.isDirectory())scan(p);else if(/\.(?:html|js|mjs)$/.test(e.name)&&!p.endsWith('/cansu-events.js')){assert.doesNotMatch(readFileSync(p,'utf8'),forbidden,p);assets++;}}}scan('dist');console.log('PASS '+assets+' built HTML/JS assets contain no legacy collector endpoint');}

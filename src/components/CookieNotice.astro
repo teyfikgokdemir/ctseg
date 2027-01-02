@@ -1,0 +1,39 @@
+---
+import { trafficNotice } from '../lib/analytics-disclosure';
+import { localizedPath } from '../data/site';
+const {lang='en'} = Astro.props;
+const t=trafficNotice[lang] || trafficNotice.en;
+const href=lang==='he'?'/he/מדיניות-עוגיות/':localizedPath(lang,'legal','cookies');
+---
+<aside class="cookie-consent ctseg-essential-notice" data-cookie-consent hidden aria-label={t.title}>
+  <div class="cookie-copy-inline"><strong>{t.title}</strong><span>{t.copy}</span></div>
+  <div class="cookie-actions"><a href={href}>{t.details}</a><button type="button" data-cookie-dismiss>{t.close}</button></div>
+</aside>
+<script>
+  const box=document.querySelector<HTMLElement>('[data-cookie-consent]');
+  if(box){
+    const key='ctseg-traffic-notice-v1';
+    const root=document.documentElement;
+    let acknowledged=root.dataset.ctsegTrafficNotice==='read';
+    if(!root.dataset.ctsegTrafficNotice){
+      try{acknowledged=localStorage.getItem(key)==='read'}catch{}
+      root.dataset.ctsegTrafficNotice=acknowledged?'read':'shown';
+    }
+    box.hidden=acknowledged;
+    box.querySelector('[data-cookie-dismiss]')?.addEventListener('click',()=>{
+      try{localStorage.setItem(key,'read')}catch{}
+      root.dataset.ctsegTrafficNotice='read';
+      box.hidden=true;
+    });
+  }
+</script>
+<style is:global>
+.cookie-consent.ctseg-essential-notice:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(160px,auto)!important;align-items:center!important;gap:12px!important;padding:12px clamp(12px,3vw,28px)!important;max-height:min(60vh,390px)!important;overflow:auto!important}
+.ctseg-essential-notice .cookie-copy-inline{display:grid!important;gap:4px!important;white-space:normal!important;overflow:visible!important;min-width:0!important}
+.ctseg-essential-notice .cookie-copy-inline strong{display:block!important;font-size:.88rem!important}
+.ctseg-essential-notice .cookie-copy-inline span{display:block!important;white-space:normal!important;text-overflow:clip!important;overflow:visible!important;line-height:1.4!important;font-size:.81rem!important;overflow-wrap:anywhere!important}
+.ctseg-essential-notice .cookie-actions{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:stretch!important;min-width:0!important;gap:8px!important}
+.ctseg-essential-notice .cookie-actions :is(a,button){background:#20221e!important;border:1px solid #a8ac99!important;color:#fff!important;text-decoration:none!important;text-align:center!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;padding:8px 13px!important;border-radius:8px!important;line-height:1.25!important;font-size:.78rem!important;font-weight:700!important;white-space:normal!important}
+.ctseg-essential-notice .cookie-actions :is(a,button):focus-visible{outline:2px solid #c4f000!important;outline-offset:3px!important}
+@media(max-width:760px){.cookie-consent.ctseg-essential-notice:not([hidden]){grid-template-columns:minmax(0,1fr)!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))!important;gap:9px!important}.ctseg-essential-notice .cookie-actions{width:100%!important}}
+</style>

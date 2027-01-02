@@ -33,7 +33,7 @@ const jumpSection=async(page,selector,f=.34)=>{
 const newPage=async(width)=>{
  const context=await browser.newContext({viewport:{width,height:850},reducedMotion:'reduce'});
  await context.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
- await context.addInitScript(()=>{try{localStorage.setItem('ctseg-consent-v2','rejected')}catch{}});
+ await context.addInitScript(()=>{try{localStorage.setItem('ctseg-traffic-notice-v1','read')}catch{}});
  const page=await context.newPage();
  return {page,context};
 };
